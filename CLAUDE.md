@@ -1,0 +1,30 @@
+# briandegn.dk – sådan publiceres siden
+
+Ejer: Brian Degn. Han skal ikke forholde sig til GitHub – Claude klarer det hele, når han skriver "publicér".
+
+## Kilden er designet på claude.ai
+Siden designes i Claudes Design-lærred: https://claude.ai/artifact/FTTbaNJowMwcjRgeG823hV
+(slug `7511ab71-c578-4bd4-83d4-f3753960762c`). Det er altid lærredet, der er den gældende version – ret ikke i HTML-filerne her direkte.
+
+## Publicér-flowet
+1. Hent `project/*.dc.html` fra lærredet (claude-artifacts `read_file` med `paths`) og læg dem i `_build/kilde/`.
+2. Nye billeder (`/_blob/<id>` i filerne): hent med `read_asset` til `_build/kilde/img/<id>.png`, og tilføj id → filnavn i `BILLEDER` i `_build/build.py`.
+3. Ny side i designet: tilføj den i `SIDER` i `_build/build.py`.
+4. Kør `python3 _build/build.py`.
+5. Commit med en kort dansk besked om, hvad der er ændret, og push til `main`. GitHub Pages udgiver automatisk.
+6. Opdatér iterationsloggen i Claude-projektet ("03 - Hjemmeside: iterationslog").
+
+## Struktur
+- `/` → sender videre til `/100/` (indtil Brian får sin egen forside)
+- `/100/` projektet "100 gratis familieopstillinger" (Main)
+- `/100/det-praktiske/` Det praktiske
+- `/hvad-er-familieopstilling/` og `/om-mig/` er generelle sider for briandegn.dk
+- Alle links er relative, så siden virker både på github.io og på briandegn.dk.
+
+## Før lancering
+- `SKJUL_FOR_SOEGEMASKINER = True` i build.py (og noindex i `index.html`) holder siden ude af Google. Sæt til False ved lancering.
+- Pladsholdere `[PROJEKT-MAIL]` og `[LINK TIL FACEBOOK-GRUPPEN]` skal udfyldes i designet.
+- Domæne: `CNAME`-fil med `briandegn.dk` tilføjes først, når DNS hos Simply.com peger på GitHub Pages.
+
+## Regler
+Repositoriet er offentligt: ingen adgangskoder, private mails eller personoplysninger her.

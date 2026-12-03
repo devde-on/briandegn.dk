@@ -1,0 +1,4 @@
+# GitHub Pages: disse filer skal ikke med på hjemmesiden
+exclude:
+  - CLAUDE.md
+  - README.md
