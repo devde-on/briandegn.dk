@@ -29,6 +29,7 @@ BILLEDER = {
     "de6a0b9eee0b4f3530dad7ab6a5dd8ae": "loftsrum.jpg",
     "d63dd1ad1c3009b0b87232d11b548a9c": "rebnetvaerk.jpg",
     "4448f4820681c648d3891e622638c867": "familiesystem.jpg",
+    "587cc28a9bdc237c48d39d0b588b8315": "portraet.jpg",
 }
 
 # Sæt til False, når siden skal kunne findes på Google.
