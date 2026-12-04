@@ -30,7 +30,7 @@ Siden designes i Claudes Design-lærred: https://claude.ai/artifact/FTTbaNJowMwc
 ## Domæne (sat op 4. dec. 2026)
 - briandegn.dk kører på GitHub Pages med HTTPS. `CNAME`-filen (briandegn.dk) skal blive liggende – slet den aldrig.
 - DNS hos Simply.com: 4 A-poster (185.199.108–111.153) for briandegn.dk og CNAME www → devde-on.github.io.
-- Mail er ikke sat op endnu: når den kommer, tilføjes kun MX/TXT hos Simply. Tryk aldrig "Genskab standardopsætning" (overskriver A-posterne).
+- Mail (hej@ og 100@briandegn.dk) kører hos Simply: MX, SPF-TXT, DKIM/DMARC-CNAME'er og SRV-poster. Lad dem stå. DNS-zonen blev nulstillet, da mailen blev oprettet (4. dec.), så A-posterne og www skulle lægges ind igen – tjek dem efter enhver ændring hos Simply. Tryk aldrig "Genskab standardopsætning".
 - Andre chats kan også publicere: hent altid seneste `main` (fetch + reset til origin/main), før du bygger.
 
 ## Regler
