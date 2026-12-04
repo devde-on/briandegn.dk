@@ -24,7 +24,12 @@ Siden designes i Claudes Design-lærred: https://claude.ai/artifact/FTTbaNJowMwc
 ## Før lancering
 - `SKJUL_FOR_SOEGEMASKINER = True` i build.py (og noindex i `index.html`) holder siden ude af Google. Sæt til False ved lancering.
 - Pladsholdere `[PROJEKT-MAIL]` og `[LINK TIL FACEBOOK-GRUPPEN]` skal udfyldes i designet.
-- Domæne: `CNAME`-fil med `briandegn.dk` tilføjes først, når DNS hos Simply.com peger på GitHub Pages.
+
+## Domæne (sat op 4. dec. 2026)
+- briandegn.dk kører på GitHub Pages med HTTPS. `CNAME`-filen (briandegn.dk) skal blive liggende – slet den aldrig.
+- DNS hos Simply.com: 4 A-poster (185.199.108–111.153) for briandegn.dk og CNAME www → devde-on.github.io.
+- Mail er ikke sat op endnu: når den kommer, tilføjes kun MX/TXT hos Simply. Tryk aldrig "Genskab standardopsætning" (overskriver A-posterne).
+- Andre chats kan også publicere: hent altid seneste `main` (fetch + reset til origin/main), før du bygger.
 
 ## Regler
 Repositoriet er offentligt: ingen adgangskoder, private mails eller personoplysninger her.
