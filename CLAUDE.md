@@ -18,7 +18,7 @@ Siden designes i Claudes Design-lærred: https://claude.ai/artifact/FTTbaNJowMwc
 - `/` → sender videre til `/100/` (indtil Brian får sin egen forside)
 - `/100/` projektet "100 gratis familieopstillinger" (Main)
 - `/100/det-praktiske/` Det praktiske
-- `/hvad-er-familieopstilling/` og `/om-mig/` er generelle sider for briandegn.dk
+- `/hvad-er-familieopstilling/`, `/om-mig/` og `/privatlivspolitik/` er generelle sider for briandegn.dk
 - Alle links er relative, så siden virker både på github.io og på briandegn.dk.
 
 ## Før lancering

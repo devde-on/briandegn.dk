@@ -21,6 +21,7 @@ SIDER = {
     "DetPraktiske.dc.html": "100/det-praktiske/",
     "Familieopstilling.dc.html": "hvad-er-familieopstilling/",
     "OmMig.dc.html": "om-mig/",
+    "Privatlivspolitik.dc.html": "privatlivspolitik/",
 }
 
 # Billed-id i designet -> filnavn på hjemmesiden
@@ -30,6 +31,8 @@ BILLEDER = {
     "d63dd1ad1c3009b0b87232d11b548a9c": "rebnetvaerk.jpg",
     "4448f4820681c648d3891e622638c867": "familiesystem.jpg",
     "587cc28a9bdc237c48d39d0b588b8315": "portraet.jpg",
+    "8645b7135f03cc0c7eefcd290ada7512": "relationelt-diagram.jpg",
+    "75c02db779e8f5c3d8f7599e86d19c36": "familierelationer.jpg",
 }
 
 # Sæt til False, når siden skal kunne findes på Google.
