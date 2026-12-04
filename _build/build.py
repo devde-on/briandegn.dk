@@ -17,11 +17,22 @@ KILDE = ROOT / "_build" / "kilde"
 
 # Designfil -> sidens sti på briandegn.dk (mappe med index.html)
 SIDER = {
-    "Main.dc.html": "100/",
-    "DetPraktiske.dc.html": "100/det-praktiske/",
-    "Familieopstilling.dc.html": "hvad-er-familieopstilling/",
-    "OmMig.dc.html": "om-mig/",
-    "Privatlivspolitik.dc.html": "privatlivspolitik/",
+    "Main.dc.html": "familieopstilling/100/",
+    "DetPraktiske.dc.html": "familieopstilling/100/det-praktiske/",
+    "Familieopstilling.dc.html": "familieopstilling/hvad-er-familieopstilling/",
+    "OmMig.dc.html": "familieopstilling/om-mig/",
+    "Privatlivspolitik.dc.html": "familieopstilling/privatlivspolitik/",
+}
+
+# Sider der kun sender videre (gammel eller kort adresse -> ny adresse)
+OMDIRIGERINGER = {
+    "": "familieopstilling/100/",
+    "familieopstilling/": "familieopstilling/100/",
+    "100/": "familieopstilling/100/",
+    "100/det-praktiske/": "familieopstilling/100/det-praktiske/",
+    "hvad-er-familieopstilling/": "familieopstilling/hvad-er-familieopstilling/",
+    "om-mig/": "familieopstilling/om-mig/",
+    "privatlivspolitik/": "familieopstilling/privatlivspolitik/",
 }
 
 # Billed-id i designet -> filnavn på hjemmesiden
@@ -33,6 +44,7 @@ BILLEDER = {
     "587cc28a9bdc237c48d39d0b588b8315": "portraet.jpg",
     "8645b7135f03cc0c7eefcd290ada7512": "relationelt-diagram.jpg",
     "75c02db779e8f5c3d8f7599e86d19c36": "familierelationer.jpg",
+    "fc673c41c54d3f672113f8ff7c613afe": "relationelt-diagram-2.jpg",
 }
 
 # Sæt til False, når siden skal kunne findes på Google.
@@ -134,8 +146,31 @@ def byg_side(fil: str, sti: str) -> str:
 """
 
 
+def byg_omdirigering(fra: str, til: str) -> str:
+    r = rel(fra, til)
+    robots = '<meta name="robots" content="noindex">\n' if SKJUL_FOR_SOEGEMASKINER else ""
+    return f"""<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+{robots}<title>Brian Degn</title>
+<meta http-equiv="refresh" content="0; url={r}">
+<link rel="canonical" href="{r}">
+</head>
+<body>
+<p><a href="{r}">Gå videre</a></p>
+</body>
+</html>
+"""
+
+
 def main():
     byg_billeder()
+    for fra, til in OMDIRIGERINGER.items():
+        ud = ROOT / fra / "index.html"
+        ud.parent.mkdir(parents=True, exist_ok=True)
+        ud.write_text(byg_omdirigering(fra, til), encoding="utf-8")
+        print("videre:", ud.relative_to(ROOT), "->", til)
     for fil, sti in SIDER.items():
         html = byg_side(fil, sti)
         ud = ROOT / sti / "index.html"

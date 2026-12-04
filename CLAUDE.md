@@ -14,11 +14,13 @@ Siden designes i Claudes Design-lærred: https://claude.ai/artifact/FTTbaNJowMwc
 5. Commit med en kort dansk besked om, hvad der er ændret, og push til `main`. GitHub Pages udgiver automatisk.
 6. Opdatér iterationsloggen i Claude-projektet ("03 - Hjemmeside: iterationslog").
 
-## Struktur
-- `/` → sender videre til `/100/` (indtil Brian får sin egen forside)
-- `/100/` projektet "100 gratis familieopstillinger" (Main)
-- `/100/det-praktiske/` Det praktiske
-- `/hvad-er-familieopstilling/`, `/om-mig/` og `/privatlivspolitik/` er generelle sider for briandegn.dk
+## Struktur (ændret 4. dec.)
+- Alle sider om opstillinger ligger under `/familieopstilling/`:
+  - `/familieopstilling/100/` projektet "100 gratis familieopstillinger" (Main)
+  - `/familieopstilling/100/det-praktiske/` Det praktiske
+  - `/familieopstilling/hvad-er-familieopstilling/`, `/familieopstilling/om-mig/`, `/familieopstilling/privatlivspolitik/`
+- `/` og `/familieopstilling/` sender videre til `/familieopstilling/100/` (indtil Brian får sin egen forside)
+- De gamle adresser (`/100/`, `/100/det-praktiske/`, `/hvad-er-familieopstilling/`, `/om-mig/`, `/privatlivspolitik/`) sender videre til de nye. Styres af `OMDIRIGERINGER` i build.py.
 - Alle links er relative, så siden virker både på github.io og på briandegn.dk.
 
 ## Før lancering
