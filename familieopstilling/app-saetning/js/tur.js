@@ -1,8 +1,8 @@
 // Køreturen: velkomst, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-07-2b5c468';
-import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-2b5c468';
-import { logTale, logFejl } from './log.js?v=2026-12-07-2b5c468';
+import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-07-0913723';
+import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-0913723';
+import { logTale, logFejl } from './log.js?v=2026-12-07-0913723';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 // Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
@@ -71,7 +71,7 @@ export class Tur {
     }
     const forfaldne = antalForfaldne(this.bank, this.fremskridt, this.indst, this.nu());
     const velkomst = kunLyt ? `Hej. Vi lytter til ${this.udtale(this.fokus.navn)}.` : `Hej. I dag øver vi ${this.udtale(this.fokus.navn)}.` + (forfaldne ? ` Der er ${forfaldne} ${forfaldne === 1 ? 'sætning' : 'sætninger'} til repetition.` : '');
-    this.vis({ tekst: velkomst });
+    this.vis({ tekst: velkomst, kat: null });
     await this.sig(velkomst);
 
     // Kun lytning (startet fra »Bare lyt« eller sætningssiden): sætningerne i rækkefølge, til brugeren stopper.
@@ -202,7 +202,7 @@ export class Tur {
   }
 
   async rundeTema(s) {
-    this.vis({ tekst: s.tekst, info: 'Hvilket tema?', hoert: '' });
+    this.vis({ tekst: s.tekst, info: 'Hvilket tema?', hoert: '', kat: null });
     const r = await this.spoerg(s, async () => { await this.sig(s.tekst); await this.tale.vent(500); await this.sig('Hvilket tema?'); });
     if (!r.alternativer) return;
     const rigtige = kategorierForTekst(this.bank, s.tekst);
@@ -214,14 +214,14 @@ export class Tur {
     markerSvar(this.fremskridt, s.id, v.point >= 1, this.nu());
     if (v.point === 2) {
       this.stats.rigtige++; this.stats.point += 2;
-      this.vis({ resultat: 'rigtig', info: kat.navn });
+      this.vis({ resultat: 'rigtig', info: kat.navn, kat: kat.id });
       await this.sig(`Rigtigt. ${this.udtale(kat.navn)}.`);
     } else if (v.point === 1) {
       this.stats.rigtige++; this.stats.point += 1;
-      this.vis({ resultat: 'delvis', info: kat.navn });
+      this.vis({ resultat: 'delvis', info: kat.navn, kat: kat.id });
       await this.sig(`Rigtigt tema, ${temaNavn}. Kategorien er ${this.udtale(kat.navn)}.`);
     } else {
-      this.vis({ resultat: 'forkert', info: kat.navn });
+      this.vis({ resultat: 'forkert', info: kat.navn, kat: kat.id });
       await this.sig(`Den hører til ${this.udtale(kat.navn)}, i temaet ${temaNavn}.`);
     }
   }
@@ -229,7 +229,7 @@ export class Tur {
   // Omvendt øvelse: appen nævner undertemaet, brugeren siger en sætning. Bedømmes på mening, ikke ordlyd.
   async rundeSaetning(s) {
     const kat = this.kat(s.kategori);
-    this.vis({ tekst: kat.navn, info: 'Sig en sætning fra dette undertema', hoert: '' });
+    this.vis({ tekst: kat.navn, info: 'Sig en sætning fra dette undertema', hoert: '', kat: kat.id });
     const r = await this.spoerg(s, async () => { await this.sig(`Sig en sætning fra ${this.udtale(kat.navn)}.`); });
     if (!r.alternativer) return;
     const saetninger = kat.saetninger.map(x => ({ ...x, kategori: kat.id }));

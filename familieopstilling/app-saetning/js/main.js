@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-07-2b5c468';
-import { lager } from './lager.js?v=2026-12-07-2b5c468';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-2b5c468';
-import * as tale from './tale.js?v=2026-12-07-2b5c468';
-import { Tur } from './tur.js?v=2026-12-07-2b5c468';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-2b5c468';
-import { normaliser } from './tekst.js?v=2026-12-07-2b5c468';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-07-2b5c468';
+import { VERSION } from './version.js?v=2026-12-07-0913723';
+import { lager } from './lager.js?v=2026-12-07-0913723';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-0913723';
+import * as tale from './tale.js?v=2026-12-07-0913723';
+import { Tur } from './tur.js?v=2026-12-07-0913723';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-0913723';
+import { normaliser } from './tekst.js?v=2026-12-07-0913723';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-07-0913723';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -50,6 +50,8 @@ function visStart() {
     + '<optgroup label="Overtemaer">' + bank.temaer.map(t => `<option value="${t.id}">${esc(t.navn)}</option>`).join('') + '</optgroup>'
     + bank.temaer.map(t => `<optgroup label="${esc(t.navn)}">` + bank.kategorier.filter(k => k.tema === t.id).map(k => `<option value="k:${k.id}">${esc(k.navn)}${k.tilvalg ? ' (svært tema)' : ''}</option>`).join('') + '</optgroup>').join('');
   $('fokus').value = indst.fokus || 'auto';
+  $('oev-valg').innerHTML = $('fokus').innerHTML;
+  $('oev-valg').value = indst.fokus || 'auto';
   // »Bare lyt«: samme valg som fokus, men uden »automatisk«. Husker sidste valg; ellers det tema, turen ville øve.
   $('lyt-valg').innerHTML = $('fokus').innerHTML.replace(/<option value="auto">.*?<\/option>/, '');
   $('lyt-valg').value = indst.lytValg || (fokus.type === 'kategori' ? indst.fokus : fokus.tema) || bank.temaer[0].id;
@@ -171,6 +173,20 @@ function markerNr(nr) {
   }
   if (Date.now() - brugerRul > RUL_PAUSE) rulTilAktuel();
 }
+// Spilskærmen: knap der viser sætningerne i det undertema, runden handler om.
+let turKat = null;
+function visKatKnap(id) {
+  turKat = id;
+  $('tur-vis-kat').hidden = !id;
+  if (!id) $('tur-kat').hidden = true;
+  else if (!$('tur-kat').hidden) visKatListe();
+}
+function visKatListe() {
+  const k = bank.kategorier.find(k => k.id === turKat); if (!k) return;
+  $('tur-kat-navn').textContent = k.navn;
+  $('tur-kat-liste').innerHTML = k.saetninger.map(s => `<li>${esc(s.tekst)}</li>`).join('');
+  $('tur-kat').hidden = false;
+}
 const ui = {
   visListe(linjer) {
     const ol = $('tur-liste');
@@ -187,6 +203,7 @@ const ui = {
   },
   vis(x) {
     if ('nr' in x && !$('tur-liste').hidden) markerNr(x.nr);
+    if ('kat' in x) visKatKnap(x.kat);
     if (x.fase) $('tur-fase').textContent = FASER[x.fase] || '';
     if ('tekst' in x) $('tur-tekst').textContent = x.tekst;
     if ('info' in x) $('tur-info').textContent = x.info || '';
@@ -214,7 +231,7 @@ async function startTur(kunLyt = null) {
   rydGammelTalelog();
   $('start').hidden = true; $('tur').hidden = false;
   $('svar-form').hidden = !tekstTilstand;
-  ui.vis({ tekst: '', info: '', hoert: '', lytter: false });
+  ui.vis({ tekst: '', info: '', hoert: '', lytter: false, kat: null });
   const indst = lager.indst();
   await tale.holdVaagen();
   const overstyr = {};
@@ -253,6 +270,9 @@ function bind() {
   $('start-tur').addEventListener('click', () => startTur());
   $('bare-lyt').addEventListener('click', () => startTur($('lyt-valg').value || true));
   $('lyt-valg').addEventListener('change', e => lager.gemIndst({ ...lager.indst(), lytValg: e.target.value }));
+  $('oev-valg').addEventListener('change', e => { lager.gemIndst({ ...lager.indst(), fokus: e.target.value }); visStart(); });
+  $('tur-vis-kat').addEventListener('click', () => { if ($('tur-kat').hidden) visKatListe(); else $('tur-kat').hidden = true; });
+  $('tur-kat-luk').addEventListener('click', () => { $('tur-kat').hidden = true; });
   $('spilvalg').addEventListener('change', e => {
     const v = e.target.value;
     lager.gemIndst({ ...lager.indst(), oevelser: v === 'blandet' ? ['tema', 'saetning'] : [v] });

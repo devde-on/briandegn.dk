@@ -8,7 +8,7 @@
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-07-2b5c468">
+<link rel="stylesheet" href="app.css?v=2026-12-07-0913723">
 </head>
 <body>
 <div id="start">
@@ -28,6 +28,7 @@
     <h1>Sætningsarbejde</h1>
     <p id="dagens" class="mute"></p>
     <p id="fokus-info" class="fokus-info" hidden>Du har valgt at øve <b id="fokus-navn"></b>. <button id="fokus-nulstil" type="button" class="link">Tilbage til automatisk</button></p>
+    <label class="oev-tema">Hvilket tema vil du øve?<select id="oev-valg"></select></label>
     <fieldset class="spilvalg" id="spilvalg"><legend>Hvad vil du spille?</legend>
       <label><input type="radio" name="spil" value="blandet"> <span><b>Blandet</b><small>Begge øvelser skiftes</small></span></label>
       <label><input type="radio" name="spil" value="tema"> <span><b>Hvilket tema?</b><small>Appen siger en sætning, du siger temaet</small></span></label>
@@ -110,6 +111,11 @@
   <button id="tur-nu" type="button" class="tilbage-nu" hidden>Tilbage til nu</button>
   <p id="tur-hoert" class="tur-hoert"></p>
   <p id="tur-lytter" class="lytter" hidden>Lytter …</p>
+  <button id="tur-vis-kat" type="button" class="vis-kat" hidden>Vis sætningerne i undertemaet</button>
+  <div id="tur-kat" class="tur-kat" hidden>
+    <div class="tur-kat-top"><h2 id="tur-kat-navn"></h2><button id="tur-kat-luk" type="button" class="sek">Luk</button></div>
+    <ol id="tur-kat-liste"></ol>
+  </div>
   <form id="svar-form" class="svar" hidden>
     <input id="svar" autocomplete="off" placeholder="Skriv dit svar (testtilstand)">
     <button>Svar</button>
@@ -123,6 +129,6 @@
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-07-2b5c468"></script>
+<script type="module" src="js/main.js?v=2026-12-07-0913723"></script>
 </body>
 </html>
