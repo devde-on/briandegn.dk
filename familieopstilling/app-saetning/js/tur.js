@@ -1,8 +1,8 @@
 // Køreturen: velkomst, passiv opvarmning, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderGentagelse, vurderTema, findKommando } from './tekst.js?v=2026-12-07-8e4e301';
-import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-8e4e301';
-import { logTale, logFejl } from './log.js?v=2026-12-07-8e4e301';
+import { normaliser, vurderGentagelse, vurderTema, findKommando } from './tekst.js?v=2026-12-07-b68e38b';
+import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-b68e38b';
+import { logTale, logFejl } from './log.js?v=2026-12-07-b68e38b';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 

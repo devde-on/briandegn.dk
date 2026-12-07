@@ -1,11 +1,11 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-07-8e4e301';
-import { lager } from './lager.js?v=2026-12-07-8e4e301';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-8e4e301';
-import * as tale from './tale.js?v=2026-12-07-8e4e301';
-import { Tur } from './tur.js?v=2026-12-07-8e4e301';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-8e4e301';
-import { normaliser } from './tekst.js?v=2026-12-07-8e4e301';
+import { VERSION } from './version.js?v=2026-12-07-b68e38b';
+import { lager } from './lager.js?v=2026-12-07-b68e38b';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-b68e38b';
+import * as tale from './tale.js?v=2026-12-07-b68e38b';
+import { Tur } from './tur.js?v=2026-12-07-b68e38b';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-b68e38b';
+import { normaliser } from './tekst.js?v=2026-12-07-b68e38b';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -95,6 +95,7 @@ function fremhaev(tekst, ordListe) {
 }
 // Husker hvilke temaer brugeren har foldet ud (uafhængigt af søgning, som midlertidigt åbner alle med fund).
 const aabneTemaer = new Set();
+const aabneKat = new Set();
 function visBank() {
   const f = lager.fremskridt();
   const q = normaliser($('soeg').value);
@@ -107,10 +108,11 @@ function visBank() {
       const ss = k.saetninger.filter(s => passer(s.tekst) || passer(k.navn));
       if (!ss.length) return '';
       fund += ss.length;
-      return `<div class="kat"><div class="kat-top"><h3>${esc(k.navn)}${k.tilvalg ? ' <span class="tilvalg-maerke">(svært tema)</span>' : ''}</h3><button class="oev-knap" data-oev="k:${k.id}">Øv dette</button></div><ul>${ss.map(s => {
+      const katAaben = q || aabneKat.has(k.id) ? ' open' : '';
+      return `<details class="kat" data-kat="${k.id}"${katAaben}><summary class="kat-top"><span class="kat-navn">${esc(k.navn)}${k.tilvalg ? ' <span class="tilvalg-maerke">(svært tema)</span>' : ''}<span class="kat-antal">${q ? ss.length + ' af ' : ''}${k.saetninger.length} sætninger</span></span><button class="oev-knap" data-oev="k:${k.id}">Øv dette</button></summary><ul>${ss.map(s => {
         const st = post(f, s.id).s;
         return `<li><span class="prik${st ? ' s' + st : ''}" title="${STATUS[st]}" aria-label="${STATUS[st]}"></span><span>${fremhaev(s.tekst, ordListe)}</span></li>`;
-      }).join('')}</ul></div>`;
+      }).join('')}</ul></details>`;
     }).join('');
     if (!kats) return '';
     const antal = bank.kategorier.filter(k => k.tema === t.id).reduce((n, k) => n + k.saetninger.length, 0);
@@ -204,12 +206,14 @@ function bind() {
   $('soeg').addEventListener('input', visBank);
   $('bank').addEventListener('toggle', e => {
     if ($('soeg').value.trim()) return;
-    const d = e.target; if (!d.dataset || !d.dataset.tema) return;
-    if (d.open) aabneTemaer.add(d.dataset.tema); else aabneTemaer.delete(d.dataset.tema);
+    const d = e.target; if (!d.dataset) return;
+    if (d.dataset.tema) { if (d.open) aabneTemaer.add(d.dataset.tema); else aabneTemaer.delete(d.dataset.tema); }
+    if (d.dataset.kat) { const id = +d.dataset.kat; if (d.open) aabneKat.add(id); else aabneKat.delete(id); }
   }, true);
   // »Øv dette« på sætningssiden sætter fokus og går til Øv.
   $('bank').addEventListener('click', e => {
     const b = e.target.closest('[data-oev]'); if (!b) return;
+    e.preventDefault();
     lager.gemIndst({ ...lager.indst(), fokus: b.dataset.oev });
     location.hash = '#oev';
   });

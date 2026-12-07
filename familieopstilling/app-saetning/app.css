@@ -86,3 +86,12 @@ mark{background:light-dark(#f6e3f0,#4a2c43);color:inherit;border-radius:3px;padd
 select{width:100%;max-width:100%}
 html,body{overflow-x:clip}
 .felter,.felter>*{min-width:0}
+.kat{margin:0;border-top:1px dashed var(--line)}
+.kat>summary{list-style:none;cursor:pointer;padding:10px 0;min-height:56px}
+.kat>summary::-webkit-details-marker{display:none}
+.kat-navn{display:grid;gap:2px;font-weight:700;color:var(--acc);font-size:17px}
+.kat-navn::before{content:"▸";position:absolute;margin-left:-16px;color:var(--mute);font-size:14px;line-height:1.6}
+.kat[open] .kat-navn::before{content:"▾"}
+.kat-navn{position:relative;margin-left:16px}
+.kat-antal{font-weight:400;font-size:13px;color:var(--mute)}
+.kat>ul{padding:0 0 12px 16px}
