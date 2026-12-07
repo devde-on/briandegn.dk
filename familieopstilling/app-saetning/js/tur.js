@@ -1,8 +1,8 @@
 // Køreturen: velkomst, passiv opvarmning, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderGentagelse, vurderTema, findKommando } from './tekst.js';
-import { fokusTema, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js';
-import { logTale, logFejl } from './log.js';
+import { normaliser, vurderGentagelse, vurderTema, findKommando } from './tekst.js?v=2026-12-07-8e4e301';
+import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-8e4e301';
+import { logTale, logFejl } from './log.js?v=2026-12-07-8e4e301';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 
@@ -41,8 +41,9 @@ export class Tur {
     this.start = this.nu();
     const turMs = (this.overstyr.turMinutter ?? this.indst.turMinutter) * 60000;
     const opvMs = (this.overstyr.opvarmningMinutter ?? this.indst.opvarmningMinutter) * 60000;
-    this.tema = fokusTema(this.bank, this.fremskridt, this.indst);
-    if (!this.tema) {
+    this.fokus = fokusKategorier(this.bank, this.fremskridt, this.indst);
+    this.tema = this.fokus.tema || null;
+    if (!this.fokus.ids.size) {
       this.vis({ tekst: 'Ingen temaer er slået til.' });
       await this.sig('Der er ingen temaer slået til. Vælg temaer under indstillinger.');
       return this.afslut(false);
@@ -57,7 +58,7 @@ export class Tur {
       this.lager.gemIndst({ ...this.lager.indst(), sidsteAdvarsel: idag });
     }
     const forfaldne = antalForfaldne(this.bank, this.fremskridt, this.indst, this.nu());
-    const velkomst = `Hej. I dag øver vi ${this.temaNavn(this.tema)}.` + (forfaldne ? ` Der er ${forfaldne} ${forfaldne === 1 ? 'sætning' : 'sætninger'} til repetition.` : '');
+    const velkomst = `Hej. I dag øver vi ${this.udtale(this.fokus.navn)}.` + (forfaldne ? ` Der er ${forfaldne} ${forfaldne === 1 ? 'sætning' : 'sætninger'} til repetition.` : '');
     this.vis({ tekst: velkomst });
     await this.sig(velkomst);
 
@@ -91,7 +92,7 @@ export class Tur {
 
   async passiv(ms) {
     const start = this.nu();
-    const koe = passivKoe(this.bank, this.fremskridt, this.indst, this.tema);
+    const koe = passivKoe(this.bank, this.fremskridt, this.indst, this.fokus.ids);
     if (!koe.length) return;
     let i = 0;
     while (!this.stoppet && this.nu() - start < ms) {
@@ -112,7 +113,7 @@ export class Tur {
     let s, type;
     if (this.fejlkoe.length) { s = this.fejlkoe.shift(); type = 'gentag'; }
     else {
-      const r = naesteAktive(this.bank, this.fremskridt, this.indst, this.tema, this.nu(), this.brugt, this.tilfaeldig);
+      const r = naesteAktive(this.bank, this.fremskridt, this.indst, this.fokus.ids, this.nu(), this.brugt, this.tilfaeldig, this.fokus.streng);
       if (!r) { await this.sig('Du har været alle sætningerne igennem for nu.'); return false; }
       s = r.saetning;
       this.brugt.add(s.id);
@@ -229,7 +230,7 @@ export class Tur {
       : 'Tak for turen.';
     if (dage > 1) t += ` Du har øvet ${dage} dage i træk.`;
     this.vis({ tekst: t, info: '' });
-    this.lager.tilfoejTur({ start: this.start, slut: this.nu(), tema: this.tema, ...this.stats });
+    this.lager.tilfoejTur({ start: this.start, slut: this.nu(), fokus: this.fokus.navn, ...this.stats });
     this.lager.gemFremskridt(this.fremskridt);
     this.gemt = true;
     await this.sig(t);

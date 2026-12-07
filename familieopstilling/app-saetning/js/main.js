@@ -1,11 +1,11 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js';
-import { lager } from './lager.js';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js';
-import * as tale from './tale.js';
-import { Tur } from './tur.js';
-import { temaStatus, fokusTema, antalForfaldne, dageITraek, STATUS, post } from './plan.js';
-import { normaliser } from './tekst.js';
+import { VERSION } from './version.js?v=2026-12-07-8e4e301';
+import { lager } from './lager.js?v=2026-12-07-8e4e301';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-8e4e301';
+import * as tale from './tale.js?v=2026-12-07-8e4e301';
+import { Tur } from './tur.js?v=2026-12-07-8e4e301';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-8e4e301';
+import { normaliser } from './tekst.js?v=2026-12-07-8e4e301';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -21,14 +21,17 @@ function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 
 function visStart() {
   const f = lager.fremskridt(), indst = lager.indst(), nu = Date.now();
-  const fokus = fokusTema(bank, f, indst);
+  const fokus = fokusKategorier(bank, f, indst);
   const forf = antalForfaldne(bank, f, indst, nu);
   const dage = dageITraek(lager.historik(), nu);
   const dele = [];
-  if (fokus) dele.push('Næste tur: ' + bank.temaer.find(t => t.id === fokus).navn);
+  if (fokus.navn) dele.push('Næste tur: ' + fokus.navn);
   if (forf) dele.push(forf + ' til repetition');
   if (dage) dele.push(dage + (dage === 1 ? ' dag' : ' dage') + ' i træk');
   $('dagens').textContent = dele.join(' · ');
+  const valgt = indst.fokus && indst.fokus !== 'auto';
+  $('fokus-info').hidden = !valgt;
+  if (valgt) $('fokus-navn').textContent = fokus.navn;
 
   const fra = new Set(indst.temaerFra), tilv = new Set(indst.tilvalg);
   $('status').innerHTML = bank.temaer.map(t => {
@@ -42,9 +45,17 @@ function visStart() {
   const form = $('indst');
   for (const n of ['turMinutter', 'opvarmningMinutter', 'tempo', 'pauseSek']) form.elements[n].value = String(indst[n]);
   form.elements.ratknap.checked = !!indst.ratknap;
-  $('fokus').innerHTML = '<option value="auto">Automatisk (anbefalet)</option>' + bank.temaer.map(t => `<option value="${t.id}">${esc(t.navn)}</option>`).join('');
+  $('fokus').innerHTML = '<option value="auto">Automatisk (anbefalet)</option>'
+    + '<optgroup label="Overtemaer">' + bank.temaer.map(t => `<option value="${t.id}">${esc(t.navn)}</option>`).join('') + '</optgroup>'
+    + bank.temaer.map(t => `<optgroup label="${esc(t.navn)}">` + bank.kategorier.filter(k => k.tema === t.id).map(k => `<option value="k:${k.id}">${esc(k.navn)}${k.tilvalg ? ' (svært tema)' : ''}</option>`).join('') + '</optgroup>').join('');
   $('fokus').value = indst.fokus || 'auto';
-  $('temaer').innerHTML = bank.temaer.map(t => `<label class="tjek"><input type="checkbox" data-tema="${t.id}" ${fra.has(t.id) ? '' : 'checked'}> ${esc(t.navn)}</label>`).join('');
+  const katFra = new Set(indst.kategorierFra || []);
+  $('temaer').innerHTML = bank.temaer.map(t => {
+    const kats = bank.kategorier.filter(k => k.tema === t.id && !k.tilvalg);
+    const valgte = kats.filter(k => !katFra.has(k.id)).length;
+    return `<details class="vaelg-tema"><summary><label class="tjek" onclick="event.stopPropagation()"><input type="checkbox" data-tema-til="${t.id}" ${fra.has(t.id) ? '' : 'checked'}> ${esc(t.navn)}</label><span class="mute lille">${valgte} af ${kats.length} undertemaer</span></summary>
+      <div class="vaelg-kat">${kats.map(k => `<label class="tjek"><input type="checkbox" data-kat-til="${k.id}" ${katFra.has(k.id) ? '' : 'checked'} ${fra.has(t.id) ? 'disabled' : ''}> ${esc(k.navn)}</label>`).join('')}</div></details>`;
+  }).join('');
   $('tilvalg').innerHTML = bank.kategorier.filter(k => k.tilvalg).map(k => `<label class="tjek"><input type="checkbox" data-tilvalg="${k.id}" ${tilv.has(k.id) ? 'checked' : ''}> ${esc(k.navn)}</label>`).join('');
   $('talelog').checked = !!indst.talelog;
 
@@ -82,19 +93,21 @@ function fremhaev(tekst, ordListe) {
   }
   return html;
 }
+// Husker hvilke temaer brugeren har foldet ud (uafhængigt af søgning, som midlertidigt åbner alle med fund).
+const aabneTemaer = new Set();
 function visBank() {
   const f = lager.fremskridt();
   const q = normaliser($('soeg').value);
   const ordListe = q ? q.split(' ') : [];
   const passer = t => !q || ordListe.every(o => normaliser(t).includes(o));
-  const aabne = new Set([...document.querySelectorAll('#bank details[open]')].map(d => d.dataset.tema));
+  const aabne = aabneTemaer;
   let fund = 0;
   $('bank').innerHTML = bank.temaer.map(t => {
     const kats = bank.kategorier.filter(k => k.tema === t.id).map(k => {
       const ss = k.saetninger.filter(s => passer(s.tekst) || passer(k.navn));
       if (!ss.length) return '';
       fund += ss.length;
-      return `<div class="kat"><h3>${esc(k.navn)}${k.tilvalg ? ' <span class="tilvalg-maerke">(svært tema)</span>' : ''}</h3><ul>${ss.map(s => {
+      return `<div class="kat"><div class="kat-top"><h3>${esc(k.navn)}${k.tilvalg ? ' <span class="tilvalg-maerke">(svært tema)</span>' : ''}</h3><button class="oev-knap" data-oev="k:${k.id}">Øv dette</button></div><ul>${ss.map(s => {
         const st = post(f, s.id).s;
         return `<li><span class="prik${st ? ' s' + st : ''}" title="${STATUS[st]}" aria-label="${STATUS[st]}"></span><span>${fremhaev(s.tekst, ordListe)}</span></li>`;
       }).join('')}</ul></div>`;
@@ -102,7 +115,7 @@ function visBank() {
     if (!kats) return '';
     const antal = bank.kategorier.filter(k => k.tema === t.id).reduce((n, k) => n + k.saetninger.length, 0);
     const aaben = q || aabne.has(t.id) ? ' open' : '';
-    return `<details class="tema" data-tema="${t.id}"${aaben}><summary>${esc(t.navn)}<span class="tema-antal">${antal} sætninger</span></summary>${kats}</details>`;
+    return `<details class="tema" data-tema="${t.id}"${aaben}><summary>${esc(t.navn)}<span class="tema-antal">${antal} sætninger</span></summary><button class="oev-knap hele" data-oev="${t.id}">Øv hele temaet</button>${kats}</details>`;
   }).join('') || '<p class="mute">Ingen sætninger passer til søgningen.</p>';
   $('soeg-antal').textContent = q ? `${fund} ${fund === 1 ? 'sætning' : 'sætninger'} fundet` : '';
 }
@@ -115,7 +128,8 @@ function gemIndstFraForm() {
   i.pauseSek = +form.elements.pauseSek.value;
   i.fokus = $('fokus').value;
   i.ratknap = form.elements.ratknap.checked;
-  i.temaerFra = [...document.querySelectorAll('[data-tema]')].filter(x => !x.checked).map(x => x.dataset.tema);
+  i.temaerFra = [...document.querySelectorAll('[data-tema-til]')].filter(x => !x.checked).map(x => x.dataset.temaTil);
+  i.kategorierFra = [...document.querySelectorAll('[data-kat-til]')].filter(x => !x.checked).map(x => +x.dataset.katTil);
   i.tilvalg = [...document.querySelectorAll('[data-tilvalg]')].filter(x => x.checked).map(x => +x.dataset.tilvalg);
   lager.gemIndst(i);
   visStart();
@@ -188,6 +202,18 @@ function bind() {
   $('menu-knap').addEventListener('click', () => menu($('menu').hidden));
   window.addEventListener('hashchange', visVisning);
   $('soeg').addEventListener('input', visBank);
+  $('bank').addEventListener('toggle', e => {
+    if ($('soeg').value.trim()) return;
+    const d = e.target; if (!d.dataset || !d.dataset.tema) return;
+    if (d.open) aabneTemaer.add(d.dataset.tema); else aabneTemaer.delete(d.dataset.tema);
+  }, true);
+  // »Øv dette« på sætningssiden sætter fokus og går til Øv.
+  $('bank').addEventListener('click', e => {
+    const b = e.target.closest('[data-oev]'); if (!b) return;
+    lager.gemIndst({ ...lager.indst(), fokus: b.dataset.oev });
+    location.hash = '#oev';
+  });
+  $('fokus-nulstil').addEventListener('click', () => { lager.gemIndst({ ...lager.indst(), fokus: 'auto' }); visStart(); });
   $('tur-stop').addEventListener('click', () => { if (svarLoefte) { svarLoefte(null); svarLoefte = null; } tur && tur.stop(); });
   $('tur-naeste').addEventListener('click', () => { if (svarLoefte) { svarLoefte('næste'); svarLoefte = null; } else tur && tur.knap('naeste'); });
   $('indst').addEventListener('change', gemIndstFraForm);

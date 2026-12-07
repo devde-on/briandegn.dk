@@ -42,8 +42,25 @@ export function markerSvar(fremskridt, id, rigtig, nu) {
 // Hvilke kategorier er slået til ud fra indstillinger.
 export function aktiveKategorier(bank, indst) {
   const temaerFra = new Set(indst.temaerFra || []);
+  const katFra = new Set(indst.kategorierFra || []);
   const tilvalg = new Set(indst.tilvalg || []);
-  return bank.kategorier.filter(k => !temaerFra.has(k.tema) && (!k.tilvalg || tilvalg.has(k.id)));
+  return bank.kategorier.filter(k => !temaerFra.has(k.tema) && !katFra.has(k.id) && (!k.tilvalg || tilvalg.has(k.id)));
+}
+
+// Hvad turen fokuserer på: et bestemt undertema (»k:12«), et overtema (»byrder«) eller automatisk.
+// Et bevidst valgt undertema bruges, også selv om det er slået fra eller er et svært tema,
+// og så kommer alle runder fra det undertema (streng).
+export function fokusKategorier(bank, fremskridt, indst) {
+  const f = indst.fokus || 'auto';
+  if (f.startsWith('k:')) {
+    const k = bank.kategorier.find(k => k.id === +f.slice(2));
+    if (k) return { ids: new Set([k.id]), navn: k.navn, type: 'kategori', streng: true };
+  }
+  const temaId = f.startsWith('k:') ? fokusTema(bank, fremskridt, { ...indst, fokus: 'auto' }) : fokusTema(bank, fremskridt, indst);
+  if (!temaId) return { ids: new Set(), navn: '', type: 'tema', streng: false };
+  const ids = aktiveKategorier(bank, indst).filter(k => k.tema === temaId).map(k => k.id);
+  const navn = (bank.temaer.find(t => t.id === temaId) || {}).navn || '';
+  return { ids: new Set(ids), navn, type: 'tema', tema: temaId, streng: false };
 }
 
 export function alleSaetninger(bank, kategorier) {
@@ -78,8 +95,9 @@ export function fokusTema(bank, fremskridt, indst) {
 }
 
 // Sætninger til passiv lytning i et tema: nye først, derefter dem, der er hørt længst siden.
-export function passivKoe(bank, fremskridt, indst, temaId) {
-  const ks = aktiveKategorier(bank, indst).filter(k => k.tema === temaId);
+// katIds: Set med kategori-id'er, der skal lyttes til.
+export function passivKoe(bank, fremskridt, indst, katIds) {
+  const ks = bank.kategorier.filter(k => katIds.has(k.id));
   return alleSaetninger(bank, ks).sort((a, b) => {
     const pa = post(fremskridt, a.id), pb = post(fremskridt, b.id);
     return pa.s - pb.s || pa.sidst - pb.sidst;
@@ -87,13 +105,15 @@ export function passivKoe(bank, fremskridt, indst, temaId) {
 }
 
 // Næste sætning til en aktiv runde.
-// 1) fejlkø fra denne tur, 2) forfaldne sætninger (alle aktive temaer), 3) hørte/nye i fokustema.
-export function naesteAktive(bank, fremskridt, indst, temaId, nu, brugt = new Set(), tilfaeldig = Math.random) {
-  const alle = alleSaetninger(bank, aktiveKategorier(bank, indst)).filter(s => !brugt.has(s.id));
+// 1) forfaldne sætninger (alle aktive kategorier, eller kun fokus hvis streng), 2) hørte/nye i fokus, 3) resten.
+// katIds: Set med fokus-kategorier.
+export function naesteAktive(bank, fremskridt, indst, katIds, nu, brugt = new Set(), tilfaeldig = Math.random, streng = false) {
+  const kilde = streng ? bank.kategorier.filter(k => katIds.has(k.id)) : aktiveKategorier(bank, indst);
+  const alle = alleSaetninger(bank, kilde).filter(s => !brugt.has(s.id));
   const forfaldne = alle.filter(s => { const p = post(fremskridt, s.id); return p.s >= 2 && p.due <= nu; })
     .sort((a, b) => post(fremskridt, a.id).due - post(fremskridt, b.id).due);
   if (forfaldne.length) return { saetning: forfaldne[0], grund: 'repetition' };
-  const fokus = alle.filter(s => s.tema === temaId && post(fremskridt, s.id).s <= 1);
+  const fokus = alle.filter(s => katIds.has(s.kategori) && post(fremskridt, s.id).s <= 1);
   const hoerte = fokus.filter(s => post(fremskridt, s.id).s === 1);
   const pulje = hoerte.length ? hoerte : fokus;
   if (pulje.length) return { saetning: pulje[Math.floor(tilfaeldig() * pulje.length)], grund: 'ny' };

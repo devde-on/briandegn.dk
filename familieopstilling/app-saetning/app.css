@@ -75,3 +75,14 @@ body:has(#tur:not([hidden])){background:#120d16}
 .tilvalg-maerke{font-size:13px;color:var(--mute);font-weight:400}
 mark{background:light-dark(#f6e3f0,#4a2c43);color:inherit;border-radius:3px;padding:0 2px}
 .tema{margin-top:0;padding-top:0}
+.kat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.oev-knap{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--pass);color:var(--ink);font-size:14px;font-weight:600;flex:none}
+.oev-knap.hele{margin:0 0 8px}
+.vaelg-tema{border:0;margin:0;padding:0}
+.vaelg-tema>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;font-weight:400;padding:4px 0}
+.vaelg-kat{display:grid;gap:6px;padding:4px 0 10px 32px}
+.fokus-info{background:var(--pass);border-radius:12px;padding:10px 14px;margin:8px 0 0}
+.link{background:none;padding:0;min-height:auto;color:var(--acc);text-decoration:underline;font-weight:600}
+select{width:100%;max-width:100%}
+html,body{overflow-x:clip}
+.felter,.felter>*{min-width:0}
