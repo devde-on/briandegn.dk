@@ -110,3 +110,14 @@ html,body{overflow-x:clip}
 .tilbage-nu{align-self:center;min-height:40px;padding:6px 18px;border-radius:24px;background:#e6f4fd;color:var(--acc);font-weight:700;margin-top:-6px}
 #tur:has(.lyrik:not([hidden])) .tur-tekst{display:none}
 @media (prefers-reduced-motion:reduce){.lyrik li button{transition:none}}
+
+.topbar-titel{color:var(--ink);text-decoration:none;flex:1}
+.hjem-knap{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;border-radius:12px;background:transparent;color:var(--ink)}
+.moerk .hjem-knap{color:#f4f6f8;background:#1d2e45}
+.tur-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.spilvalg{margin-top:16px;gap:8px}
+.spilvalg label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.spilvalg label:has(input:checked){border-color:var(--acc);background:#f3f9ff}
+.spilvalg input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.spilvalg span{display:grid;gap:2px}
+.spilvalg small{color:var(--mute);font-size:14px;line-height:1.35}

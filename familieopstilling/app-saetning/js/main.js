@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-07-b6402e5';
-import { lager } from './lager.js?v=2026-12-07-b6402e5';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-b6402e5';
-import * as tale from './tale.js?v=2026-12-07-b6402e5';
-import { Tur } from './tur.js?v=2026-12-07-b6402e5';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-b6402e5';
-import { normaliser } from './tekst.js?v=2026-12-07-b6402e5';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-07-b6402e5';
+import { VERSION } from './version.js?v=2026-12-07-5dd27e1';
+import { lager } from './lager.js?v=2026-12-07-5dd27e1';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-5dd27e1';
+import * as tale from './tale.js?v=2026-12-07-5dd27e1';
+import { Tur } from './tur.js?v=2026-12-07-5dd27e1';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-5dd27e1';
+import { normaliser } from './tekst.js?v=2026-12-07-5dd27e1';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-07-5dd27e1';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -60,6 +60,8 @@ function visStart() {
   $('tilvalg').innerHTML = bank.kategorier.filter(k => k.tilvalg).map(k => `<label class="tjek"><input type="checkbox" data-tilvalg="${k.id}" ${tilv.has(k.id) ? 'checked' : ''}> ${esc(k.navn)}</label>`).join('');
   $('talelog').checked = !!indst.talelog;
   const oev = new Set(indst.oevelser || []);
+  const spil = oev.size === 1 ? [...oev][0] : oev.size === 3 ? 'blandet' : '';
+  for (const r of document.querySelectorAll('[name=spil]')) r.checked = r.value === spil;
   for (const x of document.querySelectorAll('[data-oevelse]')) x.checked = oev.has(x.dataset.oevelse);
   $('ai-model').innerHTML = MODELLER.map(m => `<option value="${m.id}">${esc(m.navn)}</option>`).join('');
   $('ai-model').value = indst.aiModel || STANDARD_MODEL;
@@ -194,7 +196,7 @@ const ui = {
   slut() {},
 };
 
-let svarLoefte = null;
+let svarLoefte = null, hjemEfterTur = false;
 const tekstTilstand = params.has('tekst') || !tale.kanGenkende();
 if (tekstTilstand) {
   tale.brugTekstKilde(() => new Promise(res => { svarLoefte = res; $('svar').value = ''; $('svar').focus(); }));
@@ -228,6 +230,7 @@ async function startTur(kunLyt = null) {
     tale.slipVaagen(); tale.stopRatknap();
     tur = null;
     $('tur').hidden = true; $('start').hidden = false;
+    if (hjemEfterTur) { hjemEfterTur = false; if (location.hash !== '#oev') location.hash = '#oev'; }
     visStart();
   }
 }
@@ -248,6 +251,17 @@ async function kopier(tekst, besked) {
 function bind() {
   $('start-tur').addEventListener('click', () => startTur());
   $('bare-lyt').addEventListener('click', () => startTur(true));
+  $('spilvalg').addEventListener('change', e => {
+    const v = e.target.value;
+    lager.gemIndst({ ...lager.indst(), oevelser: v === 'blandet' ? ['gentag', 'tema', 'saetning'] : [v] });
+    visStart();
+  });
+  // Hjem: under en tur stopper den først og går så til forsiden.
+  $('tur-hjem').addEventListener('click', () => {
+    hjemEfterTur = true;
+    if (svarLoefte) { svarLoefte(null); svarLoefte = null; }
+    tur && tur.stop();
+  });
   // Tekstvisningen: tryk på en sætning spoler dertil, egen rulning pauser den automatiske.
   const liste = $('tur-liste');
   for (const ev of ['touchstart', 'wheel', 'pointerdown']) liste.addEventListener(ev, () => { brugerRul = Date.now(); }, { passive: true });

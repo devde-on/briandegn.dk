@@ -1,8 +1,8 @@
 // Køreturen: velkomst, passiv opvarmning, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderGentagelse, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-07-b6402e5';
-import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-b6402e5';
-import { logTale, logFejl } from './log.js?v=2026-12-07-b6402e5';
+import { normaliser, vurderGentagelse, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-07-5dd27e1';
+import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-5dd27e1';
+import { logTale, logFejl } from './log.js?v=2026-12-07-5dd27e1';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 // Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
@@ -26,7 +26,11 @@ export class Tur {
       if (this.fase === 'passiv' || this.fase === 'opvarmning' || this.fase === 'lyt') return this.stop();
       return this.tale.afbrydOplaesning();
     }
-    if (navn === 'naeste') { this.springOver = true; this.tale.afbrydOplaesning(); }
+    if (navn === 'naeste') {
+      // Under lytning: hop straks til næste sætning (også midt i pausen).
+      if (this.koe) return this.spolTil((this.nr + 1) % this.koe.length);
+      this.springOver = true; this.tale.afbrydOplaesning();
+    }
     if (navn === 'igen') { this.gentagNu = true; this.tale.afbrydOplaesning(); }
   }
 
@@ -91,7 +95,8 @@ export class Tur {
     if (!this.stoppet) {
       this.fase = 'runder';
       this.vis({ tekst: 'Nu begynder spillet.' });
-      await this.sig('Nu begynder spillet. Svar efter tonen. Du kan altid sige stop, igen eller næste.');
+      const spil = (this.indst.oevelser || []).length === 1 ? { gentag: ' Vi spiller Lyt og gentag.', tema: ' Vi spiller Hvilket tema.', saetning: ' Vi spiller Giv mig en sætning. Jeg siger et undertema, og du siger en sætning fra det.' }[this.indst.oevelser[0]] || '' : '';
+      await this.sig('Nu begynder spillet.' + spil + ' Svar efter tonen. Du kan altid sige stop, igen eller næste.');
       while (!this.stoppet && !this.ingenTale && this.nu() - this.start < turMs) {
         const fortsaet = await this.runde();
         if (!fortsaet) break;
@@ -119,6 +124,7 @@ export class Tur {
     let i = 0;
     while (!this.stoppet && this.nu() - start < ms) {
       const nr = i % koe.length, s = koe[nr];
+      this.nr = nr;
       this.vis({ tekst: s.tekst, info: this.udtale(this.kat(s.kategori).navn), nr });
       this.springOver = false;
       await this.sig(s.tekst);

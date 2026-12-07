@@ -8,13 +8,14 @@
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-07-b6402e5">
+<link rel="stylesheet" href="app.css?v=2026-12-07-5dd27e1">
 </head>
 <body>
 <div id="start">
 <header class="topbar">
   <button id="menu-knap" class="menu-knap" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <p class="topbar-titel" id="topbar-titel">Sætningsarbejde</p>
+  <a href="#oev" class="topbar-titel" id="topbar-titel">Sætningsarbejde</a>
+  <a href="#oev" id="hjem" class="hjem-knap" aria-label="Hjem til forsiden"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 <nav id="menu" class="menu" hidden>
   <a href="#oev" data-til="oev">Øv</a>
@@ -27,6 +28,12 @@
     <h1>Sætningsarbejde</h1>
     <p id="dagens" class="mute"></p>
     <p id="fokus-info" class="fokus-info" hidden>Du har valgt at øve <b id="fokus-navn"></b>. <button id="fokus-nulstil" type="button" class="link">Tilbage til automatisk</button></p>
+    <fieldset class="spilvalg" id="spilvalg"><legend>Hvad vil du spille?</legend>
+      <label><input type="radio" name="spil" value="blandet"> <span><b>Blandet</b><small>Alle tre øvelser skiftes</small></span></label>
+      <label><input type="radio" name="spil" value="gentag"> <span><b>Lyt og gentag</b><small>Appen siger en sætning, du gentager den</small></span></label>
+      <label><input type="radio" name="spil" value="tema"> <span><b>Hvilket tema?</b><small>Appen siger en sætning, du siger temaet</small></span></label>
+      <label><input type="radio" name="spil" value="saetning"> <span><b>Giv mig en sætning</b><small>Appen siger et undertema, du siger en sætning. Meningen tæller, ikke ordlyden</small></span></label>
+    </fieldset>
     <button id="start-tur" class="stor">START</button>
     <button id="bare-lyt" class="sek bred">Bare lyt</button>
     <p id="advarsel" class="advarsel" hidden></p>
@@ -98,7 +105,7 @@
 </div>
 
 <main id="tur" class="skaerm moerk" hidden>
-  <p id="tur-fase" class="fase"></p>
+  <div class="tur-top"><p id="tur-fase" class="fase"></p><button id="tur-hjem" type="button" class="hjem-knap" aria-label="Stop og gå hjem til forsiden"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <p id="tur-tekst" class="tur-tekst"></p>
   <p id="tur-info" class="tur-info"></p>
   <ol id="tur-liste" class="lyrik" hidden aria-label="Sætningerne der læses op. Tryk for at spole."></ol>
@@ -118,6 +125,6 @@
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-07-b6402e5"></script>
+<script type="module" src="js/main.js?v=2026-12-07-5dd27e1"></script>
 </body>
 </html>
