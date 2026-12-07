@@ -4,7 +4,8 @@ import { lager } from './lager.js';
 import { logFejl, fejlrapport, rydGammelTalelog } from './log.js';
 import * as tale from './tale.js';
 import { Tur } from './tur.js';
-import { temaStatus, fokusTema, antalForfaldne, dageITraek, STATUS } from './plan.js';
+import { temaStatus, fokusTema, antalForfaldne, dageITraek, STATUS, post } from './plan.js';
+import { normaliser } from './tekst.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -52,6 +53,58 @@ function visStart() {
   if (!tale.kanGenkende()) adv.push('Din browser understøtter ikke talegenkendelse. Spillet kører i testtilstand med tekstfelt.');
   $('advarsel').hidden = !adv.length;
   $('advarsel').textContent = adv.join(' ');
+}
+
+// Navigation med burgermenu. Siderne vælges via #oev, #saetninger, #indstillinger og #data.
+const VISNINGER = { oev: 'Sætningsarbejde', saetninger: 'Sætninger', indstillinger: 'Indstillinger', data: 'Data og fejl' };
+function menu(aaben) {
+  $('menu').hidden = !aaben;
+  $('menu-knap').setAttribute('aria-expanded', String(aaben));
+}
+function visVisning() {
+  const navn = VISNINGER[location.hash.slice(1)] ? location.hash.slice(1) : 'oev';
+  for (const el of document.querySelectorAll('[data-visning]')) el.hidden = el.dataset.visning !== navn;
+  for (const a of document.querySelectorAll('[data-til]')) { if (a.dataset.til === navn) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  $('topbar-titel').textContent = VISNINGER[navn];
+  menu(false);
+  if (navn === 'saetninger') visBank();
+  visStart();
+  window.scrollTo(0, 0);
+}
+
+// Sætningerne på skrift: temaer folder ud med kategorier og sætninger. Søgning åbner temaer med fund.
+function fremhaev(tekst, ordListe) {
+  let html = esc(tekst);
+  for (const o of ordListe) {
+    if (o.length < 2) continue;
+    const re = new RegExp('(' + o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    html = html.replace(re, '<mark>$1</mark>');
+  }
+  return html;
+}
+function visBank() {
+  const f = lager.fremskridt();
+  const q = normaliser($('soeg').value);
+  const ordListe = q ? q.split(' ') : [];
+  const passer = t => !q || ordListe.every(o => normaliser(t).includes(o));
+  const aabne = new Set([...document.querySelectorAll('#bank details[open]')].map(d => d.dataset.tema));
+  let fund = 0;
+  $('bank').innerHTML = bank.temaer.map(t => {
+    const kats = bank.kategorier.filter(k => k.tema === t.id).map(k => {
+      const ss = k.saetninger.filter(s => passer(s.tekst) || passer(k.navn));
+      if (!ss.length) return '';
+      fund += ss.length;
+      return `<div class="kat"><h3>${esc(k.navn)}${k.tilvalg ? ' <span class="tilvalg-maerke">(svært tema)</span>' : ''}</h3><ul>${ss.map(s => {
+        const st = post(f, s.id).s;
+        return `<li><span class="prik${st ? ' s' + st : ''}" title="${STATUS[st]}" aria-label="${STATUS[st]}"></span><span>${fremhaev(s.tekst, ordListe)}</span></li>`;
+      }).join('')}</ul></div>`;
+    }).join('');
+    if (!kats) return '';
+    const antal = bank.kategorier.filter(k => k.tema === t.id).reduce((n, k) => n + k.saetninger.length, 0);
+    const aaben = q || aabne.has(t.id) ? ' open' : '';
+    return `<details class="tema" data-tema="${t.id}"${aaben}><summary>${esc(t.navn)}<span class="tema-antal">${antal} sætninger</span></summary>${kats}</details>`;
+  }).join('') || '<p class="mute">Ingen sætninger passer til søgningen.</p>';
+  $('soeg-antal').textContent = q ? `${fund} ${fund === 1 ? 'sætning' : 'sætninger'} fundet` : '';
 }
 
 function gemIndstFraForm() {
@@ -132,6 +185,9 @@ async function kopier(tekst, besked) {
 
 function bind() {
   $('start-tur').addEventListener('click', startTur);
+  $('menu-knap').addEventListener('click', () => menu($('menu').hidden));
+  window.addEventListener('hashchange', visVisning);
+  $('soeg').addEventListener('input', visBank);
   $('tur-stop').addEventListener('click', () => { if (svarLoefte) { svarLoefte(null); svarLoefte = null; } tur && tur.stop(); });
   $('tur-naeste').addEventListener('click', () => { if (svarLoefte) { svarLoefte('næste'); svarLoefte = null; } else tur && tur.knap('naeste'); });
   $('indst').addEventListener('change', gemIndstFraForm);
@@ -168,7 +224,7 @@ async function init() {
   try { bank = await hentBank(); }
   catch (e) { logFejl('bank-hent', e.message); $('dagens').textContent = 'Sætningsbanken kunne ikke hentes. Tjek forbindelsen og genindlæs.'; return; }
   bind();
-  visStart();
+  visVisning();
   if ('serviceWorker' in navigator && !params.has('nosw') && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(e => logFejl('sw', e.message));
   }

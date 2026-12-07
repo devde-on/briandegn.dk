@@ -11,23 +11,37 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<main id="start" class="skaerm">
-  <header class="top">
+<div id="start">
+<header class="topbar">
+  <button id="menu-knap" class="menu-knap" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <p class="topbar-titel" id="topbar-titel">Sætningsarbejde</p>
+</header>
+<nav id="menu" class="menu" hidden>
+  <a href="#oev" data-til="oev">Øv</a>
+  <a href="#saetninger" data-til="saetninger">Sætninger</a>
+  <a href="#indstillinger" data-til="indstillinger">Indstillinger</a>
+  <a href="#data" data-til="data">Data og fejl</a>
+</nav>
+<main class="skaerm">
+  <section data-visning="oev">
     <h1>Sætningsarbejde</h1>
     <p id="dagens" class="mute"></p>
-  </header>
-
-  <button id="start-tur" class="stor">Start tur</button>
-  <p id="advarsel" class="advarsel" hidden></p>
-
-  <section>
+    <button id="start-tur" class="stor">Start tur</button>
+    <p id="advarsel" class="advarsel" hidden></p>
     <h2>Dit fremskridt</h2>
     <div id="status" class="status"></div>
     <p class="forklaring"><span class="pk s1"></span>Hørt <span class="pk s2"></span>Øvet <span class="pk s3"></span>Sikker</p>
   </section>
 
-  <details>
-    <summary>Indstillinger</summary>
+  <section data-visning="saetninger" hidden>
+    <h1>Sætninger</h1>
+    <label class="soeg"><span class="mute lille">Søg i alle sætninger</span><input id="soeg" type="search" autocomplete="off" placeholder="fx skyld, mor, tak"></label>
+    <p id="soeg-antal" class="mute lille" role="status"></p>
+    <div id="bank"></div>
+  </section>
+
+  <section data-visning="indstillinger" hidden>
+    <h1>Indstillinger</h1>
     <form id="indst" class="felter">
       <label>Turens længde
         <select name="turMinutter"><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option></select>
@@ -51,10 +65,10 @@
       </fieldset>
       <label class="tjek"><input type="checkbox" name="ratknap"> Brug ratknap eller headsetknap (play/pause)</label>
     </form>
-  </details>
+  </section>
 
-  <details>
-    <summary>Data og fejl</summary>
+  <section data-visning="data" hidden>
+    <h1>Data og fejl</h1>
     <div class="felter">
       <button id="eksport" type="button" class="sek">Gem backup af fremskridt</button>
       <label class="sek fil">Hent backup<input id="importer" type="file" accept="application/json,.json"></label>
@@ -64,9 +78,10 @@
       <button id="nulstil" type="button" class="sek fare">Nulstil alt fremskridt</button>
       <p id="data-besked" class="mute" role="status"></p>
     </div>
-  </details>
+  </section>
   <p class="mute lille fod">Version <span id="version"></span>. Et øveredskab, ikke en erstatning for terapi eller supervision.</p>
 </main>
+</div>
 
 <main id="tur" class="skaerm moerk" hidden>
   <p id="tur-fase" class="fase"></p>

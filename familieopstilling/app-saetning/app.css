@@ -49,3 +49,29 @@ body:has(#tur:not([hidden])){background:#120d16}
 .dialog{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:20px}
 .dialog>div{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:420px;width:100%}
 @media (prefers-reduced-motion:no-preference){.lytter{animation:puls 1.2s ease-in-out infinite}@keyframes puls{50%{opacity:.45}}}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-titel{margin:0;font-weight:700}
+.menu-knap{width:48px;height:48px;padding:12px;background:transparent;display:grid;align-content:center;gap:5px;border-radius:12px}
+.menu-knap span{display:block;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.menu-knap[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-knap[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-knap[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.menu{position:sticky;top:65px;z-index:4;display:grid;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 24px #0002}
+.menu a{display:block;padding:15px 22px;color:var(--ink);text-decoration:none;font-size:19px;font-weight:600;border-top:1px solid var(--line)}
+.menu a[aria-current=page]{color:var(--acc)}
+.soeg{display:grid;gap:4px;margin:6px 0}
+.tema{border-top:1px solid var(--line)}
+.tema>summary{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:19px;padding:14px 0;list-style:none}
+.tema>summary::-webkit-details-marker{display:none}
+.tema>summary::after{content:"+";font-size:24px;color:var(--mute);line-height:1}
+.tema[open]>summary::after{content:"–"}
+.tema-antal{margin-left:auto;font-weight:400;font-size:14px;color:var(--mute)}
+.kat{margin:4px 0 18px}
+.kat h3{font-size:16px;margin:10px 0 6px;color:var(--acc)}
+.kat ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.kat li{display:flex;gap:10px;align-items:baseline;padding:5px 0}
+.prik{flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);transform:translateY(1px)}
+.prik.s1,.prik.s2,.prik.s3{border:0}
+.tilvalg-maerke{font-size:13px;color:var(--mute);font-weight:400}
+mark{background:light-dark(#f6e3f0,#4a2c43);color:inherit;border-radius:3px;padding:0 2px}
+.tema{margin-top:0;padding-top:0}
