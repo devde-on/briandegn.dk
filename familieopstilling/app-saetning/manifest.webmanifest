@@ -1,0 +1,12 @@
+{
+  "name": "Sætningsarbejde",
+  "short_name": "Sætninger",
+  "lang": "da",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#16111a",
+  "theme_color": "#1b1420",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

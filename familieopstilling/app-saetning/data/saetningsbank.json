@@ -1,0 +1,3564 @@
+{
+ "kilde": "Sætningsarbejde i familieopstilling (PDF), 54 kategorier, 686 sætninger",
+ "version": 1,
+ "temaer": [
+  {
+   "id": "grundlaget",
+   "navn": "Grundlaget",
+   "kategorier": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "noegleord": [
+    "grundlaget",
+    "grundlag"
+   ]
+  },
+  {
+   "id": "foraeldrene",
+   "navn": "Forældrene og livet",
+   "kategorier": [
+    5,
+    6,
+    7,
+    8,
+    28,
+    46,
+    47
+   ],
+   "noegleord": [
+    "forældrene og livet",
+    "forældrene"
+   ]
+  },
+  {
+   "id": "byrder",
+   "navn": "Byrder og ansvar",
+   "kategorier": [
+    9,
+    10,
+    11,
+    32,
+    41,
+    42,
+    43
+   ],
+   "noegleord": [
+    "byrder og ansvar",
+    "byrder"
+   ]
+  },
+  {
+   "id": "skaebne",
+   "navn": "Skæbne og loyalitet",
+   "kategorier": [
+    12,
+    13,
+    14,
+    34,
+    35,
+    52
+   ],
+   "noegleord": [
+    "skæbne og loyalitet",
+    "skæbne"
+   ]
+  },
+  {
+   "id": "doed",
+   "navn": "Død og tab",
+   "kategorier": [
+    16,
+    17,
+    18,
+    19
+   ],
+   "noegleord": [
+    "død og tab",
+    "tab"
+   ]
+  },
+  {
+   "id": "par-boern",
+   "navn": "Par og børn",
+   "kategorier": [
+    15,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    48,
+    49,
+    50,
+    51
+   ],
+   "noegleord": [
+    "par og børn",
+    "par",
+    "børn"
+   ]
+  },
+  {
+   "id": "svaere",
+   "navn": "Svære temaer",
+   "kategorier": [
+    27,
+    29,
+    30,
+    31,
+    33,
+    36,
+    37,
+    40
+   ],
+   "noegleord": [
+    "svære temaer",
+    "svære"
+   ]
+  },
+  {
+   "id": "mod-livet",
+   "navn": "Mod livet",
+   "kategorier": [
+    38,
+    39,
+    44,
+    45,
+    53,
+    54
+   ],
+   "noegleord": [
+    "mod livet"
+   ]
+  }
+ ],
+ "kategorier": [
+  {
+   "id": 1,
+   "navn": "At se og anerkende",
+   "tema": "grundlaget",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k01-s01",
+     "tekst": "Jeg ser dig."
+    },
+    {
+     "id": "k01-s02",
+     "tekst": "Nu ser jeg dig."
+    },
+    {
+     "id": "k01-s03",
+     "tekst": "Jeg ser dig, som du er."
+    },
+    {
+     "id": "k01-s04",
+     "tekst": "Jeg ser, at du er her."
+    },
+    {
+     "id": "k01-s05",
+     "tekst": "Jeg ser, hvad der skete."
+    },
+    {
+     "id": "k01-s06",
+     "tekst": "Jeg ser, at det var sådan."
+    },
+    {
+     "id": "k01-s07",
+     "tekst": "Jeg anerkender det, der skete."
+    },
+    {
+     "id": "k01-s08",
+     "tekst": "Jeg lader det være sandt."
+    },
+    {
+     "id": "k01-s09",
+     "tekst": "Jeg holder op med at vende mig væk."
+    },
+    {
+     "id": "k01-s10",
+     "tekst": "Jeg ser det nu."
+    },
+    {
+     "id": "k01-s11",
+     "tekst": "Jeg ser din smerte."
+    },
+    {
+     "id": "k01-s12",
+     "tekst": "Jeg ser, hvad det kostede dig."
+    },
+    {
+     "id": "k01-s13",
+     "tekst": "Jeg ser, at jeg ikke har set dig før."
+    },
+    {
+     "id": "k01-s14",
+     "tekst": "Jeg ser dig uden at ville ændre dig."
+    },
+    {
+     "id": "k01-s15",
+     "tekst": "Ja. Sådan var det."
+    }
+   ],
+   "noegleord": [
+    "se og anerkende",
+    "anerkende",
+    "anerkendelse",
+    "at se"
+   ]
+  },
+  {
+   "id": 2,
+   "navn": "Tilhørsforhold",
+   "tema": "grundlaget",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k02-s01",
+     "tekst": "Du hører til."
+    },
+    {
+     "id": "k02-s02",
+     "tekst": "Du hører også til."
+    },
+    {
+     "id": "k02-s03",
+     "tekst": "Du er en af os."
+    },
+    {
+     "id": "k02-s04",
+     "tekst": "Der er også en plads til dig."
+    },
+    {
+     "id": "k02-s05",
+     "tekst": "Din plads er her."
+    },
+    {
+     "id": "k02-s06",
+     "tekst": "Jeg anerkender din plads."
+    },
+    {
+     "id": "k02-s07",
+     "tekst": "Ingen kan tage din plads."
+    },
+    {
+     "id": "k02-s08",
+     "tekst": "Jeg ser, at du hører til, også selv om det var svært."
+    },
+    {
+     "id": "k02-s09",
+     "tekst": "Du behøver ikke længere være glemt."
+    },
+    {
+     "id": "k02-s10",
+     "tekst": "Jeg tager dig med i mit billede af familien."
+    },
+    {
+     "id": "k02-s11",
+     "tekst": "Fra nu af tæller jeg dig med."
+    },
+    {
+     "id": "k02-s12",
+     "tekst": "Jeg giver dig tilbage din plads blandt os."
+    },
+    {
+     "id": "k02-s13",
+     "tekst": "Du var der, og du hører til."
+    }
+   ],
+   "noegleord": [
+    "tilhørsforhold",
+    "tilhøre",
+    "høre til"
+   ]
+  },
+  {
+   "id": 3,
+   "navn": "Udelukkede og glemte familiemedlemmer",
+   "tema": "grundlaget",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k03-s01",
+     "tekst": "Jeg ser, at du blev udelukket."
+    },
+    {
+     "id": "k03-s02",
+     "tekst": "Jeg ser, at ingen talte om dig."
+    },
+    {
+     "id": "k03-s03",
+     "tekst": "Jeg ser, at du blev glemt."
+    },
+    {
+     "id": "k03-s04",
+     "tekst": "Jeg ser, at vi vendte os væk fra dig."
+    },
+    {
+     "id": "k03-s05",
+     "tekst": "Nu ser jeg dig."
+    },
+    {
+     "id": "k03-s06",
+     "tekst": "Du behøver ikke længere være skjult."
+    },
+    {
+     "id": "k03-s07",
+     "tekst": "Du hører til ligesom de andre."
+    },
+    {
+     "id": "k03-s08",
+     "tekst": "Jeg lader dig få din egen plads."
+    },
+    {
+     "id": "k03-s09",
+     "tekst": "Jeg behøver ikke repræsentere dig."
+    },
+    {
+     "id": "k03-s10",
+     "tekst": "Jeg behøver ikke gentage din skæbne for at huske dig."
+    },
+    {
+     "id": "k03-s11",
+     "tekst": "Jeg ærer dig ved at se dig."
+    },
+    {
+     "id": "k03-s12",
+     "tekst": "Du er dig, og jeg er mig."
+    },
+    {
+     "id": "k03-s13",
+     "tekst": "Din plads er din. Min plads er min."
+    }
+   ],
+   "noegleord": [
+    "udelukkede",
+    "glemte",
+    "udelukket",
+    "glemt"
+   ]
+  },
+  {
+   "id": 4,
+   "navn": "Orden mellem generationerne",
+   "tema": "grundlaget",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k04-s01",
+     "tekst": "Du kom før mig."
+    },
+    {
+     "id": "k04-s02",
+     "tekst": "Jeg kom efter dig."
+    },
+    {
+     "id": "k04-s03",
+     "tekst": "Du er den store, og jeg er den lille."
+    },
+    {
+     "id": "k04-s04",
+     "tekst": "Jeg er den lille i forhold til dig."
+    },
+    {
+     "id": "k04-s05",
+     "tekst": "Jeg står bag dig i rækkefølgen."
+    },
+    {
+     "id": "k04-s06",
+     "tekst": "Jeg respekterer, at du kom før."
+    },
+    {
+     "id": "k04-s07",
+     "tekst": "Jeg tager min plads efter dig."
+    },
+    {
+     "id": "k04-s08",
+     "tekst": "Jeg lader dem, der kom før mig, stå foran mig."
+    },
+    {
+     "id": "k04-s09",
+     "tekst": "Jeg behøver ikke stå foran dig."
+    },
+    {
+     "id": "k04-s10",
+     "tekst": "Jeg bliver på min plads."
+    },
+    {
+     "id": "k04-s11",
+     "tekst": "Jeg tager kun den plads, der er min."
+    },
+    {
+     "id": "k04-s12",
+     "tekst": "Jeg respekterer din plads og tager min egen."
+    }
+   ],
+   "noegleord": [
+    "orden",
+    "generationer",
+    "orden mellem generationerne",
+    "rækkefølge"
+   ]
+  },
+  {
+   "id": 5,
+   "navn": "Barn og forælder",
+   "tema": "foraeldrene",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k05-s01",
+     "tekst": "Du er min mor, og jeg er dit barn."
+    },
+    {
+     "id": "k05-s02",
+     "tekst": "Du er min far, og jeg er dit barn."
+    },
+    {
+     "id": "k05-s03",
+     "tekst": "Du er den voksne, og jeg er barnet."
+    },
+    {
+     "id": "k05-s04",
+     "tekst": "Jeg er kun barnet."
+    },
+    {
+     "id": "k05-s05",
+     "tekst": "Jeg behøver ikke passe på dig."
+    },
+    {
+     "id": "k05-s06",
+     "tekst": "Jeg behøver ikke redde dig."
+    },
+    {
+     "id": "k05-s07",
+     "tekst": "Jeg behøver ikke bære dig."
+    },
+    {
+     "id": "k05-s08",
+     "tekst": "Jeg lader dig være den store."
+    },
+    {
+     "id": "k05-s09",
+     "tekst": "Jeg tager min plads som dit barn."
+    },
+    {
+     "id": "k05-s10",
+     "tekst": "Jeg giver dig din plads som min forælder."
+    },
+    {
+     "id": "k05-s11",
+     "tekst": "Det, der er dit, lader jeg være dit."
+    },
+    {
+     "id": "k05-s12",
+     "tekst": "Det, der er mit, tager jeg med mig."
+    }
+   ],
+   "noegleord": [
+    "barn og forælder",
+    "forælder",
+    "forældre"
+   ]
+  },
+  {
+   "id": 6,
+   "navn": "Mor",
+   "tema": "foraeldrene",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k06-s01",
+     "tekst": "Du er min mor."
+    },
+    {
+     "id": "k06-s02",
+     "tekst": "Du er den eneste mor, jeg har."
+    },
+    {
+     "id": "k06-s03",
+     "tekst": "Jeg tager dig som min mor."
+    },
+    {
+     "id": "k06-s04",
+     "tekst": "Jeg tager imod livet gennem dig."
+    },
+    {
+     "id": "k06-s05",
+     "tekst": "Jeg tager det, du kunne give."
+    },
+    {
+     "id": "k06-s06",
+     "tekst": "Jeg lader det, du ikke kunne give, være."
+    },
+    {
+     "id": "k06-s07",
+     "tekst": "Jeg ser dig som kvinden, du også er."
+    },
+    {
+     "id": "k06-s08",
+     "tekst": "Jeg lader dig have dit eget liv."
+    },
+    {
+     "id": "k06-s09",
+     "tekst": "Jeg lader din historie være din."
+    },
+    {
+     "id": "k06-s10",
+     "tekst": "Jeg tager min plads som din datter."
+    },
+    {
+     "id": "k06-s11",
+     "tekst": "Jeg tager min plads som din søn."
+    },
+    {
+     "id": "k06-s12",
+     "tekst": "Tak for livet."
+    },
+    {
+     "id": "k06-s13",
+     "tekst": "Det er nok."
+    },
+    {
+     "id": "k06-s14",
+     "tekst": "Jeg tager livet videre."
+    }
+   ],
+   "noegleord": [
+    "mor",
+    "moderen",
+    "mødre"
+   ]
+  },
+  {
+   "id": 7,
+   "navn": "Far",
+   "tema": "foraeldrene",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k07-s01",
+     "tekst": "Du er min far."
+    },
+    {
+     "id": "k07-s02",
+     "tekst": "Du er den eneste far, jeg har."
+    },
+    {
+     "id": "k07-s03",
+     "tekst": "Jeg tager dig som min far."
+    },
+    {
+     "id": "k07-s04",
+     "tekst": "Jeg tager imod livet gennem dig."
+    },
+    {
+     "id": "k07-s05",
+     "tekst": "Jeg tager det, du kunne give."
+    },
+    {
+     "id": "k07-s06",
+     "tekst": "Jeg lader det, du ikke kunne give, være."
+    },
+    {
+     "id": "k07-s07",
+     "tekst": "Jeg ser dig som den mand, du også er."
+    },
+    {
+     "id": "k07-s08",
+     "tekst": "Jeg lader dig have dit eget liv."
+    },
+    {
+     "id": "k07-s09",
+     "tekst": "Jeg lader din historie være din."
+    },
+    {
+     "id": "k07-s10",
+     "tekst": "Jeg tager min plads som din datter."
+    },
+    {
+     "id": "k07-s11",
+     "tekst": "Jeg tager min plads som din søn."
+    },
+    {
+     "id": "k07-s12",
+     "tekst": "Tak for livet."
+    },
+    {
+     "id": "k07-s13",
+     "tekst": "Jeg tager livet videre."
+    }
+   ],
+   "noegleord": [
+    "far",
+    "faderen",
+    "fædre"
+   ]
+  },
+  {
+   "id": 8,
+   "navn": "At tage livet",
+   "tema": "foraeldrene",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k08-s01",
+     "tekst": "Jeg tager livet."
+    },
+    {
+     "id": "k08-s02",
+     "tekst": "Jeg tager livet, som det kom til mig."
+    },
+    {
+     "id": "k08-s03",
+     "tekst": "Jeg tager det hele."
+    },
+    {
+     "id": "k08-s04",
+     "tekst": "Jeg tager livet til den pris, det havde."
+    },
+    {
+     "id": "k08-s05",
+     "tekst": "Jeg tager det uden at kræve, at fortiden havde været anderledes."
+    },
+    {
+     "id": "k08-s06",
+     "tekst": "Jeg siger ja til livet."
+    },
+    {
+     "id": "k08-s07",
+     "tekst": "Jeg tager min plads blandt de levende."
+    },
+    {
+     "id": "k08-s08",
+     "tekst": "Jeg vil gøre noget godt med det liv, jeg har fået."
+    },
+    {
+     "id": "k08-s09",
+     "tekst": "Jeg vil lade livet komme videre gennem mig."
+    },
+    {
+     "id": "k08-s10",
+     "tekst": "Jeg vil leve så fuldt, som jeg kan."
+    },
+    {
+     "id": "k08-s11",
+     "tekst": "Tak for livet."
+    },
+    {
+     "id": "k08-s12",
+     "tekst": "Jeg tager imod."
+    }
+   ],
+   "noegleord": [
+    "tage livet",
+    "livet"
+   ]
+  },
+  {
+   "id": 9,
+   "navn": "At give byrder tilbage",
+   "tema": "byrder",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k09-s01",
+     "tekst": "Det her tilhører dig."
+    },
+    {
+     "id": "k09-s02",
+     "tekst": "Det er ikke mit."
+    },
+    {
+     "id": "k09-s03",
+     "tekst": "Jeg har båret det for dig."
+    },
+    {
+     "id": "k09-s04",
+     "tekst": "Jeg har båret det af kærlighed."
+    },
+    {
+     "id": "k09-s05",
+     "tekst": "Nu giver jeg det tilbage."
+    },
+    {
+     "id": "k09-s06",
+     "tekst": "Jeg lader det blive hos dig."
+    },
+    {
+     "id": "k09-s07",
+     "tekst": "Jeg giver dig dit tilbage med respekt."
+    },
+    {
+     "id": "k09-s08",
+     "tekst": "Jeg beholder kun det, der er mit."
+    },
+    {
+     "id": "k09-s09",
+     "tekst": "Jeg lader din smerte være din."
+    },
+    {
+     "id": "k09-s10",
+     "tekst": "Jeg lader din sorg være din."
+    },
+    {
+     "id": "k09-s11",
+     "tekst": "Jeg lader din skyld være din."
+    },
+    {
+     "id": "k09-s12",
+     "tekst": "Jeg lader dit ansvar være dit."
+    },
+    {
+     "id": "k09-s13",
+     "tekst": "Jeg behøver ikke bære dette for at høre til."
+    },
+    {
+     "id": "k09-s14",
+     "tekst": "Jeg behøver ikke lide for at være loyal mod dig."
+    },
+    {
+     "id": "k09-s15",
+     "tekst": "Jeg giver det tilbage til den tid og de mennesker, det tilhører."
+    }
+   ],
+   "noegleord": [
+    "byrder",
+    "give byrder tilbage",
+    "byrde",
+    "give tilbage"
+   ]
+  },
+  {
+   "id": 10,
+   "navn": "Eget ansvar",
+   "tema": "byrder",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k10-s01",
+     "tekst": "Det her er mit."
+    },
+    {
+     "id": "k10-s02",
+     "tekst": "Det her er min del."
+    },
+    {
+     "id": "k10-s03",
+     "tekst": "Jeg tager ansvar for min del."
+    },
+    {
+     "id": "k10-s04",
+     "tekst": "Jeg står ved det, jeg gjorde."
+    },
+    {
+     "id": "k10-s05",
+     "tekst": "Jeg ser konsekvenserne af det, jeg gjorde."
+    },
+    {
+     "id": "k10-s06",
+     "tekst": "Jeg lader konsekvenserne være mine."
+    },
+    {
+     "id": "k10-s07",
+     "tekst": "Jeg undskylder ikke det, jeg gjorde."
+    },
+    {
+     "id": "k10-s08",
+     "tekst": "Jeg kan ikke gøre det ugjort."
+    },
+    {
+     "id": "k10-s09",
+     "tekst": "Jeg tager det på mig, der tilhører mig."
+    },
+    {
+     "id": "k10-s10",
+     "tekst": "Din del lader jeg være din."
+    },
+    {
+     "id": "k10-s11",
+     "tekst": "Jeg tager hverken mere eller mindre end min del."
+    }
+   ],
+   "noegleord": [
+    "eget ansvar",
+    "ansvar"
+   ]
+  },
+  {
+   "id": 11,
+   "navn": "Skyld",
+   "tema": "byrder",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k11-s01",
+     "tekst": "Jeg ser din skyld."
+    },
+    {
+     "id": "k11-s02",
+     "tekst": "Jeg lader din skyld blive hos dig."
+    },
+    {
+     "id": "k11-s03",
+     "tekst": "Jeg behøver ikke være skyldig sammen med dig."
+    },
+    {
+     "id": "k11-s04",
+     "tekst": "Jeg respekterer, at det er dit ansvar."
+    },
+    {
+     "id": "k11-s05",
+     "tekst": "Jeg tager min egen skyld på mig."
+    },
+    {
+     "id": "k11-s06",
+     "tekst": "Jeg lader dig bære konsekvenserne af det, du gjorde."
+    },
+    {
+     "id": "k11-s07",
+     "tekst": "Jeg behøver ikke betale for dig."
+    },
+    {
+     "id": "k11-s08",
+     "tekst": "Jeg behøver ikke sone for det, en anden gjorde."
+    },
+    {
+     "id": "k11-s09",
+     "tekst": "Jeg står ved min del."
+    },
+    {
+     "id": "k11-s10",
+     "tekst": "Jeg lader resten blive, hvor det hører hjemme."
+    }
+   ],
+   "noegleord": [
+    "skyld"
+   ]
+  },
+  {
+   "id": 12,
+   "navn": "Skæbne",
+   "tema": "skaebne",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k12-s01",
+     "tekst": "Jeg ser din skæbne."
+    },
+    {
+     "id": "k12-s02",
+     "tekst": "Jeg respekterer din skæbne."
+    },
+    {
+     "id": "k12-s03",
+     "tekst": "Jeg ærer din skæbne."
+    },
+    {
+     "id": "k12-s04",
+     "tekst": "Jeg lader din skæbne være din."
+    },
+    {
+     "id": "k12-s05",
+     "tekst": "Jeg kan ikke ændre din skæbne."
+    },
+    {
+     "id": "k12-s06",
+     "tekst": "Jeg kan ikke bære den for dig."
+    },
+    {
+     "id": "k12-s07",
+     "tekst": "Jeg kan ikke gøre det ugjort."
+    },
+    {
+     "id": "k12-s08",
+     "tekst": "Jeg holder op med at kæmpe mod det, der allerede er sket."
+    },
+    {
+     "id": "k12-s09",
+     "tekst": "Jeg bøjer mig for det, der var."
+    },
+    {
+     "id": "k12-s10",
+     "tekst": "Jeg lader det være stort."
+    },
+    {
+     "id": "k12-s11",
+     "tekst": "Jeg gør mig lille over for det, jeg ikke kan ændre."
+    },
+    {
+     "id": "k12-s12",
+     "tekst": "Jeg lader dig have din vej, og jeg tager min."
+    },
+    {
+     "id": "k12-s13",
+     "tekst": "Se venligt på mig, hvis min skæbne bliver lettere end din."
+    }
+   ],
+   "noegleord": [
+    "skæbne"
+   ]
+  },
+  {
+   "id": 13,
+   "navn": "Loyalitet og retten til at få det bedre",
+   "tema": "skaebne",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k13-s01",
+     "tekst": "Jeg har prøvet at være som dig."
+    },
+    {
+     "id": "k13-s02",
+     "tekst": "Jeg har prøvet at følge dig."
+    },
+    {
+     "id": "k13-s03",
+     "tekst": "Jeg har prøvet at bære det samme som dig."
+    },
+    {
+     "id": "k13-s04",
+     "tekst": "Jeg troede, jeg måtte lide for at høre til."
+    },
+    {
+     "id": "k13-s05",
+     "tekst": "Nu gør jeg det anderledes."
+    },
+    {
+     "id": "k13-s06",
+     "tekst": "Jeg hører stadig til, selv om jeg gør det anderledes."
+    },
+    {
+     "id": "k13-s07",
+     "tekst": "Min kærlighed til dig kræver ikke, at jeg gentager dit liv."
+    },
+    {
+     "id": "k13-s08",
+     "tekst": "Jeg ærer dig ved at leve mit eget liv."
+    },
+    {
+     "id": "k13-s09",
+     "tekst": "Se venligt på mig, hvis det går mig godt."
+    },
+    {
+     "id": "k13-s10",
+     "tekst": "Se venligt på mig, hvis jeg får mere end dig."
+    },
+    {
+     "id": "k13-s11",
+     "tekst": "Se venligt på mig, hvis jeg bliver lykkelig."
+    },
+    {
+     "id": "k13-s12",
+     "tekst": "Jeg tillader mig at have det godt."
+    },
+    {
+     "id": "k13-s13",
+     "tekst": "Jeg vælger en lettere vej, hvis den er åben for mig."
+    }
+   ],
+   "noegleord": [
+    "loyalitet",
+    "retten til at få det bedre"
+   ]
+  },
+  {
+   "id": 14,
+   "navn": "Velsignelse og tilladelse",
+   "tema": "skaebne",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k14-s01",
+     "tekst": "Se venligt på mig."
+    },
+    {
+     "id": "k14-s02",
+     "tekst": "Se venligt på mig, når jeg går."
+    },
+    {
+     "id": "k14-s03",
+     "tekst": "Se venligt på mig, når jeg går videre."
+    },
+    {
+     "id": "k14-s04",
+     "tekst": "Giv mig din velsignelse, hvis du kan."
+    },
+    {
+     "id": "k14-s05",
+     "tekst": "Jeg tager din velsignelse med mig."
+    },
+    {
+     "id": "k14-s06",
+     "tekst": "Se venligt på mig, hvis jeg vælger anderledes."
+    },
+    {
+     "id": "k14-s07",
+     "tekst": "Se venligt på mine børn."
+    },
+    {
+     "id": "k14-s08",
+     "tekst": "Se venligt på min partner."
+    },
+    {
+     "id": "k14-s09",
+     "tekst": "Se venligt på det liv, jeg skaber."
+    },
+    {
+     "id": "k14-s10",
+     "tekst": "Jeg går videre med respekt for dig."
+    },
+    {
+     "id": "k14-s11",
+     "tekst": "Jeg går min egen vej og beholder dig i mit hjerte."
+    }
+   ],
+   "noegleord": [
+    "velsignelse",
+    "tilladelse"
+   ]
+  },
+  {
+   "id": 15,
+   "navn": "Søskende",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k15-s01",
+     "tekst": "Du er min bror."
+    },
+    {
+     "id": "k15-s02",
+     "tekst": "Du er min søster."
+    },
+    {
+     "id": "k15-s03",
+     "tekst": "Du er den ældre."
+    },
+    {
+     "id": "k15-s04",
+     "tekst": "Jeg er den yngre."
+    },
+    {
+     "id": "k15-s05",
+     "tekst": "Du kom før mig."
+    },
+    {
+     "id": "k15-s06",
+     "tekst": "Jeg kom efter dig."
+    },
+    {
+     "id": "k15-s07",
+     "tekst": "Jeg tager min plads som nummer ..."
+    },
+    {
+     "id": "k15-s08",
+     "tekst": "Jeg respekterer din plads."
+    },
+    {
+     "id": "k15-s09",
+     "tekst": "Jeg lader dig have din plads."
+    },
+    {
+     "id": "k15-s10",
+     "tekst": "Jeg behøver ikke konkurrere om din plads."
+    },
+    {
+     "id": "k15-s11",
+     "tekst": "Jeg behøver ikke erstatte dig."
+    },
+    {
+     "id": "k15-s12",
+     "tekst": "Jeg behøver ikke leve dit liv."
+    },
+    {
+     "id": "k15-s13",
+     "tekst": "Jeg behøver ikke bære din skæbne."
+    },
+    {
+     "id": "k15-s14",
+     "tekst": "Du er dig, og jeg er mig."
+    },
+    {
+     "id": "k15-s15",
+     "tekst": "Jeg ønsker dig dit liv, og jeg tager mit."
+    }
+   ],
+   "noegleord": [
+    "søskende",
+    "bror",
+    "søster"
+   ]
+  },
+  {
+   "id": 16,
+   "navn": "Døde familiemedlemmer",
+   "tema": "doed",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k16-s01",
+     "tekst": "Du er død, og jeg lever."
+    },
+    {
+     "id": "k16-s02",
+     "tekst": "Jeg ser, at du er død."
+    },
+    {
+     "id": "k16-s03",
+     "tekst": "Jeg ser din død."
+    },
+    {
+     "id": "k16-s04",
+     "tekst": "Jeg ærer dit liv og din død."
+    },
+    {
+     "id": "k16-s05",
+     "tekst": "Du hører stadig til."
+    },
+    {
+     "id": "k16-s06",
+     "tekst": "Jeg giver dig en plads i mit hjerte."
+    },
+    {
+     "id": "k16-s07",
+     "tekst": "Jeg lader dig være hos de døde."
+    },
+    {
+     "id": "k16-s08",
+     "tekst": "Jeg bliver hos de levende."
+    },
+    {
+     "id": "k16-s09",
+     "tekst": "Jeg behøver ikke følge dig."
+    },
+    {
+     "id": "k16-s10",
+     "tekst": "Jeg vil leve lidt endnu."
+    },
+    {
+     "id": "k16-s11",
+     "tekst": "Jeg tager mit liv med mig."
+    },
+    {
+     "id": "k16-s12",
+     "tekst": "Når min tid kommer, dør jeg også."
+    },
+    {
+     "id": "k16-s13",
+     "tekst": "Indtil da lever jeg."
+    },
+    {
+     "id": "k16-s14",
+     "tekst": "Se venligt på mig, når jeg lever."
+    },
+    {
+     "id": "k16-s15",
+     "tekst": "Jeg ærer dig ved at bruge mit liv."
+    }
+   ],
+   "noegleord": [
+    "døde",
+    "døde familiemedlemmer",
+    "død"
+   ]
+  },
+  {
+   "id": 17,
+   "navn": "“Jeg følger dig” / bevægelse mod døden",
+   "tema": "doed",
+   "tilvalg": true,
+   "saetninger": [
+    {
+     "id": "k17-s01",
+     "tekst": "Jeg kan mærke, at en del af mig vil følge dig."
+    },
+    {
+     "id": "k17-s02",
+     "tekst": "Jeg har længtes efter at være hos dig."
+    },
+    {
+     "id": "k17-s03",
+     "tekst": "Jeg troede, jeg kunne være tættere på dig ved at følge dig."
+    },
+    {
+     "id": "k17-s04",
+     "tekst": "Nu ser jeg forskellen på dit liv og mit."
+    },
+    {
+     "id": "k17-s05",
+     "tekst": "Din død tilhører dig."
+    },
+    {
+     "id": "k17-s06",
+     "tekst": "Mit liv tilhører mig."
+    },
+    {
+     "id": "k17-s07",
+     "tekst": "Jeg lader dig gå."
+    },
+    {
+     "id": "k17-s08",
+     "tekst": "Jeg bliver."
+    },
+    {
+     "id": "k17-s09",
+     "tekst": "Jeg bliver hos de levende."
+    },
+    {
+     "id": "k17-s10",
+     "tekst": "Jeg vælger livet."
+    },
+    {
+     "id": "k17-s11",
+     "tekst": "Jeg tager min plads blandt de levende."
+    },
+    {
+     "id": "k17-s12",
+     "tekst": "Jeg lader min kærlighed til dig være kærlighed, ikke efterfølgelse."
+    },
+    {
+     "id": "k17-s13",
+     "tekst": "Jeg lever videre med dig i mit hjerte."
+    }
+   ],
+   "noegleord": [
+    "jeg følger dig",
+    "følger dig",
+    "følge",
+    "bevægelse mod døden"
+   ]
+  },
+  {
+   "id": 18,
+   "navn": "Et barn, der er dødt",
+   "tema": "doed",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k18-s01",
+     "tekst": "Du er mit barn."
+    },
+    {
+     "id": "k18-s02",
+     "tekst": "Jeg er din mor."
+    },
+    {
+     "id": "k18-s03",
+     "tekst": "Jeg er din far."
+    },
+    {
+     "id": "k18-s04",
+     "tekst": "Du hører til blandt vores børn."
+    },
+    {
+     "id": "k18-s05",
+     "tekst": "Vi glemmer dig ikke."
+    },
+    {
+     "id": "k18-s06",
+     "tekst": "Du har din plads."
+    },
+    {
+     "id": "k18-s07",
+     "tekst": "Jeg ser dit korte liv."
+    },
+    {
+     "id": "k18-s08",
+     "tekst": "Tak for den tid, vi havde."
+    },
+    {
+     "id": "k18-s09",
+     "tekst": "Jeg ville gerne have beholdt dig."
+    },
+    {
+     "id": "k18-s10",
+     "tekst": "Jeg kunne ikke beholde dig."
+    },
+    {
+     "id": "k18-s11",
+     "tekst": "Jeg lader dig gå med kærlighed."
+    },
+    {
+     "id": "k18-s12",
+     "tekst": "Jeg bærer dig i mit hjerte."
+    },
+    {
+     "id": "k18-s13",
+     "tekst": "Jeg bliver hos de levende."
+    },
+    {
+     "id": "k18-s14",
+     "tekst": "Jeg vil leve videre."
+    },
+    {
+     "id": "k18-s15",
+     "tekst": "Dine søskende får lov til at leve deres egne liv."
+    }
+   ],
+   "noegleord": [
+    "dødt barn",
+    "barn der er dødt",
+    "barnets død"
+   ]
+  },
+  {
+   "id": 19,
+   "navn": "Abort, spontan abort og dødfødsel",
+   "tema": "doed",
+   "tilvalg": true,
+   "saetninger": [
+    {
+     "id": "k19-s01",
+     "tekst": "Jeg ser dig."
+    },
+    {
+     "id": "k19-s02",
+     "tekst": "Du hører til."
+    },
+    {
+     "id": "k19-s03",
+     "tekst": "Du er også mit barn."
+    },
+    {
+     "id": "k19-s04",
+     "tekst": "Du har en plads blandt mine børn."
+    },
+    {
+     "id": "k19-s05",
+     "tekst": "Dit liv var kort."
+    },
+    {
+     "id": "k19-s06",
+     "tekst": "Jeg ser, at du ikke blev hos os."
+    },
+    {
+     "id": "k19-s07",
+     "tekst": "Jeg er ked af, at vi ikke fik mere tid."
+    },
+    {
+     "id": "k19-s08",
+     "tekst": "Jeg husker dig."
+    },
+    {
+     "id": "k19-s09",
+     "tekst": "Jeg giver dig en plads i mit hjerte."
+    },
+    {
+     "id": "k19-s10",
+     "tekst": "Jeg tæller dig med."
+    },
+    {
+     "id": "k19-s11",
+     "tekst": "Jeg ser både de levende og de døde børn."
+    },
+    {
+     "id": "k19-s12",
+     "tekst": "Ingen af jer behøver tage en andens plads."
+    },
+    {
+     "id": "k19-s13",
+     "tekst": "Jeg lader dig være hos de døde."
+    },
+    {
+     "id": "k19-s14",
+     "tekst": "Jeg bliver hos de levende."
+    },
+    {
+     "id": "k19-s15",
+     "tekst": "Jeg tager ansvaret for de valg, der var mine."
+    },
+    {
+     "id": "k19-s16",
+     "tekst": "Du behøver ikke bære mine valg."
+    },
+    {
+     "id": "k19-s17",
+     "tekst": "Jeg vil leve videre med respekt for, at du var her."
+    }
+   ],
+   "noegleord": [
+    "abort",
+    "spontan abort",
+    "dødfødsel"
+   ]
+  },
+  {
+   "id": 20,
+   "navn": "Adoption",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k20-s01",
+     "tekst": "Du har en biologisk mor."
+    },
+    {
+     "id": "k20-s02",
+     "tekst": "Du har en biologisk far."
+    },
+    {
+     "id": "k20-s03",
+     "tekst": "De gav dig livet."
+    },
+    {
+     "id": "k20-s04",
+     "tekst": "Vi giver dem deres plads."
+    },
+    {
+     "id": "k20-s05",
+     "tekst": "Jeg kan ikke erstatte din biologiske mor."
+    },
+    {
+     "id": "k20-s06",
+     "tekst": "Jeg kan ikke erstatte din biologiske far."
+    },
+    {
+     "id": "k20-s07",
+     "tekst": "Jeg er din adoptivmor."
+    },
+    {
+     "id": "k20-s08",
+     "tekst": "Jeg er din adoptivfar."
+    },
+    {
+     "id": "k20-s09",
+     "tekst": "Jeg tager min plads som den, der passer på dig."
+    },
+    {
+     "id": "k20-s10",
+     "tekst": "Jeg respekterer dem, livet kom igennem."
+    },
+    {
+     "id": "k20-s11",
+     "tekst": "Tak, fordi jeg må tage mig af dit barn."
+    },
+    {
+     "id": "k20-s12",
+     "tekst": "Jeg tager imod dig som den, du er."
+    },
+    {
+     "id": "k20-s13",
+     "tekst": "Du behøver ikke vælge mellem os."
+    },
+    {
+     "id": "k20-s14",
+     "tekst": "Du må elske dem."
+    },
+    {
+     "id": "k20-s15",
+     "tekst": "Du må elske os."
+    },
+    {
+     "id": "k20-s16",
+     "tekst": "Der er plads til alle i dit hjerte."
+    },
+    {
+     "id": "k20-s17",
+     "tekst": "Du behøver ikke beskytte nogen af os mod de andre."
+    }
+   ],
+   "noegleord": [
+    "adoption",
+    "adopteret",
+    "adoptiv"
+   ]
+  },
+  {
+   "id": 21,
+   "navn": "Tidligere partnere",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k21-s01",
+     "tekst": "Du var min partner."
+    },
+    {
+     "id": "k21-s02",
+     "tekst": "Du kom før."
+    },
+    {
+     "id": "k21-s03",
+     "tekst": "Det, vi havde, var betydningsfuldt."
+    },
+    {
+     "id": "k21-s04",
+     "tekst": "Det, vi delte, hører til vores historie."
+    },
+    {
+     "id": "k21-s05",
+     "tekst": "Jeg ærer det gode, vi havde."
+    },
+    {
+     "id": "k21-s06",
+     "tekst": "Jeg ser også det svære."
+    },
+    {
+     "id": "k21-s07",
+     "tekst": "Jeg tager min del med mig."
+    },
+    {
+     "id": "k21-s08",
+     "tekst": "Jeg lader din del blive hos dig."
+    },
+    {
+     "id": "k21-s09",
+     "tekst": "Jeg slipper kravet om, at det skulle have været anderledes."
+    },
+    {
+     "id": "k21-s10",
+     "tekst": "Nu lader jeg dig gå."
+    },
+    {
+     "id": "k21-s11",
+     "tekst": "Jeg går videre."
+    },
+    {
+     "id": "k21-s12",
+     "tekst": "Du beholder din plads i min historie."
+    },
+    {
+     "id": "k21-s13",
+     "tekst": "Min nye partner behøver ikke erstatte dig."
+    },
+    {
+     "id": "k21-s14",
+     "tekst": "Tak for det, jeg fik gennem vores forhold."
+    },
+    {
+     "id": "k21-s15",
+     "tekst": "Jeg tager det gode med mig."
+    }
+   ],
+   "noegleord": [
+    "tidligere partnere",
+    "tidligere partner",
+    "eks",
+    "ekskæreste"
+   ]
+  },
+  {
+   "id": 22,
+   "navn": "En partners tidligere partner",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k22-s01",
+     "tekst": "Du kom før mig."
+    },
+    {
+     "id": "k22-s02",
+     "tekst": "Jeg kom efter dig."
+    },
+    {
+     "id": "k22-s03",
+     "tekst": "Jeg respekterer din plads."
+    },
+    {
+     "id": "k22-s04",
+     "tekst": "Jeg behøver ikke tage din plads."
+    },
+    {
+     "id": "k22-s05",
+     "tekst": "Jeg behøver ikke være bedre end dig."
+    },
+    {
+     "id": "k22-s06",
+     "tekst": "Jeg er den, der kom senere."
+    },
+    {
+     "id": "k22-s07",
+     "tekst": "Det, der var mellem jer, tilhører jer."
+    },
+    {
+     "id": "k22-s08",
+     "tekst": "Jeg lader jeres historie være jeres."
+    },
+    {
+     "id": "k22-s09",
+     "tekst": "Jeg tager min plads ved siden af min partner nu."
+    },
+    {
+     "id": "k22-s10",
+     "tekst": "Jeg anerkender, at noget kom før mig."
+    },
+    {
+     "id": "k22-s11",
+     "tekst": "Tak for det, der gennem jeres historie gjorde det muligt, at jeg står her nu."
+    }
+   ],
+   "noegleord": [
+    "partners tidligere partner",
+    "partnerens eks",
+    "partnerens tidligere"
+   ]
+  },
+  {
+   "id": 23,
+   "navn": "Nuværende parforhold",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k23-s01",
+     "tekst": "Nu ser jeg dig."
+    },
+    {
+     "id": "k23-s02",
+     "tekst": "Du er min partner."
+    },
+    {
+     "id": "k23-s03",
+     "tekst": "Jeg er din partner."
+    },
+    {
+     "id": "k23-s04",
+     "tekst": "Du er ikke min mor."
+    },
+    {
+     "id": "k23-s05",
+     "tekst": "Du er ikke min far."
+    },
+    {
+     "id": "k23-s06",
+     "tekst": "Du er ikke mit barn."
+    },
+    {
+     "id": "k23-s07",
+     "tekst": "Jeg er ikke din mor."
+    },
+    {
+     "id": "k23-s08",
+     "tekst": "Jeg er ikke din far."
+    },
+    {
+     "id": "k23-s09",
+     "tekst": "Jeg er ikke dit barn."
+    },
+    {
+     "id": "k23-s10",
+     "tekst": "Jeg møder dig som voksen."
+    },
+    {
+     "id": "k23-s11",
+     "tekst": "Jeg tager ansvar for det, jeg bringer ind i vores forhold."
+    },
+    {
+     "id": "k23-s12",
+     "tekst": "Jeg lader din familie være din og min familie være min."
+    },
+    {
+     "id": "k23-s13",
+     "tekst": "Jeg tager dig, som du er."
+    },
+    {
+     "id": "k23-s14",
+     "tekst": "Jeg lader dig være forskellig fra mig."
+    },
+    {
+     "id": "k23-s15",
+     "tekst": "Jeg ser det, du giver."
+    },
+    {
+     "id": "k23-s16",
+     "tekst": "Jeg giver det, jeg kan."
+    },
+    {
+     "id": "k23-s17",
+     "tekst": "Jeg tager imod det, du giver."
+    },
+    {
+     "id": "k23-s18",
+     "tekst": "Jeg står ved siden af dig, ikke foran dig og ikke bag dig."
+    }
+   ],
+   "noegleord": [
+    "parforhold",
+    "nuværende parforhold",
+    "partner"
+   ]
+  },
+  {
+   "id": 24,
+   "navn": "Separation og skilsmisse",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k24-s01",
+     "tekst": "Vores parforhold er slut."
+    },
+    {
+     "id": "k24-s02",
+     "tekst": "Det, vi havde, var virkeligt."
+    },
+    {
+     "id": "k24-s03",
+     "tekst": "Nu er det slut."
+    },
+    {
+     "id": "k24-s04",
+     "tekst": "Jeg tager det gode med mig."
+    },
+    {
+     "id": "k24-s05",
+     "tekst": "Jeg tager min del af ansvaret."
+    },
+    {
+     "id": "k24-s06",
+     "tekst": "Jeg lader din del være din."
+    },
+    {
+     "id": "k24-s07",
+     "tekst": "Jeg slipper dig som partner."
+    },
+    {
+     "id": "k24-s08",
+     "tekst": "Jeg beholder dig som vores barns mor."
+    },
+    {
+     "id": "k24-s09",
+     "tekst": "Jeg beholder dig som vores barns far."
+    },
+    {
+     "id": "k24-s10",
+     "tekst": "Vi kan skilles som par."
+    },
+    {
+     "id": "k24-s11",
+     "tekst": "Vi er stadig forældre."
+    },
+    {
+     "id": "k24-s12",
+     "tekst": "Vores børn behøver ikke vælge mellem os."
+    },
+    {
+     "id": "k24-s13",
+     "tekst": "Jeg vil tale respektfuldt om dig foran vores børn."
+    },
+    {
+     "id": "k24-s14",
+     "tekst": "Jeg giver børnene lov til at elske dig."
+    },
+    {
+     "id": "k24-s15",
+     "tekst": "Jeg går videre med mit liv."
+    }
+   ],
+   "noegleord": [
+    "skilsmisse",
+    "separation"
+   ]
+  },
+  {
+   "id": 25,
+   "navn": "Barnet mellem forældrene",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k25-s01",
+     "tekst": "Det her er mellem jer."
+    },
+    {
+     "id": "k25-s02",
+     "tekst": "Jeg lader det blive mellem jer."
+    },
+    {
+     "id": "k25-s03",
+     "tekst": "Jeg er kun jeres barn."
+    },
+    {
+     "id": "k25-s04",
+     "tekst": "Jeg behøver ikke vælge."
+    },
+    {
+     "id": "k25-s05",
+     "tekst": "Jeg behøver ikke tage parti."
+    },
+    {
+     "id": "k25-s06",
+     "tekst": "Jeg behøver ikke forstå jeres forhold."
+    },
+    {
+     "id": "k25-s07",
+     "tekst": "Jeg behøver ikke løse jeres konflikt."
+    },
+    {
+     "id": "k25-s08",
+     "tekst": "Jeg behøver ikke passe på mor."
+    },
+    {
+     "id": "k25-s09",
+     "tekst": "Jeg behøver ikke passe på far."
+    },
+    {
+     "id": "k25-s10",
+     "tekst": "Mor, du er den store."
+    },
+    {
+     "id": "k25-s11",
+     "tekst": "Far, du er den store."
+    },
+    {
+     "id": "k25-s12",
+     "tekst": "Jeg er den lille."
+    },
+    {
+     "id": "k25-s13",
+     "tekst": "Jeg elsker jer begge."
+    },
+    {
+     "id": "k25-s14",
+     "tekst": "Jeg må tage fra jer begge."
+    },
+    {
+     "id": "k25-s15",
+     "tekst": "Jeg lader jer bære konsekvenserne af jeres valg."
+    },
+    {
+     "id": "k25-s16",
+     "tekst": "Jeg går tilbage til min plads som barn."
+    }
+   ],
+   "noegleord": [
+    "barnet mellem forældrene",
+    "mellem forældrene",
+    "mellem"
+   ]
+  },
+  {
+   "id": 26,
+   "navn": "Parentificering - barnet som den voksne",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k26-s01",
+     "tekst": "Jeg har stået foran dig."
+    },
+    {
+     "id": "k26-s02",
+     "tekst": "Jeg har prøvet at passe på dig."
+    },
+    {
+     "id": "k26-s03",
+     "tekst": "Jeg har prøvet at holde dig oppe."
+    },
+    {
+     "id": "k26-s04",
+     "tekst": "Jeg har prøvet at være den stærke."
+    },
+    {
+     "id": "k26-s05",
+     "tekst": "Det var for stort for mig."
+    },
+    {
+     "id": "k26-s06",
+     "tekst": "Jeg var kun et barn."
+    },
+    {
+     "id": "k26-s07",
+     "tekst": "Jeg giver dig tilbage din voksenplads."
+    },
+    {
+     "id": "k26-s08",
+     "tekst": "Jeg træder tilbage."
+    },
+    {
+     "id": "k26-s09",
+     "tekst": "Jeg bliver den lille."
+    },
+    {
+     "id": "k26-s10",
+     "tekst": "Jeg lader dig bære dit liv."
+    },
+    {
+     "id": "k26-s11",
+     "tekst": "Jeg behøver ikke længere holde familien sammen."
+    },
+    {
+     "id": "k26-s12",
+     "tekst": "Jeg behøver ikke længere være den ansvarlige for alle."
+    },
+    {
+     "id": "k26-s13",
+     "tekst": "Jeg tager kun ansvar for mit eget liv."
+    }
+   ],
+   "noegleord": [
+    "parentificering",
+    "barnet som den voksne"
+   ]
+  },
+  {
+   "id": 27,
+   "navn": "Hemmeligheder",
+   "tema": "svaere",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k27-s01",
+     "tekst": "Jeg ser, at noget blev skjult."
+    },
+    {
+     "id": "k27-s02",
+     "tekst": "Jeg ser det, der ikke måtte tales om."
+    },
+    {
+     "id": "k27-s03",
+     "tekst": "Jeg respekterer, at der var tavshed."
+    },
+    {
+     "id": "k27-s04",
+     "tekst": "Jeg behøver ikke fortsætte tavsheden indeni mig."
+    },
+    {
+     "id": "k27-s05",
+     "tekst": "Jeg lader sandheden være sand."
+    },
+    {
+     "id": "k27-s06",
+     "tekst": "Det, der skete, skete."
+    },
+    {
+     "id": "k27-s07",
+     "tekst": "Jeg behøver ikke beskytte familien mod virkeligheden."
+    },
+    {
+     "id": "k27-s08",
+     "tekst": "Jeg lader de voksnes hemmeligheder blive hos de voksne."
+    },
+    {
+     "id": "k27-s09",
+     "tekst": "Jeg behøver ikke bære det, jeg ikke engang kendte."
+    },
+    {
+     "id": "k27-s10",
+     "tekst": "Jeg ser den, hemmeligheden handlede om."
+    },
+    {
+     "id": "k27-s11",
+     "tekst": "Du hører også til."
+    },
+    {
+     "id": "k27-s12",
+     "tekst": "Jeg giver det skjulte en plads uden at gøre det større eller mindre."
+    }
+   ],
+   "noegleord": [
+    "hemmeligheder",
+    "hemmelighed"
+   ]
+  },
+  {
+   "id": 28,
+   "navn": "Ukendt eller fraværende forælder",
+   "tema": "foraeldrene",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k28-s01",
+     "tekst": "Du er min mor, selv om jeg ikke kendte dig."
+    },
+    {
+     "id": "k28-s02",
+     "tekst": "Du er min far, selv om jeg ikke kendte dig."
+    },
+    {
+     "id": "k28-s03",
+     "tekst": "Livet kom også gennem dig."
+    },
+    {
+     "id": "k28-s04",
+     "tekst": "Jeg ser din plads."
+    },
+    {
+     "id": "k28-s05",
+     "tekst": "Ingen anden behøver erstatte dig."
+    },
+    {
+     "id": "k28-s06",
+     "tekst": "Jeg lader dig have den plads, der er din."
+    },
+    {
+     "id": "k28-s07",
+     "tekst": "Jeg behøver ikke kende hele din historie for at anerkende dig."
+    },
+    {
+     "id": "k28-s08",
+     "tekst": "Jeg tager livet, som kom gennem dig."
+    },
+    {
+     "id": "k28-s09",
+     "tekst": "Det, jeg ikke fik fra dig, søger jeg ikke længere hos dig."
+    },
+    {
+     "id": "k28-s10",
+     "tekst": "Jeg lader det manglende være manglende."
+    },
+    {
+     "id": "k28-s11",
+     "tekst": "Jeg går videre med det, jeg faktisk fik: livet."
+    }
+   ],
+   "noegleord": [
+    "ukendt forælder",
+    "fraværende forælder",
+    "ukendt",
+    "fraværende"
+   ]
+  },
+  {
+   "id": 29,
+   "navn": "Offer og gerningsperson - offer",
+   "tema": "svaere",
+   "tilvalg": true,
+   "saetninger": [
+    {
+     "id": "k29-s01",
+     "tekst": "Jeg ser dig."
+    },
+    {
+     "id": "k29-s02",
+     "tekst": "Jeg ser, hvad der skete med dig."
+    },
+    {
+     "id": "k29-s03",
+     "tekst": "Det skulle ikke have været mit at bære."
+    },
+    {
+     "id": "k29-s04",
+     "tekst": "Jeg respekterer din smerte."
+    },
+    {
+     "id": "k29-s05",
+     "tekst": "Jeg behøver ikke lide som dig for at huske dig."
+    },
+    {
+     "id": "k29-s06",
+     "tekst": "Jeg giver dig en plads."
+    },
+    {
+     "id": "k29-s07",
+     "tekst": "Jeg glemmer dig ikke."
+    },
+    {
+     "id": "k29-s08",
+     "tekst": "Jeg lever videre."
+    }
+   ],
+   "noegleord": [
+    "offer"
+   ]
+  },
+  {
+   "id": 30,
+   "navn": "Offer og gerningsperson - gerningsperson",
+   "tema": "svaere",
+   "tilvalg": true,
+   "saetninger": [
+    {
+     "id": "k30-s01",
+     "tekst": "Jeg ser dig."
+    },
+    {
+     "id": "k30-s02",
+     "tekst": "Jeg ser, hvad du gjorde."
+    },
+    {
+     "id": "k30-s03",
+     "tekst": "Jeg gør det hverken større eller mindre."
+    },
+    {
+     "id": "k30-s04",
+     "tekst": "Det, du gjorde, tilhører dig."
+    },
+    {
+     "id": "k30-s05",
+     "tekst": "Konsekvenserne tilhører dig."
+    },
+    {
+     "id": "k30-s06",
+     "tekst": "Jeg lader ansvaret blive hos dig."
+    },
+    {
+     "id": "k30-s07",
+     "tekst": "Jeg behøver ikke bære din skyld."
+    },
+    {
+     "id": "k30-s08",
+     "tekst": "Jeg behøver ikke udelukke dig for at anerkende det, du gjorde."
+    },
+    {
+     "id": "k30-s09",
+     "tekst": "Du hører til i historien uden at handlingen bliver gjort rigtig."
+    }
+   ],
+   "noegleord": [
+    "gerningsperson",
+    "gerningsmand"
+   ]
+  },
+  {
+   "id": 31,
+   "navn": "Overgreb",
+   "tema": "svaere",
+   "tilvalg": true,
+   "saetninger": [
+    {
+     "id": "k31-s01",
+     "tekst": "Jeg ser, hvad der skete."
+    },
+    {
+     "id": "k31-s02",
+     "tekst": "Det var for meget."
+    },
+    {
+     "id": "k31-s03",
+     "tekst": "Jeg var barnet."
+    },
+    {
+     "id": "k31-s04",
+     "tekst": "Du var den voksne."
+    },
+    {
+     "id": "k31-s05",
+     "tekst": "Ansvaret var ikke mit."
+    },
+    {
+     "id": "k31-s06",
+     "tekst": "Jeg giver ansvaret tilbage til dig."
+    },
+    {
+     "id": "k31-s07",
+     "tekst": "Jeg lader skylden blive, hvor den hører hjemme."
+    },
+    {
+     "id": "k31-s08",
+     "tekst": "Jeg behøver ikke beskytte dig."
+    },
+    {
+     "id": "k31-s09",
+     "tekst": "Jeg behøver ikke bære din skam."
+    },
+    {
+     "id": "k31-s10",
+     "tekst": "Jeg behøver ikke gøre det mindre, end det var."
+    },
+    {
+     "id": "k31-s11",
+     "tekst": "Min krop tilhører mig."
+    },
+    {
+     "id": "k31-s12",
+     "tekst": "Mit liv tilhører mig."
+    },
+    {
+     "id": "k31-s13",
+     "tekst": "Jeg tager mig selv tilbage."
+    },
+    {
+     "id": "k31-s14",
+     "tekst": "Jeg går videre med mit liv."
+    }
+   ],
+   "noegleord": [
+    "overgreb"
+   ]
+  },
+  {
+   "id": 32,
+   "navn": "Skam",
+   "tema": "byrder",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k32-s01",
+     "tekst": "Jeg ser skammen."
+    },
+    {
+     "id": "k32-s02",
+     "tekst": "Jeg har båret den længe."
+    },
+    {
+     "id": "k32-s03",
+     "tekst": "Jeg undersøger, om den overhovedet er min."
+    },
+    {
+     "id": "k32-s04",
+     "tekst": "Det, der tilhører dig, giver jeg tilbage."
+    },
+    {
+     "id": "k32-s05",
+     "tekst": "Det, der er mit, tager jeg ansvar for."
+    },
+    {
+     "id": "k32-s06",
+     "tekst": "Jeg behøver ikke skjule mig for at høre til."
+    },
+    {
+     "id": "k32-s07",
+     "tekst": "Jeg må være synlig."
+    },
+    {
+     "id": "k32-s08",
+     "tekst": "Jeg må tage min plads."
+    },
+    {
+     "id": "k32-s09",
+     "tekst": "Jeg behøver ikke gøre mig mindre."
+    },
+    {
+     "id": "k32-s10",
+     "tekst": "Jeg lader dig se mig."
+    },
+    {
+     "id": "k32-s11",
+     "tekst": "Jeg står her, som den jeg er."
+    }
+   ],
+   "noegleord": [
+    "skam"
+   ]
+  },
+  {
+   "id": 33,
+   "navn": "Sygdom og symptom",
+   "tema": "svaere",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k33-s01",
+     "tekst": "Jeg ser dig."
+    },
+    {
+     "id": "k33-s02",
+     "tekst": "Jeg har kæmpet imod dig."
+    },
+    {
+     "id": "k33-s03",
+     "tekst": "Nu ser jeg på dig."
+    },
+    {
+     "id": "k33-s04",
+     "tekst": "Jeg ved endnu ikke, hvad du betyder."
+    },
+    {
+     "id": "k33-s05",
+     "tekst": "Jeg behøver ikke forstå dig med det samme."
+    },
+    {
+     "id": "k33-s06",
+     "tekst": "Jeg respekterer det, min krop viser mig."
+    },
+    {
+     "id": "k33-s07",
+     "tekst": "Jeg lader sygdommen være sygdommen."
+    },
+    {
+     "id": "k33-s08",
+     "tekst": "Jeg lader mit liv være større end sygdommen."
+    },
+    {
+     "id": "k33-s09",
+     "tekst": "Jeg tager imod den hjælp, der findes."
+    },
+    {
+     "id": "k33-s10",
+     "tekst": "Jeg vælger livet, så længe livet vælger mig."
+    },
+    {
+     "id": "k33-s11",
+     "tekst": "Jeg behøver ikke være syg for nogen anden."
+    },
+    {
+     "id": "k33-s12",
+     "tekst": "Hvis noget af dette ikke er mit, lader jeg det gå tilbage."
+    },
+    {
+     "id": "k33-s13",
+     "tekst": "Jeg tager ansvar for mit liv, ikke for hele systemet."
+    }
+   ],
+   "noegleord": [
+    "sygdom",
+    "symptom"
+   ]
+  },
+  {
+   "id": 34,
+   "navn": "Forfædre",
+   "tema": "skaebne",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k34-s01",
+     "tekst": "I kom før mig."
+    },
+    {
+     "id": "k34-s02",
+     "tekst": "Jeg kommer efter jer."
+    },
+    {
+     "id": "k34-s03",
+     "tekst": "Jeg ser jer bag mig."
+    },
+    {
+     "id": "k34-s04",
+     "tekst": "Tak for livet, der kom videre."
+    },
+    {
+     "id": "k34-s05",
+     "tekst": "Jeg tager livet fra jer gennem mine forældre."
+    },
+    {
+     "id": "k34-s06",
+     "tekst": "Jeg lader jeres historie være jeres."
+    },
+    {
+     "id": "k34-s07",
+     "tekst": "Jeg tager jeres styrke og lader jeres byrder ligge."
+    },
+    {
+     "id": "k34-s08",
+     "tekst": "Jeg behøver ikke gentage jeres lidelse."
+    },
+    {
+     "id": "k34-s09",
+     "tekst": "Jeg behøver ikke kende jer alle for at anerkende, at I var her."
+    },
+    {
+     "id": "k34-s10",
+     "tekst": "Jeg ærer jer ved at leve mit eget liv."
+    },
+    {
+     "id": "k34-s11",
+     "tekst": "I er de store, jeg er den lille."
+    },
+    {
+     "id": "k34-s12",
+     "tekst": "Jeg tager min plads blandt dem, der kom efter."
+    }
+   ],
+   "noegleord": [
+    "forfædre",
+    "aner"
+   ]
+  },
+  {
+   "id": 35,
+   "navn": "Flere generationers byrder",
+   "tema": "skaebne",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k35-s01",
+     "tekst": "Jeg ved ikke, hvor dette begyndte."
+    },
+    {
+     "id": "k35-s02",
+     "tekst": "Jeg ser, at det er ældre end mig."
+    },
+    {
+     "id": "k35-s03",
+     "tekst": "Jeg behøver ikke finde den første for at give slip."
+    },
+    {
+     "id": "k35-s04",
+     "tekst": "Jeg lader det gå tilbage gennem generationerne."
+    },
+    {
+     "id": "k35-s05",
+     "tekst": "Jeg beholder kun det, der faktisk er mit."
+    },
+    {
+     "id": "k35-s06",
+     "tekst": "Til jer, det tilhører: jeg ser jer."
+    },
+    {
+     "id": "k35-s07",
+     "tekst": "Jeg respekterer det, I bar."
+    },
+    {
+     "id": "k35-s08",
+     "tekst": "Jeg behøver ikke bære det videre."
+    },
+    {
+     "id": "k35-s09",
+     "tekst": "Mine børn behøver ikke bære det videre."
+    },
+    {
+     "id": "k35-s10",
+     "tekst": "Det stopper hos mig, så vidt det er mit at stoppe."
+    },
+    {
+     "id": "k35-s11",
+     "tekst": "Jeg tager livet videre uden byrden."
+    }
+   ],
+   "noegleord": [
+    "flere generationers byrder",
+    "generationers byrder",
+    "arvede byrder"
+   ]
+  },
+  {
+   "id": 36,
+   "navn": "Migration og hjemland",
+   "tema": "svaere",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k36-s01",
+     "tekst": "Du er landet, jeg kommer fra."
+    },
+    {
+     "id": "k36-s02",
+     "tekst": "Du er mine forældres land."
+    },
+    {
+     "id": "k36-s03",
+     "tekst": "Jeg ærer det sted, livet kom fra."
+    },
+    {
+     "id": "k36-s04",
+     "tekst": "Jeg ser det, vi forlod."
+    },
+    {
+     "id": "k36-s05",
+     "tekst": "Jeg ser det, vi mistede."
+    },
+    {
+     "id": "k36-s06",
+     "tekst": "Jeg tager det gode med mig."
+    },
+    {
+     "id": "k36-s07",
+     "tekst": "Jeg lader det tabte blive i fortiden."
+    },
+    {
+     "id": "k36-s08",
+     "tekst": "Jeg må høre til her."
+    },
+    {
+     "id": "k36-s09",
+     "tekst": "Jeg må også høre til dér."
+    },
+    {
+     "id": "k36-s10",
+     "tekst": "Jeg behøver ikke vælge mellem mine rødder og mit liv nu."
+    },
+    {
+     "id": "k36-s11",
+     "tekst": "Jeg tager mine rødder med mig."
+    },
+    {
+     "id": "k36-s12",
+     "tekst": "Jeg giver mine børn lov til at høre til her."
+    },
+    {
+     "id": "k36-s13",
+     "tekst": "Jeg giver mine børn lov til også at kende deres oprindelse."
+    },
+    {
+     "id": "k36-s14",
+     "tekst": "Jeg går ud i verden med mine rødder bag mig."
+    }
+   ],
+   "noegleord": [
+    "migration",
+    "hjemland"
+   ]
+  },
+  {
+   "id": 37,
+   "navn": "Flugt, krig og fordrivelse",
+   "tema": "svaere",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k37-s01",
+     "tekst": "Jeg ser, hvad I måtte forlade."
+    },
+    {
+     "id": "k37-s02",
+     "tekst": "Jeg ser dem, der ikke kom med."
+    },
+    {
+     "id": "k37-s03",
+     "tekst": "Jeg ser dem, der døde."
+    },
+    {
+     "id": "k37-s04",
+     "tekst": "Jeg ser dem, der overlevede."
+    },
+    {
+     "id": "k37-s05",
+     "tekst": "Jeg respekterer prisen for jeres overlevelse."
+    },
+    {
+     "id": "k37-s06",
+     "tekst": "Jeg behøver ikke være i fare for at høre til hos jer."
+    },
+    {
+     "id": "k37-s07",
+     "tekst": "Jeg må være i sikkerhed."
+    },
+    {
+     "id": "k37-s08",
+     "tekst": "Jeg må slå rødder."
+    },
+    {
+     "id": "k37-s09",
+     "tekst": "Jeg må have et hjem."
+    },
+    {
+     "id": "k37-s10",
+     "tekst": "Jeg må blive."
+    },
+    {
+     "id": "k37-s11",
+     "tekst": "Jeg behøver ikke fortsætte flugten indeni."
+    },
+    {
+     "id": "k37-s12",
+     "tekst": "Jeg ærer dem, der ikke fik den fred, jeg har."
+    },
+    {
+     "id": "k37-s13",
+     "tekst": "Jeg bruger den fred, jeg har fået."
+    }
+   ],
+   "noegleord": [
+    "flugt",
+    "krig",
+    "fordrivelse"
+   ]
+  },
+  {
+   "id": 38,
+   "navn": "Arv og penge",
+   "tema": "mod-livet",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k38-s01",
+     "tekst": "Jeg ser, hvad jeg har modtaget."
+    },
+    {
+     "id": "k38-s02",
+     "tekst": "Jeg tager imod det, der retmæssigt kommer til mig."
+    },
+    {
+     "id": "k38-s03",
+     "tekst": "Jeg lader det, der tilhører dig, være dit."
+    },
+    {
+     "id": "k38-s04",
+     "tekst": "Jeg behøver ikke betale med mit liv for det, jeg har fået."
+    },
+    {
+     "id": "k38-s05",
+     "tekst": "Jeg tager imod uden at blive større end dem, der kom før."
+    },
+    {
+     "id": "k38-s06",
+     "tekst": "Jeg giver videre, når det er min tur."
+    },
+    {
+     "id": "k38-s07",
+     "tekst": "Jeg blander ikke kærlighed og gæld sammen."
+    },
+    {
+     "id": "k38-s08",
+     "tekst": "Penge er penge."
+    },
+    {
+     "id": "k38-s09",
+     "tekst": "Kærlighed er kærlighed."
+    },
+    {
+     "id": "k38-s10",
+     "tekst": "Jeg behøver ikke købe min plads i familien."
+    },
+    {
+     "id": "k38-s11",
+     "tekst": "Jeg behøver ikke blive fattig for at høre til."
+    },
+    {
+     "id": "k38-s12",
+     "tekst": "Jeg må have mere end mine forældre."
+    },
+    {
+     "id": "k38-s13",
+     "tekst": "Se venligt på mig, hvis det går mig godt."
+    }
+   ],
+   "noegleord": [
+    "arv",
+    "penge"
+   ]
+  },
+  {
+   "id": 39,
+   "navn": "Succes",
+   "tema": "mod-livet",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k39-s01",
+     "tekst": "Jeg må lykkes."
+    },
+    {
+     "id": "k39-s02",
+     "tekst": "Jeg må være synlig."
+    },
+    {
+     "id": "k39-s03",
+     "tekst": "Jeg må få mere end dem, der kom før."
+    },
+    {
+     "id": "k39-s04",
+     "tekst": "Jeg behøver ikke gøre mig mindre for at høre til."
+    },
+    {
+     "id": "k39-s05",
+     "tekst": "Jeg behøver ikke fejle af loyalitet."
+    },
+    {
+     "id": "k39-s06",
+     "tekst": "Jeg behøver ikke skjule min styrke."
+    },
+    {
+     "id": "k39-s07",
+     "tekst": "Jeg tager mine evner alvorligt."
+    },
+    {
+     "id": "k39-s08",
+     "tekst": "Jeg bruger det, jeg har fået."
+    },
+    {
+     "id": "k39-s09",
+     "tekst": "Jeg lader de andres liv være deres."
+    },
+    {
+     "id": "k39-s10",
+     "tekst": "Se venligt på mig, hvis jeg går længere."
+    },
+    {
+     "id": "k39-s11",
+     "tekst": "Jeg tager jer med i mit hjerte, ikke som en grænse foran mig."
+    }
+   ],
+   "noegleord": [
+    "succes"
+   ]
+  },
+  {
+   "id": 40,
+   "navn": "Misbrug og afhængighed",
+   "tema": "svaere",
+   "tilvalg": true,
+   "saetninger": [
+    {
+     "id": "k40-s01",
+     "tekst": "Jeg ser dig."
+    },
+    {
+     "id": "k40-s02",
+     "tekst": "Jeg ser også det, du kæmper med."
+    },
+    {
+     "id": "k40-s03",
+     "tekst": "Jeg kan ikke redde dig."
+    },
+    {
+     "id": "k40-s04",
+     "tekst": "Jeg kan ikke gøre det for dig."
+    },
+    {
+     "id": "k40-s05",
+     "tekst": "Jeg lader ansvaret for dit liv blive hos dig."
+    },
+    {
+     "id": "k40-s06",
+     "tekst": "Jeg passer på mit eget liv."
+    },
+    {
+     "id": "k40-s07",
+     "tekst": "Jeg elsker dig og siger nej til det, der skader mig."
+    },
+    {
+     "id": "k40-s08",
+     "tekst": "Jeg behøver ikke gå under sammen med dig."
+    },
+    {
+     "id": "k40-s09",
+     "tekst": "Jeg behøver ikke drikke for dig."
+    },
+    {
+     "id": "k40-s10",
+     "tekst": "Jeg behøver ikke være ædru for dig."
+    },
+    {
+     "id": "k40-s11",
+     "tekst": "Jeg tager min egen vej."
+    },
+    {
+     "id": "k40-s12",
+     "tekst": "Din vej tilhører dig."
+    },
+    {
+     "id": "k40-s13",
+     "tekst": "Jeg ønsker dig livet."
+    }
+   ],
+   "noegleord": [
+    "misbrug",
+    "afhængighed"
+   ]
+  },
+  {
+   "id": 41,
+   "navn": "At slippe redderrollen",
+   "tema": "byrder",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k41-s01",
+     "tekst": "Jeg kan ikke redde dig."
+    },
+    {
+     "id": "k41-s02",
+     "tekst": "Jeg er ikke den, der skal redde dig."
+    },
+    {
+     "id": "k41-s03",
+     "tekst": "Jeg har prøvet længe nok."
+    },
+    {
+     "id": "k41-s04",
+     "tekst": "Jeg ser, at dit liv tilhører dig."
+    },
+    {
+     "id": "k41-s05",
+     "tekst": "Jeg respekterer din evne til at bære dit eget liv."
+    },
+    {
+     "id": "k41-s06",
+     "tekst": "Jeg giver ansvaret tilbage."
+    },
+    {
+     "id": "k41-s07",
+     "tekst": "Jeg trækker mig fra det, der ikke er mit."
+    },
+    {
+     "id": "k41-s08",
+     "tekst": "Jeg tager vare på det, der faktisk er mit."
+    },
+    {
+     "id": "k41-s09",
+     "tekst": "Jeg behøver ikke være nødvendig for at høre til."
+    },
+    {
+     "id": "k41-s10",
+     "tekst": "Jeg behøver ikke være stærk for alle."
+    },
+    {
+     "id": "k41-s11",
+     "tekst": "Jeg lader dig finde din egen vej."
+    },
+    {
+     "id": "k41-s12",
+     "tekst": "Jeg tager min."
+    }
+   ],
+   "noegleord": [
+    "redderrollen",
+    "redder",
+    "redde"
+   ]
+  },
+  {
+   "id": 42,
+   "navn": "At slippe ansvar for andre",
+   "tema": "byrder",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k42-s01",
+     "tekst": "Dit liv er dit."
+    },
+    {
+     "id": "k42-s02",
+     "tekst": "Mit liv er mit."
+    },
+    {
+     "id": "k42-s03",
+     "tekst": "Dine valg er dine."
+    },
+    {
+     "id": "k42-s04",
+     "tekst": "Mine valg er mine."
+    },
+    {
+     "id": "k42-s05",
+     "tekst": "Dine konsekvenser er dine."
+    },
+    {
+     "id": "k42-s06",
+     "tekst": "Mine konsekvenser er mine."
+    },
+    {
+     "id": "k42-s07",
+     "tekst": "Jeg respekterer dig nok til at lade dit ansvar blive hos dig."
+    },
+    {
+     "id": "k42-s08",
+     "tekst": "Jeg behøver ikke ordne dit liv."
+    },
+    {
+     "id": "k42-s09",
+     "tekst": "Jeg behøver ikke holde dig oppe."
+    },
+    {
+     "id": "k42-s10",
+     "tekst": "Jeg lader dig være voksen."
+    },
+    {
+     "id": "k42-s11",
+     "tekst": "Jeg tager min egen voksenplads."
+    }
+   ],
+   "noegleord": [
+    "ansvar for andre",
+    "slippe ansvar"
+   ]
+  },
+  {
+   "id": 43,
+   "navn": "Grænser og adskillelse",
+   "tema": "byrder",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k43-s01",
+     "tekst": "Her slutter du, og her begynder jeg."
+    },
+    {
+     "id": "k43-s02",
+     "tekst": "Dette er dit."
+    },
+    {
+     "id": "k43-s03",
+     "tekst": "Dette er mit."
+    },
+    {
+     "id": "k43-s04",
+     "tekst": "Jeg mærker forskellen på os."
+    },
+    {
+     "id": "k43-s05",
+     "tekst": "Jeg er ikke dig."
+    },
+    {
+     "id": "k43-s06",
+     "tekst": "Du er ikke mig."
+    },
+    {
+     "id": "k43-s07",
+     "tekst": "Jeg må sige nej."
+    },
+    {
+     "id": "k43-s08",
+     "tekst": "Jeg må gå væk."
+    },
+    {
+     "id": "k43-s09",
+     "tekst": "Jeg må blive."
+    },
+    {
+     "id": "k43-s10",
+     "tekst": "Jeg må vælge."
+    },
+    {
+     "id": "k43-s11",
+     "tekst": "Jeg kan elske dig uden at følge dig."
+    },
+    {
+     "id": "k43-s12",
+     "tekst": "Jeg kan høre til uden at opgive mig selv."
+    },
+    {
+     "id": "k43-s13",
+     "tekst": "Jeg står på min egen plads."
+    }
+   ],
+   "noegleord": [
+    "grænser",
+    "adskillelse",
+    "grænse"
+   ]
+  },
+  {
+   "id": 44,
+   "navn": "At modtage",
+   "tema": "mod-livet",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k44-s01",
+     "tekst": "Jeg tager imod."
+    },
+    {
+     "id": "k44-s02",
+     "tekst": "Jeg tager imod det, du giver."
+    },
+    {
+     "id": "k44-s03",
+     "tekst": "Jeg tager imod uden at betale tilbage med mit liv."
+    },
+    {
+     "id": "k44-s04",
+     "tekst": "Tak."
+    },
+    {
+     "id": "k44-s05",
+     "tekst": "Det er nok."
+    },
+    {
+     "id": "k44-s06",
+     "tekst": "Jeg lader det være en gave."
+    },
+    {
+     "id": "k44-s07",
+     "tekst": "Jeg behøver ikke gøre mig fortjent til alt."
+    },
+    {
+     "id": "k44-s08",
+     "tekst": "Jeg tager imod livet."
+    },
+    {
+     "id": "k44-s09",
+     "tekst": "Jeg tager imod hjælpen."
+    },
+    {
+     "id": "k44-s10",
+     "tekst": "Jeg tager imod kærligheden."
+    },
+    {
+     "id": "k44-s11",
+     "tekst": "Jeg tager imod støtten."
+    },
+    {
+     "id": "k44-s12",
+     "tekst": "Jeg tager imod det gode uden skyld."
+    },
+    {
+     "id": "k44-s13",
+     "tekst": "Jeg lader det nære mig."
+    }
+   ],
+   "noegleord": [
+    "at modtage",
+    "modtage",
+    "tage imod"
+   ]
+  },
+  {
+   "id": 45,
+   "navn": "Taknemmelighed",
+   "tema": "mod-livet",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k45-s01",
+     "tekst": "Tak."
+    },
+    {
+     "id": "k45-s02",
+     "tekst": "Tak for det, du gav."
+    },
+    {
+     "id": "k45-s03",
+     "tekst": "Tak for det, der kunne gives."
+    },
+    {
+     "id": "k45-s04",
+     "tekst": "Jeg ser prisen, du betalte."
+    },
+    {
+     "id": "k45-s05",
+     "tekst": "Jeg tager det ikke for givet."
+    },
+    {
+     "id": "k45-s06",
+     "tekst": "Jeg tager det med mig."
+    },
+    {
+     "id": "k45-s07",
+     "tekst": "Jeg bruger det godt."
+    },
+    {
+     "id": "k45-s08",
+     "tekst": "Jeg giver det videre på min måde."
+    },
+    {
+     "id": "k45-s09",
+     "tekst": "Det, der var godt, beholder jeg."
+    },
+    {
+     "id": "k45-s10",
+     "tekst": "Resten lader jeg ligge."
+    },
+    {
+     "id": "k45-s11",
+     "tekst": "Jeg ærer gaven ved at tage imod den."
+    }
+   ],
+   "noegleord": [
+    "taknemmelighed",
+    "tak"
+   ]
+  },
+  {
+   "id": 46,
+   "navn": "Når noget ikke blev givet",
+   "tema": "foraeldrene",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k46-s01",
+     "tekst": "Jeg ser, at jeg ikke fik det."
+    },
+    {
+     "id": "k46-s02",
+     "tekst": "Jeg ville gerne have haft mere."
+    },
+    {
+     "id": "k46-s03",
+     "tekst": "Jeg ønskede noget andet fra dig."
+    },
+    {
+     "id": "k46-s04",
+     "tekst": "Jeg ser nu, at du ikke kunne give det."
+    },
+    {
+     "id": "k46-s05",
+     "tekst": "Jeg holder op med at vente på, at fortiden ændrer sig."
+    },
+    {
+     "id": "k46-s06",
+     "tekst": "Jeg lader det manglende være manglende."
+    },
+    {
+     "id": "k46-s07",
+     "tekst": "Jeg tager det, der faktisk blev givet."
+    },
+    {
+     "id": "k46-s08",
+     "tekst": "Jeg søger det, jeg mangler, et andet sted."
+    },
+    {
+     "id": "k46-s09",
+     "tekst": "Jeg holder op med at kræve det af dig."
+    },
+    {
+     "id": "k46-s10",
+     "tekst": "Jeg vender mig mod mit liv nu."
+    }
+   ],
+   "noegleord": [
+    "ikke blev givet",
+    "når noget ikke blev givet",
+    "mangel"
+   ]
+  },
+  {
+   "id": 47,
+   "navn": "At give slip på krav til forældrene",
+   "tema": "foraeldrene",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k47-s01",
+     "tekst": "Jeg ville have ønsket, at du var anderledes."
+    },
+    {
+     "id": "k47-s02",
+     "tekst": "Jeg ville have ønsket mere fra dig."
+    },
+    {
+     "id": "k47-s03",
+     "tekst": "Jeg har ventet længe."
+    },
+    {
+     "id": "k47-s04",
+     "tekst": "Nu holder jeg op med at vente."
+    },
+    {
+     "id": "k47-s05",
+     "tekst": "Du er den mor, jeg har."
+    },
+    {
+     "id": "k47-s06",
+     "tekst": "Du er den far, jeg har."
+    },
+    {
+     "id": "k47-s07",
+     "tekst": "Jeg lader dig være, som du er."
+    },
+    {
+     "id": "k47-s08",
+     "tekst": "Jeg tager det liv, jeg fik."
+    },
+    {
+     "id": "k47-s09",
+     "tekst": "Jeg går videre."
+    },
+    {
+     "id": "k47-s10",
+     "tekst": "Resten finder jeg i livet."
+    },
+    {
+     "id": "k47-s11",
+     "tekst": "Jeg vender mig fra det, jeg ikke fik, mod det, der er muligt nu."
+    }
+   ],
+   "noegleord": [
+    "krav til forældrene",
+    "krav",
+    "give slip på krav"
+   ]
+  },
+  {
+   "id": 48,
+   "navn": "At vende sig mod partneren efter forældrene",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k48-s01",
+     "tekst": "Mor, du er min mor."
+    },
+    {
+     "id": "k48-s02",
+     "tekst": "Far, du er min far."
+    },
+    {
+     "id": "k48-s03",
+     "tekst": "Jeg lader jer stå bag mig."
+    },
+    {
+     "id": "k48-s04",
+     "tekst": "Jeg tager livet fra jer."
+    },
+    {
+     "id": "k48-s05",
+     "tekst": "Og nu vender jeg mig mod min partner."
+    },
+    {
+     "id": "k48-s06",
+     "tekst": "Jeg behøver ikke finde mor i min partner."
+    },
+    {
+     "id": "k48-s07",
+     "tekst": "Jeg behøver ikke finde far i min partner."
+    },
+    {
+     "id": "k48-s08",
+     "tekst": "Jeg møder dig som voksen."
+    },
+    {
+     "id": "k48-s09",
+     "tekst": "Jeg står ved siden af dig."
+    },
+    {
+     "id": "k48-s10",
+     "tekst": "Jeg ser dig som dig."
+    }
+   ],
+   "noegleord": [
+    "vende sig mod partneren",
+    "mod partneren"
+   ]
+  },
+  {
+   "id": 49,
+   "navn": "At vende sig mod egne børn",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k49-s01",
+     "tekst": "Jeg er den store, og du er den lille."
+    },
+    {
+     "id": "k49-s02",
+     "tekst": "Jeg er din mor."
+    },
+    {
+     "id": "k49-s03",
+     "tekst": "Jeg er din far."
+    },
+    {
+     "id": "k49-s04",
+     "tekst": "Jeg tager ansvaret for det voksne."
+    },
+    {
+     "id": "k49-s05",
+     "tekst": "Du behøver ikke passe på mig."
+    },
+    {
+     "id": "k49-s06",
+     "tekst": "Du behøver ikke trøste mig."
+    },
+    {
+     "id": "k49-s07",
+     "tekst": "Du behøver ikke vælge side."
+    },
+    {
+     "id": "k49-s08",
+     "tekst": "Du må være barn."
+    },
+    {
+     "id": "k49-s09",
+     "tekst": "Du må elske din mor."
+    },
+    {
+     "id": "k49-s10",
+     "tekst": "Du må elske din far."
+    },
+    {
+     "id": "k49-s11",
+     "tekst": "Du må få et lettere liv end mig."
+    },
+    {
+     "id": "k49-s12",
+     "tekst": "Du må blive lykkelig."
+    },
+    {
+     "id": "k49-s13",
+     "tekst": "Du må gå længere end mig."
+    },
+    {
+     "id": "k49-s14",
+     "tekst": "Jeg står bag dig."
+    },
+    {
+     "id": "k49-s15",
+     "tekst": "Gå ud i dit liv."
+    }
+   ],
+   "noegleord": [
+    "egne børn",
+    "mod egne børn",
+    "mine børn"
+   ]
+  },
+  {
+   "id": 50,
+   "navn": "Børn, der bærer en forælders sorg - fra forælderen",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k50-s01",
+     "tekst": "Det er min sorg."
+    },
+    {
+     "id": "k50-s02",
+     "tekst": "Du behøver ikke bære den."
+    },
+    {
+     "id": "k50-s03",
+     "tekst": "Jeg er den store."
+    },
+    {
+     "id": "k50-s04",
+     "tekst": "Du er den lille."
+    },
+    {
+     "id": "k50-s05",
+     "tekst": "Jeg kan bære det, der er mit."
+    },
+    {
+     "id": "k50-s06",
+     "tekst": "Du må lægge det fra dig."
+    },
+    {
+     "id": "k50-s07",
+     "tekst": "Du behøver ikke gøre mig glad."
+    },
+    {
+     "id": "k50-s08",
+     "tekst": "Du behøver ikke være ked af det sammen med mig."
+    },
+    {
+     "id": "k50-s09",
+     "tekst": "Du må lege."
+    },
+    {
+     "id": "k50-s10",
+     "tekst": "Du må være fri."
+    },
+    {
+     "id": "k50-s11",
+     "tekst": "Du må gå ud i livet."
+    }
+   ],
+   "noegleord": [
+    "forælderens sorg fra forælderen",
+    "fra forælderen"
+   ]
+  },
+  {
+   "id": 51,
+   "navn": "Børn, der bærer en forælders sorg - fra barnet",
+   "tema": "par-boern",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k51-s01",
+     "tekst": "Mor, jeg ser din sorg."
+    },
+    {
+     "id": "k51-s02",
+     "tekst": "Far, jeg ser din sorg."
+    },
+    {
+     "id": "k51-s03",
+     "tekst": "Jeg har prøvet at bære den sammen med dig."
+    },
+    {
+     "id": "k51-s04",
+     "tekst": "Nu lader jeg den blive hos dig."
+    },
+    {
+     "id": "k51-s05",
+     "tekst": "Jeg stoler på, at du kan bære den."
+    },
+    {
+     "id": "k51-s06",
+     "tekst": "Jeg går tilbage til mit eget liv."
+    }
+   ],
+   "noegleord": [
+    "forælders sorg fra barnet",
+    "fra barnet",
+    "bærer sorg"
+   ]
+  },
+  {
+   "id": 52,
+   "navn": "At afslutte en identifikation",
+   "tema": "skaebne",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k52-s01",
+     "tekst": "Jeg troede, jeg var dig."
+    },
+    {
+     "id": "k52-s02",
+     "tekst": "Jeg har levet, som om din historie var min."
+    },
+    {
+     "id": "k52-s03",
+     "tekst": "Nu ser jeg dig."
+    },
+    {
+     "id": "k52-s04",
+     "tekst": "Du er dig."
+    },
+    {
+     "id": "k52-s05",
+     "tekst": "Jeg er mig."
+    },
+    {
+     "id": "k52-s06",
+     "tekst": "Din tid var din."
+    },
+    {
+     "id": "k52-s07",
+     "tekst": "Min tid er min."
+    },
+    {
+     "id": "k52-s08",
+     "tekst": "Din skæbne er din."
+    },
+    {
+     "id": "k52-s09",
+     "tekst": "Mit liv er mit."
+    },
+    {
+     "id": "k52-s10",
+     "tekst": "Jeg træder ud af din plads."
+    },
+    {
+     "id": "k52-s11",
+     "tekst": "Jeg giver dig din plads tilbage."
+    },
+    {
+     "id": "k52-s12",
+     "tekst": "Jeg tager min egen."
+    },
+    {
+     "id": "k52-s13",
+     "tekst": "Jeg behøver ikke længere repræsentere dig."
+    },
+    {
+     "id": "k52-s14",
+     "tekst": "Jeg kan huske dig uden at være dig."
+    }
+   ],
+   "noegleord": [
+    "identifikation",
+    "afslutte en identifikation"
+   ]
+  },
+  {
+   "id": 53,
+   "navn": "At træde ind på sin egen plads",
+   "tema": "mod-livet",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k53-s01",
+     "tekst": "Her er min plads."
+    },
+    {
+     "id": "k53-s02",
+     "tekst": "Jeg tager min plads."
+    },
+    {
+     "id": "k53-s03",
+     "tekst": "Jeg står her."
+    },
+    {
+     "id": "k53-s04",
+     "tekst": "Jeg bliver her."
+    },
+    {
+     "id": "k53-s05",
+     "tekst": "Jeg gør mig hverken større eller mindre."
+    },
+    {
+     "id": "k53-s06",
+     "tekst": "Jeg tager den plads, der er min."
+    },
+    {
+     "id": "k53-s07",
+     "tekst": "Jeg lader de andre have deres."
+    },
+    {
+     "id": "k53-s08",
+     "tekst": "Jeg behøver ikke skubbe nogen væk."
+    },
+    {
+     "id": "k53-s09",
+     "tekst": "Jeg behøver ikke forsvinde."
+    },
+    {
+     "id": "k53-s10",
+     "tekst": "Jeg hører til."
+    },
+    {
+     "id": "k53-s11",
+     "tekst": "Jeg må være her."
+    },
+    {
+     "id": "k53-s12",
+     "tekst": "Jeg må fylde min egen plads ud."
+    }
+   ],
+   "noegleord": [
+    "egen plads",
+    "min plads",
+    "træde ind på sin plads"
+   ]
+  },
+  {
+   "id": 54,
+   "navn": "At bevæge sig mod livet",
+   "tema": "mod-livet",
+   "tilvalg": false,
+   "saetninger": [
+    {
+     "id": "k54-s01",
+     "tekst": "Jeg vælger livet."
+    },
+    {
+     "id": "k54-s02",
+     "tekst": "Jeg vender mig mod livet."
+    },
+    {
+     "id": "k54-s03",
+     "tekst": "Jeg tager livet."
+    },
+    {
+     "id": "k54-s04",
+     "tekst": "Jeg bliver."
+    },
+    {
+     "id": "k54-s05",
+     "tekst": "Jeg går videre."
+    },
+    {
+     "id": "k54-s06",
+     "tekst": "Jeg tager min fremtid."
+    },
+    {
+     "id": "k54-s07",
+     "tekst": "Jeg lader fortiden stå bag mig."
+    },
+    {
+     "id": "k54-s08",
+     "tekst": "Jeg tager jer med i mit hjerte."
+    },
+    {
+     "id": "k54-s09",
+     "tekst": "Jeg lader jeres skæbner blive hos jer."
+    },
+    {
+     "id": "k54-s10",
+     "tekst": "Jeg ser fremad."
+    },
+    {
+     "id": "k54-s11",
+     "tekst": "Jeg tager det næste skridt."
+    },
+    {
+     "id": "k54-s12",
+     "tekst": "Jeg ved ikke, hvad der kommer."
+    },
+    {
+     "id": "k54-s13",
+     "tekst": "Jeg siger ja til det, der kommer."
+    },
+    {
+     "id": "k54-s14",
+     "tekst": "Jeg lever mit liv."
+    },
+    {
+     "id": "k54-s15",
+     "tekst": "Jeg gør noget godt med det."
+    }
+   ],
+   "noegleord": [
+    "mod livet",
+    "bevæge sig mod livet"
+   ]
+  }
+ ]
+}

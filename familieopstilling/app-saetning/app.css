@@ -1,0 +1,51 @@
+:root{color-scheme:light dark;--bg:light-dark(#fbf9fc,#16111a);--ink:light-dark(#1f1a26,#efe9f3);--mute:light-dark(#5d5568,#b3a9bd);--acc:light-dark(#8a2f73,#e48fd0);--pass:light-dark(#efe4f1,#2c2233);--line:light-dark(#ddd3e2,#3a3042);--ok:light-dark(#1f7a4d,#6fd3a0)}
+[hidden]{display:none !important}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.skaerm{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 40px}
+h1{font-size:32px;line-height:1.1;margin:8px 0 4px}
+h2{font-size:19px;margin:28px 0 10px}
+.mute{color:var(--mute)}.lille{font-size:14px}
+button,select,input{font:inherit}
+button{border:0;border-radius:14px;cursor:pointer;min-height:48px;padding:10px 18px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stor{display:block;width:100%;margin:22px 0 6px;padding:26px;font-size:26px;font-weight:700;background:var(--acc);color:#fff}
+.sek{background:var(--pass);color:var(--ink)}
+.fare{background:#b3261e;color:#fff}
+.advarsel{background:#fff3cd;color:#5c4400;border-radius:12px;padding:12px 14px}
+.status{display:grid;gap:12px}
+.rk{display:grid;gap:4px}
+.rk-top{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bjaelke{display:flex;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bjaelke span{display:block;height:100%}
+.s1{background:light-dark(#d8c3de,#5a4466)}.s2{background:light-dark(#b56ba3,#a86a98)}.s3{background:var(--acc)}
+.forklaring{font-size:14px;color:var(--mute);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.pk{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+details{border-top:1px solid var(--line);margin-top:22px;padding-top:6px}
+summary{font-weight:700;font-size:18px;padding:10px 0;cursor:pointer;min-height:44px}
+.felter{display:grid;gap:14px;padding:6px 0 10px}
+.felter label{display:grid;gap:4px}
+select,input[type=text],input:not([type]){min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;font-size:16px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+legend{font-weight:600;padding:0 4px}
+.tjek{display:flex !important;grid-template-columns:none;align-items:flex-start;gap:10px}
+.tjek input{width:22px;height:22px;margin-top:2px;flex:none}
+.fil{display:flex !important;align-items:center;justify-content:center;min-height:48px;border-radius:14px;cursor:pointer}
+.fil input{position:absolute;width:1px;height:1px;opacity:0}
+.fod{margin-top:30px}
+.moerk{--bg:#120d16;--ink:#f3edf6;--mute:#b3a9bd;background:#120d16;color:#f3edf6;min-height:100vh;max-width:none;display:flex;flex-direction:column;gap:14px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+body:has(#tur:not([hidden])){background:#120d16}
+.fase{text-transform:none;color:#d7a6cc;font-weight:600;margin:0}
+.tur-tekst{font-size:clamp(28px,7vw,44px);line-height:1.2;font-weight:700;margin:10px 0 0;text-wrap:balance}
+.tur-info{color:#cfc4d6;font-size:20px;margin:0}
+.tur-hoert{color:#9e93a8;font-size:17px;margin:0;min-height:1.5em}
+.lytter{color:#6fd3a0;font-weight:700;font-size:20px;margin:0}
+.tur-knapper{display:flex;gap:12px;margin-top:auto}
+.tur-knapper button{flex:1;min-height:64px;font-size:20px;font-weight:700}
+.stop{background:#b3261e;color:#fff}
+.moerk .sek{background:#2c2233;color:#f3edf6}
+.svar{display:flex;gap:8px}.svar input{flex:1}
+.res-rigtig .tur-tekst{color:#6fd3a0}.res-delvis .tur-tekst{color:#f0c674}.res-forkert .tur-tekst{color:#f2a9a3}
+.dialog{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:20px}
+.dialog>div{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:420px;width:100%}
+@media (prefers-reduced-motion:no-preference){.lytter{animation:puls 1.2s ease-in-out infinite}@keyframes puls{50%{opacity:.45}}}

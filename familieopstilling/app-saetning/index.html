@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1420">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Sætningsarbejde</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="start" class="skaerm">
+  <header class="top">
+    <h1>Sætningsarbejde</h1>
+    <p id="dagens" class="mute"></p>
+  </header>
+
+  <button id="start-tur" class="stor">Start tur</button>
+  <p id="advarsel" class="advarsel" hidden></p>
+
+  <section>
+    <h2>Dit fremskridt</h2>
+    <div id="status" class="status"></div>
+    <p class="forklaring"><span class="pk s1"></span>Hørt <span class="pk s2"></span>Øvet <span class="pk s3"></span>Sikker</p>
+  </section>
+
+  <details>
+    <summary>Indstillinger</summary>
+    <form id="indst" class="felter">
+      <label>Turens længde
+        <select name="turMinutter"><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option></select>
+      </label>
+      <label>Opvarmning (passiv lytning)
+        <select name="opvarmningMinutter"><option value="0">Ingen</option><option value="1">1 min</option><option value="3">3 min</option><option value="5">5 min</option></select>
+      </label>
+      <label>Tempo
+        <select name="tempo"><option value="0.75">Meget roligt</option><option value="0.85">Roligt</option><option value="0.95">Normalt</option><option value="1.05">Lidt hurtigere</option></select>
+      </label>
+      <label>Pause mellem sætninger ved lytning
+        <select name="pauseSek"><option value="1.5">Kort</option><option value="2.5">Mellem</option><option value="4">Lang</option></select>
+      </label>
+      <label>Tema at fokusere på
+        <select name="fokus" id="fokus"></select>
+      </label>
+      <fieldset><legend>Temaer med i øvelserne</legend><div id="temaer"></div></fieldset>
+      <fieldset><legend>Svære temaer (skal vælges til)</legend>
+        <p class="mute lille">Disse kategorier handler om død, abort, overgreb og misbrug. De er slået fra, indtil du selv vælger dem.</p>
+        <div id="tilvalg"></div>
+      </fieldset>
+      <label class="tjek"><input type="checkbox" name="ratknap"> Brug ratknap eller headsetknap (play/pause)</label>
+    </form>
+  </details>
+
+  <details>
+    <summary>Data og fejl</summary>
+    <div class="felter">
+      <button id="eksport" type="button" class="sek">Gem backup af fremskridt</button>
+      <label class="sek fil">Hent backup<input id="importer" type="file" accept="application/json,.json"></label>
+      <button id="fejlrapport" type="button" class="sek">Kopiér fejlrapport</button>
+      <label class="tjek"><input type="checkbox" id="talelog"> Gem hvad appen hørte (kun på telefonen, slettes efter 30 dage). Hjælper med at finjustere talegenkendelsen.</label>
+      <button id="kopier-talelog" type="button" class="sek">Kopiér talegenkendelseslog</button>
+      <button id="nulstil" type="button" class="sek fare">Nulstil alt fremskridt</button>
+      <p id="data-besked" class="mute" role="status"></p>
+    </div>
+  </details>
+  <p class="mute lille fod">Version <span id="version"></span>. Et øveredskab, ikke en erstatning for terapi eller supervision.</p>
+</main>
+
+<main id="tur" class="skaerm moerk" hidden>
+  <p id="tur-fase" class="fase"></p>
+  <p id="tur-tekst" class="tur-tekst"></p>
+  <p id="tur-info" class="tur-info"></p>
+  <p id="tur-hoert" class="tur-hoert"></p>
+  <p id="tur-lytter" class="lytter" hidden>Lytter …</p>
+  <form id="svar-form" class="svar" hidden>
+    <input id="svar" autocomplete="off" placeholder="Skriv dit svar (testtilstand)">
+    <button>Svar</button>
+  </form>
+  <div class="tur-knapper">
+    <button id="tur-naeste" class="sek">Næste</button>
+    <button id="tur-stop" class="stop">Stop</button>
+  </div>
+</main>
+
+<div id="bekraeft" class="dialog" hidden>
+  <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
