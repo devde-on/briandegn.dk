@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b1420">
+<meta name="theme-color" content="#f4f6f8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-07-b68e38b">
+<link rel="stylesheet" href="app.css?v=2026-12-07-b6402e5">
 </head>
 <body>
 <div id="start">
@@ -27,7 +27,8 @@
     <h1>Sætningsarbejde</h1>
     <p id="dagens" class="mute"></p>
     <p id="fokus-info" class="fokus-info" hidden>Du har valgt at øve <b id="fokus-navn"></b>. <button id="fokus-nulstil" type="button" class="link">Tilbage til automatisk</button></p>
-    <button id="start-tur" class="stor">Start tur</button>
+    <button id="start-tur" class="stor">START</button>
+    <button id="bare-lyt" class="sek bred">Bare lyt</button>
     <p id="advarsel" class="advarsel" hidden></p>
     <h2>Dit fremskridt</h2>
     <div id="status" class="status"></div>
@@ -64,8 +65,20 @@
         <p class="mute lille">Disse kategorier handler om død, abort, overgreb og misbrug. De er slået fra, indtil du selv vælger dem.</p>
         <div id="tilvalg"></div>
       </fieldset>
+      <fieldset><legend>Øvelser i spillet</legend>
+        <label class="tjek"><input type="checkbox" data-oevelse="gentag"> Lyt og gentag</label>
+        <label class="tjek"><input type="checkbox" data-oevelse="tema"> Hvilket tema? (appen siger en sætning, du siger temaet)</label>
+        <label class="tjek"><input type="checkbox" data-oevelse="saetning"> Giv mig en sætning (appen siger et undertema, du siger en sætning)</label>
+      </fieldset>
       <label class="tjek"><input type="checkbox" name="ratknap"> Brug ratknap eller headsetknap (play/pause)</label>
     </form>
+    <fieldset class="ai"><legend>Bedømmelse på mening med AI (valgfrit)</legend>
+      <p class="mute lille">»Giv mig en sætning« bedømmes på meningen, ikke den præcise ordlyd. Uden AI bruger appen en enklere sammenligning af ordene. Med en nøgle fra Anthropic (Claude) bliver bedømmelsen klogere. Nøglen gemmes kun på denne telefon. Kun dit talte svar og undertemaets sætninger sendes til Anthropic.</p>
+      <label>API-nøgle<input id="ai-noegle" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+      <label>Model<select id="ai-model"></select></label>
+      <div class="knaprk"><button id="ai-gem" type="button" class="sek">Gem nøgle</button><button id="ai-test" type="button" class="sek">Test</button><button id="ai-slet" type="button" class="sek">Slet nøgle</button></div>
+      <p id="ai-status" class="mute lille" role="status"></p>
+    </fieldset>
   </section>
 
   <section data-visning="data" hidden>
@@ -88,6 +101,8 @@
   <p id="tur-fase" class="fase"></p>
   <p id="tur-tekst" class="tur-tekst"></p>
   <p id="tur-info" class="tur-info"></p>
+  <ol id="tur-liste" class="lyrik" hidden aria-label="Sætningerne der læses op. Tryk for at spole."></ol>
+  <button id="tur-nu" type="button" class="tilbage-nu" hidden>Tilbage til nu</button>
   <p id="tur-hoert" class="tur-hoert"></p>
   <p id="tur-lytter" class="lytter" hidden>Lytter …</p>
   <form id="svar-form" class="svar" hidden>
@@ -103,6 +118,6 @@
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-07-b68e38b"></script>
+<script type="module" src="js/main.js?v=2026-12-07-b6402e5"></script>
 </body>
 </html>

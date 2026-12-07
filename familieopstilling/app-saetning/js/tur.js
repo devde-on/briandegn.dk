@@ -1,14 +1,16 @@
 // Køreturen: velkomst, passiv opvarmning, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderGentagelse, vurderTema, findKommando } from './tekst.js?v=2026-12-07-b68e38b';
-import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-b68e38b';
-import { logTale, logFejl } from './log.js?v=2026-12-07-b68e38b';
+import { normaliser, vurderGentagelse, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-07-b6402e5';
+import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-b6402e5';
+import { logTale, logFejl } from './log.js?v=2026-12-07-b6402e5';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
+// Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
+const SIKKER_LOKAL = 0.85;
 
 export class Tur {
-  constructor({ bank, lager, tale, ui, nu = () => Date.now(), tilfaeldig = Math.random, overstyr = {} }) {
-    Object.assign(this, { bank, lager, tale, ui, nu, tilfaeldig, overstyr });
+  constructor({ bank, lager, tale, ui, ai = null, nu = () => Date.now(), tilfaeldig = Math.random, overstyr = {} }) {
+    Object.assign(this, { bank, lager, tale, ui, ai, nu, tilfaeldig, overstyr });
     this.stoppet = false;
     this.stats = { antal: 0, rigtige: 0, point: 0 };
     this.fejlkoe = [];
@@ -21,11 +23,18 @@ export class Tur {
   stop() { this.stoppet = true; this.tale.afbryd(); }
   knap(navn) {
     if (navn === 'tal') {
-      if (this.fase === 'passiv' || this.fase === 'opvarmning') return this.stop();
+      if (this.fase === 'passiv' || this.fase === 'opvarmning' || this.fase === 'lyt') return this.stop();
       return this.tale.afbrydOplaesning();
     }
     if (navn === 'naeste') { this.springOver = true; this.tale.afbrydOplaesning(); }
     if (navn === 'igen') { this.gentagNu = true; this.tale.afbrydOplaesning(); }
+  }
+
+  // Fra tekstvisningen: hop til sætning nr. i i lyttekøen (som at spole i en sangtekst).
+  spolTil(i) {
+    if (!this.koe || i < 0 || i >= this.koe.length) return;
+    this.hopTil = i;
+    this.tale.afbrydOplaesning();
   }
 
   get tempo() { return this.indst.tempo; }
@@ -41,7 +50,8 @@ export class Tur {
     this.start = this.nu();
     const turMs = (this.overstyr.turMinutter ?? this.indst.turMinutter) * 60000;
     const opvMs = (this.overstyr.opvarmningMinutter ?? this.indst.opvarmningMinutter) * 60000;
-    this.fokus = fokusKategorier(this.bank, this.fremskridt, this.indst);
+    const kunLyt = this.overstyr.kunLyt;
+    this.fokus = fokusKategorier(this.bank, this.fremskridt, kunLyt && kunLyt !== true ? { ...this.indst, fokus: kunLyt } : this.indst);
     this.tema = this.fokus.tema || null;
     if (!this.fokus.ids.size) {
       this.vis({ tekst: 'Ingen temaer er slået til.' });
@@ -58,9 +68,17 @@ export class Tur {
       this.lager.gemIndst({ ...this.lager.indst(), sidsteAdvarsel: idag });
     }
     const forfaldne = antalForfaldne(this.bank, this.fremskridt, this.indst, this.nu());
-    const velkomst = `Hej. I dag øver vi ${this.udtale(this.fokus.navn)}.` + (forfaldne ? ` Der er ${forfaldne} ${forfaldne === 1 ? 'sætning' : 'sætninger'} til repetition.` : '');
+    const velkomst = kunLyt ? `Hej. Vi lytter til ${this.udtale(this.fokus.navn)}.` : `Hej. I dag øver vi ${this.udtale(this.fokus.navn)}.` + (forfaldne ? ` Der er ${forfaldne} ${forfaldne === 1 ? 'sætning' : 'sætninger'} til repetition.` : '');
     this.vis({ tekst: velkomst });
     await this.sig(velkomst);
+
+    // Kun lytning (startet fra »Bare lyt« eller sætningssiden): sætningerne i rækkefølge, til brugeren stopper.
+    if (kunLyt) {
+      this.fase = 'lyt';
+      const koe = this.bank.kategorier.filter(k => this.fokus.ids.has(k.id)).flatMap(k => k.saetninger.map(s => ({ ...s, kategori: k.id })));
+      await this.passiv(Infinity, koe);
+      return this.afslut(true);
+    }
 
     // Opvarmning: passiv lytning
     if (!this.stoppet && opvMs > 0) {
@@ -90,22 +108,32 @@ export class Tur {
     return this.afslut(true);
   }
 
-  async passiv(ms) {
+  // Passiv lytning. Køen vises som en rullende tekst (som sangtekster i Spotify), hvor den aktuelle sætning
+  // er fremhævet. Tryk på en sætning spoler dertil (spolTil).
+  async passiv(ms, koe = passivKoe(this.bank, this.fremskridt, this.indst, this.fokus.ids)) {
     const start = this.nu();
-    const koe = passivKoe(this.bank, this.fremskridt, this.indst, this.fokus.ids);
     if (!koe.length) return;
+    this.koe = koe;
+    this.hopTil = null;
+    this.ui.visListe && this.ui.visListe(koe.map(s => ({ tekst: s.tekst, kategori: this.kat(s.kategori).navn })));
     let i = 0;
     while (!this.stoppet && this.nu() - start < ms) {
-      const s = koe[i % koe.length];
-      this.vis({ tekst: s.tekst, info: this.udtale(this.kat(s.kategori).navn) });
+      const nr = i % koe.length, s = koe[nr];
+      this.vis({ tekst: s.tekst, info: this.udtale(this.kat(s.kategori).navn), nr });
       this.springOver = false;
       await this.sig(s.tekst);
       if (this.stoppet) break;
+      if (this.hopTil !== null) { i = this.hopTil; this.hopTil = null; continue; }
       markerHoert(this.fremskridt, s.id, this.nu());
       this.lager.gemFremskridt(this.fremskridt);
-      await this.tale.vent(this.indst.pauseSek * 1000);
+      // Pausen kan afbrydes af et hop.
+      const slut = Date.now() + this.indst.pauseSek * 1000;
+      while (!this.stoppet && this.hopTil === null && Date.now() < slut) await this.tale.vent(100);
+      if (this.hopTil !== null) { i = this.hopTil; this.hopTil = null; continue; }
       i++;
     }
+    this.koe = null;
+    this.ui.visListe && this.ui.visListe(null);
   }
 
   // Én runde. Returnerer false, hvis der ikke er flere sætninger.
@@ -117,9 +145,13 @@ export class Tur {
       if (!r) { await this.sig('Du har været alle sætningerne igennem for nu.'); return false; }
       s = r.saetning;
       this.brugt.add(s.id);
-      type = this.tilfaeldig() < 0.5 ? 'gentag' : 'tema';
+      const typer = (this.indst.oevelser || []).filter(t => ['gentag', 'tema', 'saetning'].includes(t));
+      const mulige = typer.length ? typer : ['gentag', 'tema'];
+      type = mulige[Math.min(mulige.length - 1, Math.floor(this.tilfaeldig() * mulige.length))];
     }
-    if (type === 'gentag') await this.rundeGentag(s); else await this.rundeTema(s);
+    if (type === 'gentag') await this.rundeGentag(s);
+    else if (type === 'tema') await this.rundeTema(s);
+    else await this.rundeSaetning(s);
     this.lager.gemFremskridt(this.fremskridt);
     return true;
   }
@@ -216,6 +248,40 @@ export class Tur {
     } else {
       this.vis({ resultat: 'forkert', info: kat.navn });
       await this.sig(`Den hører til ${this.udtale(kat.navn)}, i temaet ${temaNavn}.`);
+    }
+  }
+
+  // Omvendt øvelse: appen nævner undertemaet, brugeren siger en sætning. Bedømmes på mening, ikke ordlyd.
+  async rundeSaetning(s) {
+    const kat = this.kat(s.kategori);
+    this.vis({ tekst: kat.navn, info: 'Sig en sætning fra dette undertema', hoert: '' });
+    const r = await this.spoerg(s, async () => { await this.sig(`Sig en sætning fra ${this.udtale(kat.navn)}.`); });
+    if (!r.alternativer) return;
+    const saetninger = kat.saetninger.map(x => ({ ...x, kategori: kat.id }));
+    let v = vurderMening(saetninger, r.alternativer);
+    let kommentar = '';
+    if (v.lighed < SIKKER_LOKAL && this.ai) {
+      this.vis({ info: 'Vurderer …' });
+      const a = await this.ai({ kategoriNavn: kat.navn, saetninger, alternativer: r.alternativer });
+      if (a && !a.fejl) {
+        v = { ...v, rigtig: a.rigtig, saetning: a.saetning || v.saetning };
+        kommentar = a.kommentar || '';
+      } else if (a && a.fejl) logFejl('ai-bedoemmelse', a.fejl);
+    }
+    logTale('mening:' + kat.id, v.hoert, v.lighed);
+    this.stats.antal++;
+    const ramt = v.saetning || s;
+    if (v.rigtig) {
+      markerSvar(this.fremskridt, ramt.id, true, this.nu());
+      this.stats.rigtige++; this.stats.point += 2;
+      this.vis({ resultat: 'rigtig', tekst: ramt.tekst, info: kommentar || kat.navn });
+      await this.sig(ROS[Math.floor(this.tilfaeldig() * ROS.length)] + ' Sætningen lyder:');
+      await this.sig(ramt.tekst, this.tempo * 0.9);
+    } else {
+      markerHoert(this.fremskridt, s.id, this.nu());
+      this.vis({ resultat: 'forkert', tekst: s.tekst, info: kommentar || kat.navn });
+      await this.sig('Ikke helt. Et eksempel er:');
+      await this.sig(s.tekst, this.tempo * 0.9);
     }
   }
 

@@ -1,5 +1,5 @@
 // Lokal lagring på telefonen (localStorage). Intet sendes ud af telefonen.
-const NOEGLE = { fremskridt: 'sa.fremskridt.v1', indst: 'sa.indstillinger.v1', historik: 'sa.historik.v1', gemte: 'sa.gemte.v1', fejl: 'sa.fejllog.v1', talelog: 'sa.talelog.v1' };
+const NOEGLE = { fremskridt: 'sa.fremskridt.v1', indst: 'sa.indstillinger.v1', historik: 'sa.historik.v1', gemte: 'sa.gemte.v1', fejl: 'sa.fejllog.v1', talelog: 'sa.talelog.v1', ai: 'sa.ainoegle.v1' };
 
 export const STANDARD = {
   turMinutter: 15,
@@ -12,6 +12,8 @@ export const STANDARD = {
   ratknap: true,
   talelog: false,
   sidsteAdvarsel: '',
+  oevelser: ['gentag', 'tema', 'saetning'],
+  aiModel: 'claude-opus-5-5',
 };
 
 function laes(k, standard) {
@@ -38,6 +40,9 @@ export const lager = {
   gemFejl: f => skriv(NOEGLE.fejl, f),
   talelog: () => laes(NOEGLE.talelog, []),
   gemTalelog: t => skriv(NOEGLE.talelog, t),
+  // AI-nøglen ligger for sig selv og kommer aldrig med i backup eller fejlrapport.
+  aiNoegle: () => laes(NOEGLE.ai, ''),
+  gemAiNoegle: n => n ? skriv(NOEGLE.ai, n) : (localStorage.removeItem(NOEGLE.ai), true),
 
   eksport() {
     return { app: 'saetningsarbejde', version: 1, eksporteret: new Date().toISOString(),

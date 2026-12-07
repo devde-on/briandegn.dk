@@ -1,11 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-07-b68e38b';
-import { lager } from './lager.js?v=2026-12-07-b68e38b';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-b68e38b';
-import * as tale from './tale.js?v=2026-12-07-b68e38b';
-import { Tur } from './tur.js?v=2026-12-07-b68e38b';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-b68e38b';
-import { normaliser } from './tekst.js?v=2026-12-07-b68e38b';
+import { VERSION } from './version.js?v=2026-12-07-b6402e5';
+import { lager } from './lager.js?v=2026-12-07-b6402e5';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-b6402e5';
+import * as tale from './tale.js?v=2026-12-07-b6402e5';
+import { Tur } from './tur.js?v=2026-12-07-b6402e5';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-b6402e5';
+import { normaliser } from './tekst.js?v=2026-12-07-b6402e5';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-07-b6402e5';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -58,6 +59,12 @@ function visStart() {
   }).join('');
   $('tilvalg').innerHTML = bank.kategorier.filter(k => k.tilvalg).map(k => `<label class="tjek"><input type="checkbox" data-tilvalg="${k.id}" ${tilv.has(k.id) ? 'checked' : ''}> ${esc(k.navn)}</label>`).join('');
   $('talelog').checked = !!indst.talelog;
+  const oev = new Set(indst.oevelser || []);
+  for (const x of document.querySelectorAll('[data-oevelse]')) x.checked = oev.has(x.dataset.oevelse);
+  $('ai-model').innerHTML = MODELLER.map(m => `<option value="${m.id}">${esc(m.navn)}</option>`).join('');
+  $('ai-model').value = indst.aiModel || STANDARD_MODEL;
+  // Statuslinjen viser standardteksten, indtil en knap har skrevet en besked (aiBesked).
+  if (!aiBesked) $('ai-status').textContent = lager.aiNoegle() ? 'Der er gemt en nøgle. AI bruges til »Giv mig en sætning«.' : 'Ingen nøgle. Appen bruger den enkle sammenligning.';
 
   const adv = [];
   if (!tale.kanOplaese()) adv.push('Din browser kan ikke læse op. Brug Chrome på Android.');
@@ -109,7 +116,7 @@ function visBank() {
       if (!ss.length) return '';
       fund += ss.length;
       const katAaben = q || aabneKat.has(k.id) ? ' open' : '';
-      return `<details class="kat" data-kat="${k.id}"${katAaben}><summary class="kat-top"><span class="kat-navn">${esc(k.navn)}${k.tilvalg ? ' <span class="tilvalg-maerke">(svært tema)</span>' : ''}<span class="kat-antal">${q ? ss.length + ' af ' : ''}${k.saetninger.length} sætninger</span></span><button class="oev-knap" data-oev="k:${k.id}">Øv dette</button></summary><ul>${ss.map(s => {
+      return `<details class="kat" data-kat="${k.id}"${katAaben}><summary class="kat-top"><span class="kat-navn">${esc(k.navn)}${k.tilvalg ? ' <span class="tilvalg-maerke">(svært tema)</span>' : ''}<span class="kat-antal">${q ? ss.length + ' af ' : ''}${k.saetninger.length} sætninger</span></span><span class="knaprk"><button class="oev-knap" data-lyt="k:${k.id}">Lyt</button><button class="oev-knap" data-oev="k:${k.id}">Øv dette</button></span></summary><ul>${ss.map(s => {
         const st = post(f, s.id).s;
         return `<li><span class="prik${st ? ' s' + st : ''}" title="${STATUS[st]}" aria-label="${STATUS[st]}"></span><span>${fremhaev(s.tekst, ordListe)}</span></li>`;
       }).join('')}</ul></details>`;
@@ -117,7 +124,7 @@ function visBank() {
     if (!kats) return '';
     const antal = bank.kategorier.filter(k => k.tema === t.id).reduce((n, k) => n + k.saetninger.length, 0);
     const aaben = q || aabne.has(t.id) ? ' open' : '';
-    return `<details class="tema" data-tema="${t.id}"${aaben}><summary>${esc(t.navn)}<span class="tema-antal">${antal} sætninger</span></summary><button class="oev-knap hele" data-oev="${t.id}">Øv hele temaet</button>${kats}</details>`;
+    return `<details class="tema" data-tema="${t.id}"${aaben}><summary>${esc(t.navn)}<span class="tema-antal">${antal} sætninger</span></summary><span class="knaprk hele"><button class="oev-knap" data-lyt="${t.id}">Lyt til hele temaet</button><button class="oev-knap" data-oev="${t.id}">Øv hele temaet</button></span>${kats}</details>`;
   }).join('') || '<p class="mute">Ingen sætninger passer til søgningen.</p>';
   $('soeg-antal').textContent = q ? `${fund} ${fund === 1 ? 'sætning' : 'sætninger'} fundet` : '';
 }
@@ -130,6 +137,7 @@ function gemIndstFraForm() {
   i.pauseSek = +form.elements.pauseSek.value;
   i.fokus = $('fokus').value;
   i.ratknap = form.elements.ratknap.checked;
+  i.oevelser = [...document.querySelectorAll('[data-oevelse]')].filter(x => x.checked).map(x => x.dataset.oevelse);
   i.temaerFra = [...document.querySelectorAll('[data-tema-til]')].filter(x => !x.checked).map(x => x.dataset.temaTil);
   i.kategorierFra = [...document.querySelectorAll('[data-kat-til]')].filter(x => !x.checked).map(x => +x.dataset.katTil);
   i.tilvalg = [...document.querySelectorAll('[data-tilvalg]')].filter(x => x.checked).map(x => +x.dataset.tilvalg);
@@ -137,9 +145,44 @@ function gemIndstFraForm() {
   visStart();
 }
 
-const FASER = { velkomst: 'Velkomst', opvarmning: 'Opvarmning: bare lyt', runder: 'Spillet', afrunding: 'Afrunding', passiv: 'Lytning resten af turen' };
+const FASER = { velkomst: 'Velkomst', opvarmning: 'Opvarmning: bare lyt', runder: 'Spillet', afrunding: 'Afrunding', passiv: 'Lytning resten af turen', lyt: 'Lytning' };
+// Tekstvisning under lytning, som sangtekster i Spotify: aktuel sætning fremhæves og rulles i midten.
+// Ruller brugeren selv, venter den automatiske rulning, indtil »Tilbage til nu« trykkes eller 6 sekunder er gået.
+let brugerRul = 0, aktuelNr = -1;
+let aiBesked = false;
+function aiStatus(t) { aiBesked = true; $('ai-status').textContent = t; }
+const RUL_PAUSE = 6000;
+function rulTilAktuel(glat = true) {
+  const li = $('tur-liste').querySelector('li.nu');
+  if (li) li.scrollIntoView({ block: 'center', behavior: glat ? 'smooth' : 'auto' });
+  $('tur-nu').hidden = true;
+}
+function markerNr(nr) {
+  aktuelNr = nr;
+  for (const li of $('tur-liste').querySelectorAll('li[data-nr]')) {
+    const n = +li.dataset.nr;
+    li.classList.toggle('nu', n === nr);
+    li.classList.toggle('foer', n < nr);
+    if (n === nr) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current');
+  }
+  if (Date.now() - brugerRul > RUL_PAUSE) rulTilAktuel();
+}
 const ui = {
+  visListe(linjer) {
+    const ol = $('tur-liste');
+    brugerRul = 0; aktuelNr = -1;
+    if (!linjer) { ol.hidden = true; ol.innerHTML = ''; $('tur-tekst').hidden = false; $('tur-nu').hidden = true; return; }
+    let forrige = null;
+    ol.innerHTML = linjer.map((x, i) => {
+      const kat = x.kategori !== forrige ? `<li class="lyrik-kat" aria-hidden="true">${esc(x.kategori)}</li>` : '';
+      forrige = x.kategori;
+      return kat + `<li data-nr="${i}"><button type="button">${esc(x.tekst)}</button></li>`;
+    }).join('');
+    ol.hidden = false; $('tur-tekst').hidden = true;
+    ol.scrollTop = 0;
+  },
   vis(x) {
+    if ('nr' in x && !$('tur-liste').hidden) markerNr(x.nr);
     if (x.fase) $('tur-fase').textContent = FASER[x.fase] || '';
     if ('tekst' in x) $('tur-tekst').textContent = x.tekst;
     if ('info' in x) $('tur-info').textContent = x.info || '';
@@ -161,7 +204,7 @@ if (tekstTilstand) {
   });
 }
 
-async function startTur() {
+async function startTur(kunLyt = null) {
   tale.klargoer();
   tale.genoptag();
   rydGammelTalelog();
@@ -173,7 +216,10 @@ async function startTur() {
   const overstyr = {};
   if (params.has('turmin')) overstyr.turMinutter = +params.get('turmin');
   if (params.has('opvmin')) overstyr.opvarmningMinutter = +params.get('opvmin');
-  tur = new Tur({ bank, lager, tale, ui, overstyr });
+  if (kunLyt) overstyr.kunLyt = kunLyt;
+  const noegle = lager.aiNoegle();
+  const ai = noegle ? x => vurderMedAI({ ...x, noegle, model: lager.indst().aiModel || STANDARD_MODEL }) : null;
+  tur = new Tur({ bank, lager, tale, ui, ai, overstyr });
   if (indst.ratknap) tale.startRatknap(n => tur && tur.knap(n));
   try { await tur.koer(); }
   catch (e) { logFejl('tur-fejl', e.message); }
@@ -200,7 +246,38 @@ async function kopier(tekst, besked) {
 }
 
 function bind() {
-  $('start-tur').addEventListener('click', startTur);
+  $('start-tur').addEventListener('click', () => startTur());
+  $('bare-lyt').addEventListener('click', () => startTur(true));
+  // Tekstvisningen: tryk på en sætning spoler dertil, egen rulning pauser den automatiske.
+  const liste = $('tur-liste');
+  for (const ev of ['touchstart', 'wheel', 'pointerdown']) liste.addEventListener(ev, () => { brugerRul = Date.now(); }, { passive: true });
+  liste.addEventListener('scroll', () => { if (Date.now() - brugerRul < RUL_PAUSE) $('tur-nu').hidden = false; }, { passive: true });
+  liste.addEventListener('click', e => {
+    const li = e.target.closest('li[data-nr]'); if (!li || !tur) return;
+    brugerRul = 0;
+    tur.spolTil(+li.dataset.nr);
+  });
+  $('tur-nu').addEventListener('click', () => { brugerRul = 0; rulTilAktuel(); });
+  // AI-nøgle
+  $('ai-gem').addEventListener('click', () => {
+    const n = $('ai-noegle').value.trim();
+    if (!n) { aiStatus('Indsæt nøglen først.'); return; }
+    lager.gemAiNoegle(n); $('ai-noegle').value = '';
+    aiStatus('Nøglen er gemt på telefonen. Tryk Test for at prøve den.');
+  });
+  $('ai-slet').addEventListener('click', () => { lager.gemAiNoegle(''); aiStatus('Nøglen er slettet.'); });
+  $('ai-model').addEventListener('change', e => lager.gemIndst({ ...lager.indst(), aiModel: e.target.value }));
+  $('ai-test').addEventListener('click', async () => {
+    const noegle = lager.aiNoegle();
+    if (!noegle) { aiStatus('Gem en nøgle først.'); return; }
+    aiStatus('Tester …');
+    const k = bank.kategorier.find(k => k.id === 1);
+    const t0 = Date.now();
+    const r = await vurderMedAI({ noegle, model: lager.indst().aiModel || STANDARD_MODEL, kategoriNavn: k.navn, saetninger: k.saetninger, alternativer: ['jeg kan godt se dig'] });
+    const sek = ((Date.now() - t0) / 1000).toFixed(1);
+    if (r.fejl) { logFejl('ai-test', r.fejl); aiStatus('Det virkede ikke (' + ({ 'http-401': 'nøglen blev afvist', 'http-429': 'for mange kald eller brugsgrænse nået', net: 'ingen forbindelse', tidsgraense: 'svaret tog for lang tid' }[r.fejl] || r.fejl) + ').'); }
+    else aiStatus(`Det virker. Svar efter ${sek} sekunder: ${r.rigtig ? 'godkendt' : 'ikke godkendt'}${r.kommentar ? ' (' + r.kommentar + ')' : ''}.`);
+  });
   $('menu-knap').addEventListener('click', () => menu($('menu').hidden));
   window.addEventListener('hashchange', visVisning);
   $('soeg').addEventListener('input', visBank);
@@ -212,6 +289,8 @@ function bind() {
   }, true);
   // »Øv dette« på sætningssiden sætter fokus og går til Øv.
   $('bank').addEventListener('click', e => {
+    const l = e.target.closest('[data-lyt]');
+    if (l) { e.preventDefault(); startTur(l.dataset.lyt); return; }
     const b = e.target.closest('[data-oev]'); if (!b) return;
     e.preventDefault();
     lager.gemIndst({ ...lager.indst(), fokus: b.dataset.oev });

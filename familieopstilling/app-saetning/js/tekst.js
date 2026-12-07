@@ -139,3 +139,35 @@ export function findKommando(alternativer) {
   }
   return null;
 }
+
+// »Giv mig en sætning«: bedømmer på mening frem for ordlyd (lokal tommelfingerregel uden internet).
+// Små fyldord tæller ikke; ord matcher også ved bøjning (se/ser, mor/moren) og små stavefejl.
+const FYLD = new Set('jeg du og i det at er en et til af på med den dig mig har for som så men vi de der min din mit dit mine dine os jer her nu også kan vil skal var være ham hende han hun sig sin sit om fra ud op hvad nej ja'.split(' '));
+export function indholdsord(s) { return ord(s).filter(o => !FYLD.has(o)); }
+function ordPasser(a, b) {
+  if (ens(a, b)) return true;
+  const [k, l] = a.length <= b.length ? [a, b] : [b, a];
+  return k.length >= 2 && l.startsWith(k) && l.length - k.length <= 3;
+}
+function andelFundet(fra, i) {
+  if (!fra.length) return 0;
+  return fra.filter(a => i.some(b => ordPasser(a, b))).length / fra.length;
+}
+// Lighed i mening, 0 til 1: det bedste af ordlyd og overlap i indholdsord (begge veje).
+export function meningsLighed(forventet, hoert) {
+  const a = indholdsord(forventet), b = indholdsord(hoert);
+  const ordlyd = saetningsLighed(forventet, hoert);
+  if (!a.length || !b.length) return ordlyd;
+  const daek = andelFundet(a, b), praecis = andelFundet(b, a);
+  const f1 = daek + praecis ? 2 * daek * praecis / (daek + praecis) : 0;
+  return Math.max(ordlyd, f1);
+}
+export const GRAENSE_MENING = 0.6;
+export function vurderMening(saetninger, alternativer) {
+  let bedst = { lighed: 0, saetning: null, hoert: (alternativer || [])[0] || '' };
+  for (const alt of alternativer || []) for (const s of saetninger) {
+    const l = meningsLighed(s.tekst, alt);
+    if (l > bedst.lighed) bedst = { lighed: l, saetning: s, hoert: alt };
+  }
+  return { ...bedst, rigtig: bedst.lighed >= GRAENSE_MENING };
+}

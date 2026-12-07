@@ -1,6 +1,6 @@
 // Oplæsning (speechSynthesis) og talegenkendelse (SpeechRecognition) på dansk,
 // tonesignal og ratknap via Media Session.
-import { logFejl } from './log.js?v=2026-12-07-b68e38b';
+import { logFejl } from './log.js?v=2026-12-07-b6402e5';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let stemme = null;
