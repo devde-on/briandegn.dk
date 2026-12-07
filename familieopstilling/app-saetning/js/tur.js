@@ -1,8 +1,8 @@
-// Køreturen: velkomst, passiv opvarmning, spillerunder, afrunding og passiv lytning.
+// Køreturen: velkomst, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderGentagelse, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-07-5dd27e1';
-import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-5dd27e1';
-import { logTale, logFejl } from './log.js?v=2026-12-07-5dd27e1';
+import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-07-64d01c8';
+import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-07-64d01c8';
+import { logTale, logFejl } from './log.js?v=2026-12-07-64d01c8';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 // Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
@@ -13,7 +13,6 @@ export class Tur {
     Object.assign(this, { bank, lager, tale, ui, ai, nu, tilfaeldig, overstyr });
     this.stoppet = false;
     this.stats = { antal: 0, rigtige: 0, point: 0 };
-    this.fejlkoe = [];
     this.brugt = new Set();
     this.ingenTale = false;
     this.fase = 'start';
@@ -23,7 +22,7 @@ export class Tur {
   stop() { this.stoppet = true; this.tale.afbryd(); }
   knap(navn) {
     if (navn === 'tal') {
-      if (this.fase === 'passiv' || this.fase === 'opvarmning' || this.fase === 'lyt') return this.stop();
+      if (this.fase === 'passiv' || this.fase === 'lyt') return this.stop();
       return this.tale.afbrydOplaesning();
     }
     if (navn === 'naeste') {
@@ -53,7 +52,6 @@ export class Tur {
     this.fremskridt = this.lager.fremskridt();
     this.start = this.nu();
     const turMs = (this.overstyr.turMinutter ?? this.indst.turMinutter) * 60000;
-    const opvMs = (this.overstyr.opvarmningMinutter ?? this.indst.opvarmningMinutter) * 60000;
     const kunLyt = this.overstyr.kunLyt;
     this.fokus = fokusKategorier(this.bank, this.fremskridt, kunLyt && kunLyt !== true ? { ...this.indst, fokus: kunLyt } : this.indst);
     this.tema = this.fokus.tema || null;
@@ -84,18 +82,13 @@ export class Tur {
       return this.afslut(true);
     }
 
-    // Opvarmning: passiv lytning
-    if (!this.stoppet && opvMs > 0) {
-      this.fase = 'opvarmning';
-      await this.sig('Vi starter med at lytte. Du skal ikke svare.');
-      await this.passiv(opvMs);
-    }
+    // Ingen opvarmning: spillet starter straks (Brians ønske 7.12.2026).
 
     // Spillerunder
     if (!this.stoppet) {
       this.fase = 'runder';
       this.vis({ tekst: 'Nu begynder spillet.' });
-      const spil = (this.indst.oevelser || []).length === 1 ? { gentag: ' Vi spiller Lyt og gentag.', tema: ' Vi spiller Hvilket tema.', saetning: ' Vi spiller Giv mig en sætning. Jeg siger et undertema, og du siger en sætning fra det.' }[this.indst.oevelser[0]] || '' : '';
+      const spil = (this.indst.oevelser || []).length === 1 ? { tema: ' Vi spiller Hvilket tema.', saetning: ' Vi spiller Giv mig en sætning. Jeg siger et undertema, og du siger en sætning fra det.' }[this.indst.oevelser[0]] || '' : '';
       await this.sig('Nu begynder spillet.' + spil + ' Svar efter tonen. Du kan altid sige stop, igen eller næste.');
       while (!this.stoppet && !this.ingenTale && this.nu() - this.start < turMs) {
         const fortsaet = await this.runde();
@@ -144,19 +137,15 @@ export class Tur {
 
   // Én runde. Returnerer false, hvis der ikke er flere sætninger.
   async runde() {
-    let s, type;
-    if (this.fejlkoe.length) { s = this.fejlkoe.shift(); type = 'gentag'; }
-    else {
-      const r = naesteAktive(this.bank, this.fremskridt, this.indst, this.fokus.ids, this.nu(), this.brugt, this.tilfaeldig, this.fokus.streng);
-      if (!r) { await this.sig('Du har været alle sætningerne igennem for nu.'); return false; }
-      s = r.saetning;
-      this.brugt.add(s.id);
-      const typer = (this.indst.oevelser || []).filter(t => ['gentag', 'tema', 'saetning'].includes(t));
-      const mulige = typer.length ? typer : ['gentag', 'tema'];
-      type = mulige[Math.min(mulige.length - 1, Math.floor(this.tilfaeldig() * mulige.length))];
-    }
-    if (type === 'gentag') await this.rundeGentag(s);
-    else if (type === 'tema') await this.rundeTema(s);
+    const r = naesteAktive(this.bank, this.fremskridt, this.indst, this.fokus.ids, this.nu(), this.brugt, this.tilfaeldig, this.fokus.streng);
+    if (!r) { await this.sig('Du har været alle sætningerne igennem for nu.'); return false; }
+    const s = r.saetning;
+    this.brugt.add(s.id);
+    // »Lyt og gentag« er fjernet (det er ikke en sprogapp); gamle indstillinger med 'gentag' ignoreres.
+    const typer = (this.indst.oevelser || []).filter(t => ['tema', 'saetning'].includes(t));
+    const mulige = typer.length ? typer : ['tema', 'saetning'];
+    const type = mulige[Math.min(mulige.length - 1, Math.floor(this.tilfaeldig() * mulige.length))];
+    if (type === 'tema') await this.rundeTema(s);
     else await this.rundeSaetning(s);
     this.lager.gemFremskridt(this.fremskridt);
     return true;
@@ -210,26 +199,6 @@ export class Tur {
       // igen
     }
     return { kommando: 'spring' };
-  }
-
-  async rundeGentag(s) {
-    this.vis({ tekst: s.tekst, info: 'Lyt og gentag', hoert: '' });
-    const r = await this.spoerg(s, async () => { await this.sig('Gentag.'); await this.sig(s.tekst, this.tempo * 0.9); });
-    if (!r.alternativer) return;
-    const v = vurderGentagelse(s.tekst, r.alternativer);
-    logTale(s.tekst, v.hoert, v.lighed);
-    this.stats.antal++;
-    markerSvar(this.fremskridt, s.id, v.rigtig, this.nu());
-    if (v.rigtig) {
-      this.stats.rigtige++; this.stats.point += 1;
-      this.vis({ resultat: 'rigtig' });
-      await this.sig(ROS[Math.floor(this.tilfaeldig() * ROS.length)]);
-    } else {
-      this.vis({ resultat: 'forkert' });
-      if (!s.igen) this.fejlkoe.push({ ...s, igen: true });
-      await this.sig('Næsten. Den lyder:');
-      await this.sig(s.tekst, this.tempo * 0.9);
-    }
   }
 
   async rundeTema(s) {

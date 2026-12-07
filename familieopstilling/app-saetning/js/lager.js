@@ -3,7 +3,6 @@ const NOEGLE = { fremskridt: 'sa.fremskridt.v1', indst: 'sa.indstillinger.v1', h
 
 export const STANDARD = {
   turMinutter: 15,
-  opvarmningMinutter: 3,
   tempo: 0.95,
   pauseSek: 2.5,
   fokus: 'auto',

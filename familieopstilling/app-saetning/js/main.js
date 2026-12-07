@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-07-5dd27e1';
-import { lager } from './lager.js?v=2026-12-07-5dd27e1';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-5dd27e1';
-import * as tale from './tale.js?v=2026-12-07-5dd27e1';
-import { Tur } from './tur.js?v=2026-12-07-5dd27e1';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-5dd27e1';
-import { normaliser } from './tekst.js?v=2026-12-07-5dd27e1';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-07-5dd27e1';
+import { VERSION } from './version.js?v=2026-12-07-64d01c8';
+import { lager } from './lager.js?v=2026-12-07-64d01c8';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-07-64d01c8';
+import * as tale from './tale.js?v=2026-12-07-64d01c8';
+import { Tur } from './tur.js?v=2026-12-07-64d01c8';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-07-64d01c8';
+import { normaliser } from './tekst.js?v=2026-12-07-64d01c8';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-07-64d01c8';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -44,7 +44,7 @@ function visStart() {
   }).join('');
 
   const form = $('indst');
-  for (const n of ['turMinutter', 'opvarmningMinutter', 'tempo', 'pauseSek']) form.elements[n].value = String(indst[n]);
+  for (const n of ['turMinutter', 'tempo', 'pauseSek']) form.elements[n].value = String(indst[n]);
   form.elements.ratknap.checked = !!indst.ratknap;
   $('fokus').innerHTML = '<option value="auto">Automatisk (anbefalet)</option>'
     + '<optgroup label="Overtemaer">' + bank.temaer.map(t => `<option value="${t.id}">${esc(t.navn)}</option>`).join('') + '</optgroup>'
@@ -59,8 +59,8 @@ function visStart() {
   }).join('');
   $('tilvalg').innerHTML = bank.kategorier.filter(k => k.tilvalg).map(k => `<label class="tjek"><input type="checkbox" data-tilvalg="${k.id}" ${tilv.has(k.id) ? 'checked' : ''}> ${esc(k.navn)}</label>`).join('');
   $('talelog').checked = !!indst.talelog;
-  const oev = new Set(indst.oevelser || []);
-  const spil = oev.size === 1 ? [...oev][0] : oev.size === 3 ? 'blandet' : '';
+  const oev = new Set((indst.oevelser || []).filter(x => x !== 'gentag'));
+  const spil = oev.size === 1 ? [...oev][0] : oev.size === 2 ? 'blandet' : '';
   for (const r of document.querySelectorAll('[name=spil]')) r.checked = r.value === spil;
   for (const x of document.querySelectorAll('[data-oevelse]')) x.checked = oev.has(x.dataset.oevelse);
   $('ai-model').innerHTML = MODELLER.map(m => `<option value="${m.id}">${esc(m.navn)}</option>`).join('');
@@ -134,7 +134,6 @@ function visBank() {
 function gemIndstFraForm() {
   const form = $('indst'), i = lager.indst();
   i.turMinutter = +form.elements.turMinutter.value;
-  i.opvarmningMinutter = +form.elements.opvarmningMinutter.value;
   i.tempo = +form.elements.tempo.value;
   i.pauseSek = +form.elements.pauseSek.value;
   i.fokus = $('fokus').value;
@@ -147,7 +146,7 @@ function gemIndstFraForm() {
   visStart();
 }
 
-const FASER = { velkomst: 'Velkomst', opvarmning: 'Opvarmning: bare lyt', runder: 'Spillet', afrunding: 'Afrunding', passiv: 'Lytning resten af turen', lyt: 'Lytning' };
+const FASER = { velkomst: 'Velkomst', runder: 'Spillet', afrunding: 'Afrunding', passiv: 'Lytning resten af turen', lyt: 'Lytning' };
 // Tekstvisning under lytning, som sangtekster i Spotify: aktuel sætning fremhæves og rulles i midten.
 // Ruller brugeren selv, venter den automatiske rulning, indtil »Tilbage til nu« trykkes eller 6 sekunder er gået.
 let brugerRul = 0, aktuelNr = -1;
@@ -217,7 +216,6 @@ async function startTur(kunLyt = null) {
   await tale.holdVaagen();
   const overstyr = {};
   if (params.has('turmin')) overstyr.turMinutter = +params.get('turmin');
-  if (params.has('opvmin')) overstyr.opvarmningMinutter = +params.get('opvmin');
   if (kunLyt) overstyr.kunLyt = kunLyt;
   const noegle = lager.aiNoegle();
   const ai = noegle ? x => vurderMedAI({ ...x, noegle, model: lager.indst().aiModel || STANDARD_MODEL }) : null;
@@ -253,7 +251,7 @@ function bind() {
   $('bare-lyt').addEventListener('click', () => startTur(true));
   $('spilvalg').addEventListener('change', e => {
     const v = e.target.value;
-    lager.gemIndst({ ...lager.indst(), oevelser: v === 'blandet' ? ['gentag', 'tema', 'saetning'] : [v] });
+    lager.gemIndst({ ...lager.indst(), oevelser: v === 'blandet' ? ['tema', 'saetning'] : [v] });
     visStart();
   });
   // Hjem: under en tur stopper den først og går så til forsiden.

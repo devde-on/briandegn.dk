@@ -8,7 +8,7 @@
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-07-5dd27e1">
+<link rel="stylesheet" href="app.css?v=2026-12-07-64d01c8">
 </head>
 <body>
 <div id="start">
@@ -29,8 +29,7 @@
     <p id="dagens" class="mute"></p>
     <p id="fokus-info" class="fokus-info" hidden>Du har valgt at øve <b id="fokus-navn"></b>. <button id="fokus-nulstil" type="button" class="link">Tilbage til automatisk</button></p>
     <fieldset class="spilvalg" id="spilvalg"><legend>Hvad vil du spille?</legend>
-      <label><input type="radio" name="spil" value="blandet"> <span><b>Blandet</b><small>Alle tre øvelser skiftes</small></span></label>
-      <label><input type="radio" name="spil" value="gentag"> <span><b>Lyt og gentag</b><small>Appen siger en sætning, du gentager den</small></span></label>
+      <label><input type="radio" name="spil" value="blandet"> <span><b>Blandet</b><small>Begge øvelser skiftes</small></span></label>
       <label><input type="radio" name="spil" value="tema"> <span><b>Hvilket tema?</b><small>Appen siger en sætning, du siger temaet</small></span></label>
       <label><input type="radio" name="spil" value="saetning"> <span><b>Giv mig en sætning</b><small>Appen siger et undertema, du siger en sætning. Meningen tæller, ikke ordlyden</small></span></label>
     </fieldset>
@@ -55,9 +54,6 @@
       <label>Turens længde
         <select name="turMinutter"><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option></select>
       </label>
-      <label>Opvarmning (passiv lytning)
-        <select name="opvarmningMinutter"><option value="0">Ingen</option><option value="1">1 min</option><option value="3">3 min</option><option value="5">5 min</option></select>
-      </label>
       <label>Tempo
         <select name="tempo"><option value="0.75">Meget roligt</option><option value="0.85">Roligt</option><option value="0.95">Normalt</option><option value="1.05">Lidt hurtigere</option></select>
       </label>
@@ -73,7 +69,6 @@
         <div id="tilvalg"></div>
       </fieldset>
       <fieldset><legend>Øvelser i spillet</legend>
-        <label class="tjek"><input type="checkbox" data-oevelse="gentag"> Lyt og gentag</label>
         <label class="tjek"><input type="checkbox" data-oevelse="tema"> Hvilket tema? (appen siger en sætning, du siger temaet)</label>
         <label class="tjek"><input type="checkbox" data-oevelse="saetning"> Giv mig en sætning (appen siger et undertema, du siger en sætning)</label>
       </fieldset>
@@ -125,6 +120,6 @@
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-07-5dd27e1"></script>
+<script type="module" src="js/main.js?v=2026-12-07-64d01c8"></script>
 </body>
 </html>
