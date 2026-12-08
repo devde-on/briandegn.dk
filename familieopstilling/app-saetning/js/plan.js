@@ -58,7 +58,11 @@ export function fokusKategorier(bank, fremskridt, indst) {
   }
   const temaId = f.startsWith('k:') ? fokusTema(bank, fremskridt, { ...indst, fokus: 'auto' }) : fokusTema(bank, fremskridt, indst);
   if (!temaId) return { ids: new Set(), navn: '', type: 'tema', streng: false };
-  const ids = aktiveKategorier(bank, indst).filter(k => k.tema === temaId).map(k => k.id);
+  // Et bevidst valgt overtema bruges, også selv om det eller dets undertemaer er slået fra i indstillingerne.
+  // Svære temaer kræver stadig tilvalg.
+  const valgt = f !== 'auto' && !f.startsWith('k:');
+  const kilde = valgt ? aktiveKategorier(bank, { ...indst, temaerFra: [], kategorierFra: [] }) : aktiveKategorier(bank, indst);
+  const ids = kilde.filter(k => k.tema === temaId).map(k => k.id);
   const navn = (bank.temaer.find(t => t.id === temaId) || {}).navn || '';
   return { ids: new Set(ids), navn, type: 'tema', tema: temaId, streng: false };
 }
