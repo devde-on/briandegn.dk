@@ -1,8 +1,8 @@
 // Køreturen: velkomst, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-4005306';
-import { aktiveKategorier, fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-4005306';
-import { logTale, logFejl } from './log.js?v=2026-12-08-4005306';
+import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-9e7a713';
+import { aktiveKategorier, fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-9e7a713';
+import { logTale, logFejl } from './log.js?v=2026-12-08-9e7a713';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 // Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
@@ -94,7 +94,7 @@ export class Tur {
     if (kunLyt) {
       this.fase = 'lyt';
       const koe = this.bank.kategorier.filter(k => this.fokus.ids.has(k.id)).flatMap(k => k.saetninger.map(s => ({ ...s, kategori: k.id })));
-      await this.passiv(Infinity, koe);
+      await this.passiv(Infinity, koe, true);
       return this.afslut(true);
     }
 
@@ -115,7 +115,8 @@ export class Tur {
 
   // Passiv lytning. Køen vises som en rullende tekst (som sangtekster i Spotify), hvor den aktuelle sætning
   // er fremhævet. Tryk på en sætning spoler dertil (spolTil).
-  async passiv(ms, koe = passivKoe(this.bank, this.fremskridt, this.indst, this.fokus.ids)) {
+  // stopVedEnde: når alle sætninger er læst, stopper oplæsningen (pause). Play starter forfra (Brian 8.12.2026).
+  async passiv(ms, koe = passivKoe(this.bank, this.fremskridt, this.indst, this.fokus.ids), stopVedEnde = false) {
     const start = this.nu();
     if (!koe.length) return;
     this.koe = koe;
@@ -123,6 +124,16 @@ export class Tur {
     this.ui.visListe && this.ui.visListe(koe.map(s => ({ tekst: s.tekst, kategori: this.kat(s.kategori).navn })));
     let i = 0;
     while (!this.stoppet && this.nu() - start < ms) {
+      if (stopVedEnde && i >= koe.length) {
+        this.vis({ tekst: 'Nu slut.', info: '', nr: koe.length });
+        await this.sig('Nu slut.');
+        if (this.stoppet) break;
+        this.pause(true);
+        await this.ventPause();
+        if (this.stoppet) break;
+        if (this.hopTil !== null) { i = this.hopTil; this.hopTil = null; } else i = 0;
+        continue;
+      }
       const nr = i % koe.length, s = koe[nr];
       this.nr = nr;
       this.vis({ tekst: s.tekst, info: this.udtale(this.kat(s.kategori).navn), nr });
