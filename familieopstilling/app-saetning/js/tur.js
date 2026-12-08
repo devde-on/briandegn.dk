@@ -1,8 +1,8 @@
 // Køreturen: velkomst, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-41496e0';
-import { aktiveKategorier, fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-41496e0';
-import { logTale, logFejl } from './log.js?v=2026-12-08-41496e0';
+import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-4005306';
+import { aktiveKategorier, fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-4005306';
+import { logTale, logFejl } from './log.js?v=2026-12-08-4005306';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 // Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
@@ -206,6 +206,7 @@ export class Tur {
       if (!k) return { alternativer: res.alternativer };
       if (k === 'stop') { this.stoppet = true; return { kommando: 'stop' }; }
       if (k === 'naeste' || k === 'spring') return { kommando: 'spring' };
+      if (k === 'pas') return { kommando: 'pas' };
       if (k === 'langsommere' || k === 'hurtigere') {
         const t = Math.round(Math.min(1.3, Math.max(0.6, this.indst.tempo + (k === 'langsommere' ? -0.1 : 0.1))) * 100) / 100;
         this.indst = { ...this.indst, tempo: t };
@@ -222,6 +223,15 @@ export class Tur {
   async rundeTema(s) {
     this.vis({ tekst: s.tekst, info: 'Hvilket tema?', hoert: '', kat: null });
     const r = await this.spoerg(s, async () => { await this.sig(s.tekst); await this.tale.vent(500); await this.sig('Hvilket tema?'); });
+    if (r.kommando === 'pas') {
+      // Pas: svaret gives med det samme, og sætningen kommer snart igen.
+      const kat = this.kat(s.kategori);
+      this.stats.antal++;
+      markerSvar(this.fremskridt, s.id, false, this.nu());
+      this.vis({ resultat: 'forkert', info: kat.navn, kat: kat.id });
+      await this.sig(`Den hører til ${this.udtale(kat.navn)}, i temaet ${this.temaNavn(kat.tema)}.`);
+      return;
+    }
     if (!r.alternativer) return;
     const rigtige = kategorierForTekst(this.bank, s.tekst);
     const v = vurderTema(this.bank, rigtige, r.alternativer);
@@ -249,6 +259,14 @@ export class Tur {
     const kat = this.kat(s.kategori);
     this.vis({ tekst: kat.navn, info: 'Sig en sætning fra dette undertema', hoert: '', kat: kat.id });
     const r = await this.spoerg(s, async () => { await this.sig(`Sig en sætning fra ${this.udtale(kat.navn)}.`); });
+    if (r.kommando === 'pas') {
+      this.stats.antal++;
+      markerHoert(this.fremskridt, s.id, this.nu());
+      this.vis({ resultat: 'forkert', tekst: s.tekst, info: kat.navn });
+      await this.sig('Et eksempel er:');
+      await this.sig(s.tekst, this.tempo * 0.9);
+      return;
+    }
     if (!r.alternativer) return;
     const saetninger = kat.saetninger.map(x => ({ ...x, kategori: kat.id }));
     let v = vurderMening(saetninger, r.alternativer);

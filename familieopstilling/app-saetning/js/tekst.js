@@ -120,7 +120,8 @@ export function vurderTema(bank, rigtigeKategorier, alternativer) {
 const KOMMANDOER = [
   ['stop', ['stop', 'stoppe', 'stands', 'afslut', 'slut']],
   ['naeste', ['næste', 'videre']],
-  ['spring', ['spring over', 'spring', 'skip', 'ved ikke', 'det ved jeg ikke', 'pas']],
+  ['spring', ['spring over', 'spring', 'skip']],
+  ['pas', ['pas', 'ved ikke', 'det ved jeg ikke', 'jeg ved det ikke', 'jeg ved ikke', 'aner det ikke', 'ingen anelse', 'sig det', 'svaret']],
   ['igen', ['igen', 'en gang til', 'gentag', 'hvad', 'hvad sagde du']],
   ['langsommere', ['langsommere', 'langsomt', 'roligere']],
   ['hurtigere', ['hurtigere']],
