@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-08-bfd7cd5';
-import { lager } from './lager.js?v=2026-12-08-bfd7cd5';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-bfd7cd5';
-import * as tale from './tale.js?v=2026-12-08-bfd7cd5';
-import { Tur } from './tur.js?v=2026-12-08-bfd7cd5';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-bfd7cd5';
-import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-bfd7cd5';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-bfd7cd5';
+import { VERSION } from './version.js?v=2026-12-08-7f9e4a3';
+import { lager } from './lager.js?v=2026-12-08-7f9e4a3';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-7f9e4a3';
+import * as tale from './tale.js?v=2026-12-08-7f9e4a3';
+import { Tur } from './tur.js?v=2026-12-08-7f9e4a3';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-7f9e4a3';
+import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-7f9e4a3';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-7f9e4a3';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -74,11 +74,6 @@ function visStart() {
 
   const form = $('indst');
   for (const n of ['tempo', 'pauseSek']) form.elements[n].value = String(indst[n]);
-  form.elements.ratknap.checked = !!indst.ratknap;
-  $('fokus').innerHTML = '<option value="auto">Automatisk (anbefalet)</option>'
-    + '<optgroup label="Overtemaer">' + bank.temaer.map(t => `<option value="${t.id}">${esc(t.navn)}</option>`).join('') + '</optgroup>'
-    + bank.temaer.map(t => `<optgroup label="${esc(t.navn)}">` + bank.kategorier.filter(k => k.tema === t.id).map(k => `<option value="k:${k.id}">${esc(k.navn)}${k.tilvalg ? ' (svært tema)' : ''}</option>`).join('') + '</optgroup>').join('');
-  $('fokus').value = indst.fokus || 'auto';
   tegnToTrin('oev', indst.fokus || 'auto', true);
   // »Bare lyt«: samme valg som fokus, men uden »automatisk«. Husker sidste valg; ellers det tema, turen ville øve.
   tegnToTrin('lyt', indst.lytValg || (fokus.type === 'kategori' ? indst.fokus : fokus.tema) || bank.temaer[0].id, false);
@@ -97,7 +92,6 @@ function visStart() {
   const oev = new Set((indst.oevelser || []).filter(x => x !== 'gentag'));
   const spil = oev.size === 1 ? [...oev][0] : oev.size === 2 ? 'blandet' : '';
   for (const r of document.querySelectorAll('[name=spil]')) r.checked = r.value === spil;
-  for (const x of document.querySelectorAll('[data-oevelse]')) x.checked = oev.has(x.dataset.oevelse);
   $('ai-model').innerHTML = MODELLER.map(m => `<option value="${m.id}">${esc(m.navn)}</option>`).join('');
   $('ai-model').value = indst.aiModel || STANDARD_MODEL;
   // Statuslinjen viser standardteksten, indtil en knap har skrevet en besked (aiBesked).
@@ -170,9 +164,6 @@ function gemIndstFraForm() {
   const form = $('indst'), i = lager.indst();
   i.tempo = +form.elements.tempo.value;
   i.pauseSek = +form.elements.pauseSek.value;
-  i.fokus = $('fokus').value;
-  i.ratknap = form.elements.ratknap.checked;
-  i.oevelser = [...document.querySelectorAll('[data-oevelse]')].filter(x => x.checked).map(x => x.dataset.oevelse);
   i.temaerFra = [...document.querySelectorAll('[data-tema-til]')].filter(x => !x.checked).map(x => x.dataset.temaTil);
   i.kategorierFra = [...document.querySelectorAll('[data-kat-til]')].filter(x => !x.checked).map(x => +x.dataset.katTil);
   i.tilvalg = [...document.querySelectorAll('[data-tilvalg]')].filter(x => x.checked).map(x => +x.dataset.tilvalg);
@@ -289,7 +280,8 @@ async function startTur(kunLyt = null) {
   const noegle = lager.aiNoegle();
   const ai = noegle ? x => vurderMedAI({ ...x, noegle, model: lager.indst().aiModel || STANDARD_MODEL }) : null;
   tur = new Tur({ bank, lager, tale, ui, ai, overstyr });
-  if (indst.ratknap) tale.startRatknap(n => tur && tur.knap(n));
+  // Ratknap/headsetknap er altid slået til (indstillingen er fjernet 8.12.2026).
+  tale.startRatknap(n => tur && tur.knap(n));
   try { await tur.koer(); }
   catch (e) { logFejl('tur-fejl', e.message); }
   finally {

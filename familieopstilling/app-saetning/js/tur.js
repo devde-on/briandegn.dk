@@ -1,8 +1,8 @@
 // Køreturen: velkomst, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-bfd7cd5';
-import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-bfd7cd5';
-import { logTale, logFejl } from './log.js?v=2026-12-08-bfd7cd5';
+import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-7f9e4a3';
+import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-7f9e4a3';
+import { logTale, logFejl } from './log.js?v=2026-12-08-7f9e4a3';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 // Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
@@ -97,7 +97,7 @@ export class Tur {
     if (!this.stoppet) {
       this.fase = 'runder';
       this.vis({ tekst: 'Nu begynder spillet.' });
-      const spil = (this.indst.oevelser || []).length === 1 ? { tema: ' Vi spiller Hvilket tema.', saetning: ' Vi spiller Giv mig en sætning. Jeg siger et undertema, og du siger en sætning fra det.' }[this.indst.oevelser[0]] || '' : '';
+      const spil = (this.indst.oevelser || []).length === 1 ? { tema: ' Sætning først. Jeg siger en sætning, og du siger temaet.', saetning: ' Tema først. Jeg siger et undertema, og du siger en sætning fra det.' }[this.indst.oevelser[0]] || '' : '';
       await this.sig('Nu begynder spillet.' + spil + ' Svar efter tonen. Du kan altid sige stop, igen eller næste.');
       while (!this.stoppet && !this.ingenTale && this.nu() - this.start < turMs) {
         const fortsaet = await this.runde();

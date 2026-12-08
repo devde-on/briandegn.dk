@@ -8,7 +8,7 @@
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-08-bfd7cd5">
+<link rel="stylesheet" href="app.css?v=2026-12-08-7f9e4a3">
 </head>
 <body>
 <div id="start">
@@ -32,10 +32,10 @@
       <label>Overtema<select id="oev-tema"></select></label>
       <label id="oev-under-felt">Undertema<select id="oev-under"></select></label>
     </fieldset>
-    <fieldset class="spilvalg" id="spilvalg"><legend>Hvad vil du spille?</legend>
-      <label><input type="radio" name="spil" value="blandet"> <span><b>Blandet</b><small>Begge øvelser skiftes</small></span></label>
-      <label><input type="radio" name="spil" value="tema"> <span><b>Hvilket tema?</b><small>Appen siger en sætning, du siger temaet</small></span></label>
-      <label><input type="radio" name="spil" value="saetning"> <span><b>Giv mig en sætning</b><small>Appen siger et undertema, du siger en sætning. Meningen tæller, ikke ordlyden</small></span></label>
+    <fieldset class="spilvalg" id="spilvalg"><legend>Sætning eller tema først</legend>
+      <label><input type="radio" name="spil" value="tema"> <span><b>Sætning først</b><small>Appen siger en sætning, du siger temaet</small></span></label>
+      <label><input type="radio" name="spil" value="saetning"> <span><b>Tema først</b><small>Appen siger et undertema, du siger en sætning. Meningen tæller, ikke ordlyden</small></span></label>
+      <label><input type="radio" name="spil" value="blandet"> <span><b>Blandet</b><small>Begge skiftes</small></span></label>
     </fieldset>
     <button id="start-tur" class="stor">START</button>
     <fieldset class="lyt-valg"><legend>Bare lyt</legend>
@@ -65,17 +65,10 @@
       <label>Pause mellem sætninger ved lytning
         <select name="pauseSek"><option value="1.5">Kort</option><option value="2.5">Mellem</option><option value="4">Lang</option></select>
       </label>
-      <label>Hvad vil du øve? (overtema eller ét undertema)
-        <select name="fokus" id="fokus"></select>
-      </label>
       <fieldset><legend>Temaer og undertemaer med i øvelserne</legend><p class="mute lille">Tryk på et tema for at vælge undertemaer til og fra.</p><div id="temaer"></div></fieldset>
       <fieldset><legend>Svære temaer (skal vælges til)</legend>
         <p class="mute lille">Disse kategorier handler om død, abort, overgreb og misbrug. De er slået fra, indtil du selv vælger dem.</p>
         <div id="tilvalg"></div>
-      </fieldset>
-      <fieldset><legend>Øvelser i spillet</legend>
-        <label class="tjek"><input type="checkbox" data-oevelse="tema"> Hvilket tema? (appen siger en sætning, du siger temaet)</label>
-        <label class="tjek"><input type="checkbox" data-oevelse="saetning"> Giv mig en sætning (appen siger et undertema, du siger en sætning)</label>
       </fieldset>
       <fieldset><legend>Stemme og udtale</legend>
         <label>Stemme<select id="stemme"></select></label>
@@ -84,7 +77,6 @@
         <p class="mute lille">Hvis et ord lyder forkert, så skriv det, som det skal lyde. Ændrer kun oplæsningen, ikke teksten.</p>
         <div class="knaprk"><button id="stemme-test" type="button" class="sek">Prøv stemmen</button></div>
       </fieldset>
-      <label class="tjek"><input type="checkbox" name="ratknap"> Brug ratknap eller headsetknap (play/pause)</label>
     </form>
     <fieldset class="ai"><legend>Bedømmelse på mening med AI (valgfrit)</legend>
       <p class="mute lille">»Giv mig en sætning« bedømmes på meningen, ikke den præcise ordlyd. Uden AI bruger appen en enklere sammenligning af ordene. Med en nøgle fra Anthropic (Claude) bliver bedømmelsen klogere. Nøglen gemmes kun på denne telefon. Kun dit talte svar og undertemaets sætninger sendes til Anthropic.</p>
@@ -138,6 +130,6 @@
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-08-bfd7cd5"></script>
+<script type="module" src="js/main.js?v=2026-12-08-7f9e4a3"></script>
 </body>
 </html>
