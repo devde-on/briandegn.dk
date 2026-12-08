@@ -1,6 +1,6 @@
 // Offline: appens filer og sætningsbanken gemmes, så passiv lytning og Lyt og gentag virker uden net
 // (talegenkendelse kan stadig kræve net, afhængigt af telefonen).
-const CACHE = 'sa-2026-12-08-89279b4';
+const CACHE = 'sa-2026-12-08-a3409a8';
 const FILER = ['./', 'index.html', 'app.css', 'ikon.svg', 'manifest.webmanifest', 'data/saetningsbank.json',
   'js/main.js', 'js/version.js', 'js/lager.js', 'js/log.js', 'js/tale.js', 'js/tur.js', 'js/tekst.js', 'js/plan.js', 'js/ai.js'];
 

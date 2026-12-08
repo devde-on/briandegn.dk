@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-08-89279b4';
-import { lager } from './lager.js?v=2026-12-08-89279b4';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-89279b4';
-import * as tale from './tale.js?v=2026-12-08-89279b4';
-import { Tur } from './tur.js?v=2026-12-08-89279b4';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-89279b4';
-import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-89279b4';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-89279b4';
+import { VERSION } from './version.js?v=2026-12-08-a3409a8';
+import { lager } from './lager.js?v=2026-12-08-a3409a8';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-a3409a8';
+import * as tale from './tale.js?v=2026-12-08-a3409a8';
+import { Tur } from './tur.js?v=2026-12-08-a3409a8';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-a3409a8';
+import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-a3409a8';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-a3409a8';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -277,6 +277,8 @@ async function startTur(kunLyt = null) {
   tale.klargoer();
   tale.genoptag();
   rydGammelTalelog();
+  // Turen får sit eget punkt i browserhistorikken, så telefonens tilbage-knap stopper den og går til forsiden.
+  history.pushState(null, '', '#tur');
   $('start').hidden = true; $('tur').hidden = false;
   $('svar-form').hidden = !tekstTilstand;
   ui.vis({ tekst: '', info: '', hoert: '', lytter: false, kat: null });
@@ -296,7 +298,9 @@ async function startTur(kunLyt = null) {
     tale.slipVaagen(); tale.stopRatknap();
     tur = null;
     $('tur').hidden = true; $('start').hidden = false;
-    if (hjemEfterTur) { hjemEfterTur = false; if (location.hash !== '#oev') location.hash = '#oev'; }
+    if (location.hash === '#tur' && !hjemEfterTur) history.back();          // Stop: tilbage hvor turen startede
+    else { history.replaceState(null, '', '#oev'); visVisning(); }       // Hjem eller telefonens tilbage-knap
+    hjemEfterTur = false;
     visStart();
   }
 }
@@ -375,7 +379,16 @@ function bind() {
     else aiStatus(`Det virker. Svar efter ${sek} sekunder: ${r.rigtig ? 'godkendt' : 'ikke godkendt'}${r.kommentar ? ' (' + r.kommentar + ')' : ''}.`);
   });
   $('menu-knap').addEventListener('click', () => menu($('menu').hidden));
-  window.addEventListener('hashchange', visVisning);
+  window.addEventListener('hashchange', () => {
+    if (tur && location.hash !== '#tur') {
+      // Telefonens tilbage-knap under en tur: stop og gå til forsiden.
+      hjemEfterTur = true;
+      if (svarLoefte) { svarLoefte(null); svarLoefte = null; }
+      tur.stop();
+      return;
+    }
+    visVisning();
+  });
   $('soeg').addEventListener('input', visBank);
   $('bank').addEventListener('toggle', e => {
     if ($('soeg').value.trim()) return;
