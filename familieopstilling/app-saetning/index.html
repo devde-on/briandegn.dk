@@ -8,7 +8,7 @@
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-08-b20def7">
+<link rel="stylesheet" href="app.css?v=2026-12-08-22cf3f5">
 </head>
 <body>
 <div id="start">
@@ -80,6 +80,13 @@
         <label class="tjek"><input type="checkbox" data-oevelse="tema"> Hvilket tema? (appen siger en sætning, du siger temaet)</label>
         <label class="tjek"><input type="checkbox" data-oevelse="saetning"> Giv mig en sætning (appen siger et undertema, du siger en sætning)</label>
       </fieldset>
+      <fieldset><legend>Stemme og udtale</legend>
+        <label>Stemme<select id="stemme"></select></label>
+        <p class="mute lille">Telefonens egne danske stemmer. Stemmer markeret »net« lyder ofte bedst, men kræver forbindelse.</p>
+        <label>Udtaleordbog (ét ord pr. linje: skrives = udtales)<textarea id="udtale" rows="4" spellcheck="false" placeholder="din = dinn"></textarea></label>
+        <p class="mute lille">Hvis et ord lyder forkert, så skriv det, som det skal lyde. Ændrer kun oplæsningen, ikke teksten.</p>
+        <div class="knaprk"><button id="stemme-test" type="button" class="sek">Prøv stemmen</button></div>
+      </fieldset>
       <label class="tjek"><input type="checkbox" name="ratknap"> Brug ratknap eller headsetknap (play/pause)</label>
     </form>
     <fieldset class="ai"><legend>Bedømmelse på mening med AI (valgfrit)</legend>
@@ -133,6 +140,6 @@
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-08-b20def7"></script>
+<script type="module" src="js/main.js?v=2026-12-08-22cf3f5"></script>
 </body>
 </html>

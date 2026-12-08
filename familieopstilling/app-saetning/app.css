@@ -139,3 +139,5 @@ html,body{overflow-x:clip}
 
 .taeller{margin:0 0 0 auto;font-weight:800;font-size:18px;color:#f4f6f8;font-variant-numeric:tabular-nums}
 .tur-top .hjem-knap{margin-left:10px}
+
+textarea{font:inherit;font-size:16px;border-radius:9px;border:1px solid var(--kant);background:#fff;color:var(--ink);padding:8px 10px;width:100%}

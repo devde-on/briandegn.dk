@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-08-b20def7';
-import { lager } from './lager.js?v=2026-12-08-b20def7';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-b20def7';
-import * as tale from './tale.js?v=2026-12-08-b20def7';
-import { Tur } from './tur.js?v=2026-12-08-b20def7';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-b20def7';
-import { normaliser } from './tekst.js?v=2026-12-08-b20def7';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-b20def7';
+import { VERSION } from './version.js?v=2026-12-08-22cf3f5';
+import { lager } from './lager.js?v=2026-12-08-22cf3f5';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-22cf3f5';
+import * as tale from './tale.js?v=2026-12-08-22cf3f5';
+import { Tur } from './tur.js?v=2026-12-08-22cf3f5';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-22cf3f5';
+import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-22cf3f5';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-22cf3f5';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -40,6 +40,13 @@ function fyldUndertemaer(prefix) {
 function laesToTrin(prefix) {
   const tema = $(prefix + '-tema').value;
   return tema === 'auto' ? 'auto' : ($(prefix + '-under').value || tema);
+}
+
+function visStemmer(indst = lager.indst()) {
+  const s = tale.danskeStemmer();
+  $('stemme').innerHTML = '<option value="">Automatisk</option>' + s.map(v => `<option value="${esc(v.navn)}">${esc(v.navn)}${v.lokal ? '' : ' (net)'}</option>`).join('');
+  $('stemme').value = s.some(v => v.navn === indst.stemme) ? indst.stemme : '';
+  tale.saetStemme(indst.stemme);
 }
 
 function visStart() {
@@ -84,6 +91,9 @@ function visStart() {
   }).join('');
   $('tilvalg').innerHTML = bank.kategorier.filter(k => k.tilvalg).map(k => `<label class="tjek"><input type="checkbox" data-tilvalg="${k.id}" ${tilv.has(k.id) ? 'checked' : ''}> ${esc(k.navn)}</label>`).join('');
   $('talelog').checked = !!indst.talelog;
+  visStemmer(indst);
+  if (document.activeElement !== $('udtale')) $('udtale').value = indst.udtale || '';
+  tale.saetUdtale(tolkUdtale(indst.udtale));
   const oev = new Set((indst.oevelser || []).filter(x => x !== 'gentag'));
   const spil = oev.size === 1 ? [...oev][0] : oev.size === 2 ? 'blandet' : '';
   for (const r of document.querySelectorAll('[name=spil]')) r.checked = r.value === spil;
@@ -307,6 +317,14 @@ function bind() {
   $('oev-under').addEventListener('change', gemOev);
   $('tur-vis-kat').addEventListener('click', () => { if ($('tur-kat').hidden) visKatListe(); else $('tur-kat').hidden = true; });
   $('tur-kat-luk').addEventListener('click', () => { $('tur-kat').hidden = true; });
+  // Stemme og udtale (uden for form#indst's generelle gem, så tekstfeltet ikke mister fokus).
+  if (tale.kanOplaese()) speechSynthesis.addEventListener('voiceschanged', () => visStemmer());
+  $('stemme').addEventListener('change', e => { lager.gemIndst({ ...lager.indst(), stemme: e.target.value }); tale.saetStemme(e.target.value); });
+  $('udtale').addEventListener('input', e => { lager.gemIndst({ ...lager.indst(), udtale: e.target.value }); tale.saetUdtale(tolkUdtale(e.target.value)); });
+  $('stemme-test').addEventListener('click', async () => {
+    tale.klargoer(); tale.genoptag(); tale.saetStemme(lager.indst().stemme);
+    await tale.sig('Jeg ser dig. Din plads er her. Du er min mor, og jeg er dit barn.', lager.indst().tempo);
+  });
   $('spilvalg').addEventListener('change', e => {
     const v = e.target.value;
     lager.gemIndst({ ...lager.indst(), oevelser: v === 'blandet' ? ['tema', 'saetning'] : [v] });

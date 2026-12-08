@@ -13,6 +13,8 @@ export const STANDARD = {
   sidsteAdvarsel: '',
   oevelser: ['gentag', 'tema', 'saetning'],
   aiModel: 'claude-opus-5-5',
+  stemme: '',
+  udtale: '',
 };
 
 function laes(k, standard) {

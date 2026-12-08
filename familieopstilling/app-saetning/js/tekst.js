@@ -171,3 +171,18 @@ export function vurderMening(saetninger, alternativer) {
   }
   return { ...bedst, rigtig: bedst.lighed >= GRAENSE_MENING };
 }
+
+// Udtaleordbog: linjer som »din = dinn«. Hele ord erstattes (store/små bogstaver ligegyldigt) kun i det,
+// der læses op; teksten på skærmen og bedømmelsen er uændret.
+export function tolkUdtale(tekst) {
+  return String(tekst || '').split('\n').map(l => l.split('=')).filter(d => d.length === 2 && d[0].trim() && d[1].trim())
+    .map(([fra, til]) => ({ fra: fra.trim(), til: til.trim() }));
+}
+export function anvendUdtale(tekst, regler) {
+  let t = String(tekst);
+  for (const { fra, til } of regler || []) {
+    const re = new RegExp('(^|[^\\p{L}])(' + fra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?=$|[^\\p{L}])', 'giu');
+    t = t.replace(re, (m, foer) => foer + til);
+  }
+  return t;
+}

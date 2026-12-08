@@ -1,6 +1,7 @@
 // Oplæsning (speechSynthesis) og talegenkendelse (SpeechRecognition) på dansk,
 // tonesignal og ratknap via Media Session.
-import { logFejl } from './log.js?v=2026-12-08-b20def7';
+import { logFejl } from './log.js?v=2026-12-08-22cf3f5';
+import { anvendUdtale } from './tekst.js?v=2026-12-08-22cf3f5';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let stemme = null;
@@ -8,16 +9,25 @@ let lyd = null;
 let tekstKilde = null;      // test uden mikrofon: funktion der returnerer et løfte om tekst
 let aktivGenkendelse = null;
 let afbrudt = false;
+let oensketStemme = '';     // navn på stemme valgt under Indstillinger ('' = automatisk)
+let udtaleRegler = [];
 
 export const kanGenkende = () => !!SR;
 export const kanOplaese = () => 'speechSynthesis' in window;
 export const harDanskStemme = () => !!stemme;
 export function brugTekstKilde(fn) { tekstKilde = fn; }
+// Danske stemmer på enheden (navn og om de kræver net).
+export function danskeStemmer() {
+  if (!kanOplaese()) return [];
+  return speechSynthesis.getVoices().filter(v => /^da(-|_|$)/i.test(v.lang)).map(v => ({ navn: v.name, lokal: v.localService }));
+}
+export function saetStemme(navn) { oensketStemme = navn || ''; if (kanOplaese()) vaelgStemme(); }
+export function saetUdtale(regler) { udtaleRegler = regler || []; }
 
 function vaelgStemme() {
   const alle = speechSynthesis.getVoices();
   const da = alle.filter(v => /^da(-|_|$)/i.test(v.lang));
-  stemme = da.find(v => v.localService) || da[0] || null;
+  stemme = (oensketStemme && da.find(v => v.name === oensketStemme)) || da.find(v => v.localService) || da[0] || null;
   return stemme;
 }
 
@@ -49,10 +59,10 @@ window.__sagt = [];
 export function sig(tekst, tempo = 1) {
   return new Promise(resolve => {
     if (afbrudt || !tekst) return resolve();
-    if (stum) { window.__sagt.push(tekst); return setTimeout(resolve, 20); }
+    if (stum) { window.__sagt.push(tekst); window.__udtalt = (window.__udtalt || []).concat(anvendUdtale(tekst, udtaleRegler)); return setTimeout(resolve, 20); }
     if (!kanOplaese()) { logFejl('tts-mangler'); return resolve(); }
     if (!stemme) vaelgStemme();
-    const u = new SpeechSynthesisUtterance(tekst);
+    const u = new SpeechSynthesisUtterance(anvendUdtale(tekst, udtaleRegler));
     u.lang = 'da-DK';
     if (stemme) u.voice = stemme;
     u.rate = tempo;

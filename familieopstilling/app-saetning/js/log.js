@@ -1,6 +1,6 @@
 // Logning. Fejlloggen indeholder kun tekniske koder og beskeder, aldrig hvad brugeren sagde.
 // Talegenkendelsesloggen (tilvalg) gemmer hørt tekst lokalt og slettes efter 30 dage.
-import { lager } from './lager.js?v=2026-12-08-b20def7';
+import { lager } from './lager.js?v=2026-12-08-22cf3f5';
 
 const MAKS = 300, DAGE30 = 30 * 24 * 3600 * 1000;
 
