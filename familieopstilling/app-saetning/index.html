@@ -8,7 +8,7 @@
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-08-22cf3f5">
+<link rel="stylesheet" href="app.css?v=2026-12-08-89279b4">
 </head>
 <body>
 <div id="start">
@@ -133,13 +133,14 @@
   </form>
   <div class="tur-knapper">
     <button id="tur-naeste" class="sek">Næste</button>
-    <button id="tur-stop" class="stop">Stop</button>
+    <button id="tur-pause" class="sek ikon" aria-label="Pause" title="Pause" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><g class="ikon-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path class="ikon-spil" d="M8 5.5v13l11-6.5z"/></svg></button>
+    <button id="tur-stop" class="stop ikon" aria-label="Stop" title="Stop"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
   </div>
 </main>
 
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-08-22cf3f5"></script>
+<script type="module" src="js/main.js?v=2026-12-08-89279b4"></script>
 </body>
 </html>

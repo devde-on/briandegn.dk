@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-08-22cf3f5';
-import { lager } from './lager.js?v=2026-12-08-22cf3f5';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-22cf3f5';
-import * as tale from './tale.js?v=2026-12-08-22cf3f5';
-import { Tur } from './tur.js?v=2026-12-08-22cf3f5';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-22cf3f5';
-import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-22cf3f5';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-22cf3f5';
+import { VERSION } from './version.js?v=2026-12-08-89279b4';
+import { lager } from './lager.js?v=2026-12-08-89279b4';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-89279b4';
+import * as tale from './tale.js?v=2026-12-08-89279b4';
+import { Tur } from './tur.js?v=2026-12-08-89279b4';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-89279b4';
+import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-89279b4';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-89279b4';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -226,7 +226,15 @@ function visKatListe() {
   $('tur-kat').hidden = false;
 }
 const ui = {
+  pause(til) {
+    const b = $('tur-pause');
+    b.classList.toggle('pauset', !!til);
+    b.setAttribute('aria-label', til ? 'Fortsæt' : 'Pause');
+    b.title = til ? 'Fortsæt' : 'Pause';
+    $('tur-fase').textContent = til ? 'Pause' : FASER[tur && tur.fase] || '';
+  },
   visListe(linjer) {
+    $('tur-pause').hidden = !linjer;
     const ol = $('tur-liste');
     brugerRul = 0; aktuelNr = -1;
     listeAntal = linjer ? linjer.length : 0;
@@ -386,6 +394,7 @@ function bind() {
   });
   $('fokus-nulstil').addEventListener('click', () => { lager.gemIndst({ ...lager.indst(), fokus: 'auto' }); visStart(); });
   $('tur-stop').addEventListener('click', () => { if (svarLoefte) { svarLoefte(null); svarLoefte = null; } tur && tur.stop(); });
+  $('tur-pause').addEventListener('click', () => tur && tur.pause(!tur.pauset));
   $('tur-naeste').addEventListener('click', () => { if (svarLoefte) { svarLoefte('næste'); svarLoefte = null; } else tur && tur.knap('naeste'); });
   $('indst').addEventListener('change', gemIndstFraForm);
   $('talelog').addEventListener('change', e => { lager.gemIndst({ ...lager.indst(), talelog: e.target.checked }); if (!e.target.checked) lager.gemTalelog([]); });

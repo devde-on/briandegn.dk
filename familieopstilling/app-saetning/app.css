@@ -141,3 +141,9 @@ html,body{overflow-x:clip}
 .tur-top .hjem-knap{margin-left:10px}
 
 textarea{font:inherit;font-size:16px;border-radius:9px;border:1px solid var(--kant);background:#fff;color:var(--ink);padding:8px 10px;width:100%}
+
+.tur-knapper .ikon{flex:0 0 72px;display:grid;place-items:center;padding:0}
+.ikon svg{fill:currentColor}
+#tur-pause .ikon-spil{display:none}
+#tur-pause.pauset .ikon-spil{display:inline}
+#tur-pause.pauset .ikon-pause{display:none}
