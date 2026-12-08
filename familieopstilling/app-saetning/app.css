@@ -136,3 +136,6 @@ html,body{overflow-x:clip}
 
 .to-trin{margin-top:14px}
 .to-trin label,.lyt-valg label{display:grid;gap:4px;font-size:15px;color:var(--mute)}
+
+.taeller{margin:0 0 0 auto;font-weight:800;font-size:18px;color:#f4f6f8;font-variant-numeric:tabular-nums}
+.tur-top .hjem-knap{margin-left:10px}

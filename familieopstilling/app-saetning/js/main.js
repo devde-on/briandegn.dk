@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-08-276c9b6';
-import { lager } from './lager.js?v=2026-12-08-276c9b6';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-276c9b6';
-import * as tale from './tale.js?v=2026-12-08-276c9b6';
-import { Tur } from './tur.js?v=2026-12-08-276c9b6';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-276c9b6';
-import { normaliser } from './tekst.js?v=2026-12-08-276c9b6';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-276c9b6';
+import { VERSION } from './version.js?v=2026-12-08-b20def7';
+import { lager } from './lager.js?v=2026-12-08-b20def7';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-b20def7';
+import * as tale from './tale.js?v=2026-12-08-b20def7';
+import { Tur } from './tur.js?v=2026-12-08-b20def7';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-b20def7';
+import { normaliser } from './tekst.js?v=2026-12-08-b20def7';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-b20def7';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -183,8 +183,16 @@ function rulTilAktuel(glat = true) {
   if (li) li.scrollIntoView({ block: 'center', behavior: glat ? 'smooth' : 'auto' });
   $('tur-nu').hidden = true;
 }
+let listeAntal = 0;
+// Tæller øverst: sætninger tilbage i køen (inkl. den der læses nu), og i parentes det samlede antal.
+function visTaeller(nr) {
+  const t = $('tur-taeller');
+  t.hidden = !listeAntal;
+  if (listeAntal) t.textContent = `${listeAntal - nr} (${listeAntal})`;
+}
 function markerNr(nr) {
   aktuelNr = nr;
+  visTaeller(nr);
   for (const li of $('tur-liste').querySelectorAll('li[data-nr]')) {
     const n = +li.dataset.nr;
     li.classList.toggle('nu', n === nr);
@@ -211,6 +219,8 @@ const ui = {
   visListe(linjer) {
     const ol = $('tur-liste');
     brugerRul = 0; aktuelNr = -1;
+    listeAntal = linjer ? linjer.length : 0;
+    visTaeller(0);
     if (!linjer) { ol.hidden = true; ol.innerHTML = ''; $('tur-tekst').hidden = false; $('tur-nu').hidden = true; return; }
     let forrige = null;
     ol.innerHTML = linjer.map((x, i) => {
