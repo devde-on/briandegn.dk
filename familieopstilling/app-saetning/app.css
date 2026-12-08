@@ -133,3 +133,6 @@ html,body{overflow-x:clip}
 .tur-kat h2{margin:0;font-size:18px;color:var(--fokus)}
 .tur-kat-top .sek{min-height:40px;padding:6px 14px}
 .tur-kat ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px;font-size:17px;line-height:1.35}
+
+.to-trin{margin-top:14px}
+.to-trin label,.lyt-valg label{display:grid;gap:4px;font-size:15px;color:var(--mute)}

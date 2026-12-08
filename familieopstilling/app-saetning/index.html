@@ -8,7 +8,7 @@
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-07-0913723">
+<link rel="stylesheet" href="app.css?v=2026-12-08-c473a37">
 </head>
 <body>
 <div id="start">
@@ -28,7 +28,10 @@
     <h1>Sætningsarbejde</h1>
     <p id="dagens" class="mute"></p>
     <p id="fokus-info" class="fokus-info" hidden>Du har valgt at øve <b id="fokus-navn"></b>. <button id="fokus-nulstil" type="button" class="link">Tilbage til automatisk</button></p>
-    <label class="oev-tema">Hvilket tema vil du øve?<select id="oev-valg"></select></label>
+    <fieldset class="to-trin"><legend>Hvilket tema vil du øve?</legend>
+      <label>Overtema<select id="oev-tema"></select></label>
+      <label id="oev-under-felt">Undertema<select id="oev-under"></select></label>
+    </fieldset>
     <fieldset class="spilvalg" id="spilvalg"><legend>Hvad vil du spille?</legend>
       <label><input type="radio" name="spil" value="blandet"> <span><b>Blandet</b><small>Begge øvelser skiftes</small></span></label>
       <label><input type="radio" name="spil" value="tema"> <span><b>Hvilket tema?</b><small>Appen siger en sætning, du siger temaet</small></span></label>
@@ -36,7 +39,8 @@
     </fieldset>
     <button id="start-tur" class="stor">START</button>
     <fieldset class="lyt-valg"><legend>Bare lyt</legend>
-      <label class="mute lille">Hvad vil du lytte til?<select id="lyt-valg"></select></label>
+      <label>Overtema<select id="lyt-tema"></select></label>
+      <label id="lyt-under-felt">Undertema<select id="lyt-under"></select></label>
       <button id="bare-lyt" class="sek bred">Lyt</button>
     </fieldset>
     <p id="advarsel" class="advarsel" hidden></p>
@@ -129,6 +133,6 @@
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-07-0913723"></script>
+<script type="module" src="js/main.js?v=2026-12-08-c473a37"></script>
 </body>
 </html>
