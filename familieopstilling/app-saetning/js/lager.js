@@ -2,7 +2,6 @@
 const NOEGLE = { fremskridt: 'sa.fremskridt.v1', indst: 'sa.indstillinger.v1', historik: 'sa.historik.v1', gemte: 'sa.gemte.v1', fejl: 'sa.fejllog.v1', talelog: 'sa.talelog.v1', ai: 'sa.ainoegle.v1' };
 
 export const STANDARD = {
-  turMinutter: 15,
   tempo: 0.95,
   pauseSek: 2.5,
   fokus: 'auto',

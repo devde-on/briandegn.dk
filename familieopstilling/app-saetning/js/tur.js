@@ -1,8 +1,8 @@
 // Køreturen: velkomst, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-9242247';
-import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-9242247';
-import { logTale, logFejl } from './log.js?v=2026-12-08-9242247';
+import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-bfd7cd5';
+import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-bfd7cd5';
+import { logTale, logFejl } from './log.js?v=2026-12-08-bfd7cd5';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 // Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
@@ -59,7 +59,8 @@ export class Tur {
     this.indst = this.lager.indst();
     this.fremskridt = this.lager.fremskridt();
     this.start = this.nu();
-    const turMs = (this.overstyr.turMinutter ?? this.indst.turMinutter) * 60000;
+    // Ingen fast turlængde: spillet kører, til brugeren stopper (eller sætningerne slipper op). Kun tests sætter en grænse.
+    const turMs = this.overstyr.turMinutter != null ? this.overstyr.turMinutter * 60000 : Infinity;
     const kunLyt = this.overstyr.kunLyt;
     this.fokus = fokusKategorier(this.bank, this.fremskridt, kunLyt && kunLyt !== true ? { ...this.indst, fokus: kunLyt } : this.indst);
     this.tema = this.fokus.tema || null;

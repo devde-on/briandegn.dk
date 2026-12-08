@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-08-9242247';
-import { lager } from './lager.js?v=2026-12-08-9242247';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-9242247';
-import * as tale from './tale.js?v=2026-12-08-9242247';
-import { Tur } from './tur.js?v=2026-12-08-9242247';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-9242247';
-import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-9242247';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-9242247';
+import { VERSION } from './version.js?v=2026-12-08-bfd7cd5';
+import { lager } from './lager.js?v=2026-12-08-bfd7cd5';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-bfd7cd5';
+import * as tale from './tale.js?v=2026-12-08-bfd7cd5';
+import { Tur } from './tur.js?v=2026-12-08-bfd7cd5';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-bfd7cd5';
+import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-bfd7cd5';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-bfd7cd5';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -73,7 +73,7 @@ function visStart() {
   }).join('');
 
   const form = $('indst');
-  for (const n of ['turMinutter', 'tempo', 'pauseSek']) form.elements[n].value = String(indst[n]);
+  for (const n of ['tempo', 'pauseSek']) form.elements[n].value = String(indst[n]);
   form.elements.ratknap.checked = !!indst.ratknap;
   $('fokus').innerHTML = '<option value="auto">Automatisk (anbefalet)</option>'
     + '<optgroup label="Overtemaer">' + bank.temaer.map(t => `<option value="${t.id}">${esc(t.navn)}</option>`).join('') + '</optgroup>'
@@ -168,7 +168,6 @@ function visBank() {
 
 function gemIndstFraForm() {
   const form = $('indst'), i = lager.indst();
-  i.turMinutter = +form.elements.turMinutter.value;
   i.tempo = +form.elements.tempo.value;
   i.pauseSek = +form.elements.pauseSek.value;
   i.fokus = $('fokus').value;
