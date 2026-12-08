@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-08-a3409a8';
-import { lager } from './lager.js?v=2026-12-08-a3409a8';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-a3409a8';
-import * as tale from './tale.js?v=2026-12-08-a3409a8';
-import { Tur } from './tur.js?v=2026-12-08-a3409a8';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-a3409a8';
-import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-a3409a8';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-a3409a8';
+import { VERSION } from './version.js?v=2026-12-08-9242247';
+import { lager } from './lager.js?v=2026-12-08-9242247';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-9242247';
+import * as tale from './tale.js?v=2026-12-08-9242247';
+import { Tur } from './tur.js?v=2026-12-08-9242247';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-9242247';
+import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-9242247';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-9242247';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
