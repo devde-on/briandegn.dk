@@ -8,7 +8,7 @@
 <title>Sætningsarbejde</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2026-12-08-7f9e4a3">
+<link rel="stylesheet" href="app.css?v=2026-12-08-41496e0">
 </head>
 <body>
 <div id="start">
@@ -127,9 +127,18 @@
   </div>
 </main>
 
+<div id="gaet-valg" class="dialog" hidden role="dialog" aria-labelledby="gaet-titel">
+  <div>
+    <h2 id="gaet-titel">Vælg temaer at gætte imellem</h2>
+    <p class="mute lille">Appen siger sætninger fra de valgte overtemaer, og du siger temaet. Vælg mindst 4.</p>
+    <div id="gaet-temaer" class="gaet-temaer"></div>
+    <button id="gaet-alle" type="button" class="sek bred">Vælg alle</button>
+    <div class="tur-knapper"><button id="gaet-fortryd" type="button" class="sek">Fortryd</button><button id="gaet-start" type="button" class="stor-lille">START</button></div>
+  </div>
+</div>
 <div id="bekraeft" class="dialog" hidden>
   <div><p id="bekraeft-tekst"></p><div class="tur-knapper"><button id="bekraeft-nej" class="sek">Fortryd</button><button id="bekraeft-ja" class="fare">Ja</button></div></div>
 </div>
-<script type="module" src="js/main.js?v=2026-12-08-7f9e4a3"></script>
+<script type="module" src="js/main.js?v=2026-12-08-41496e0"></script>
 </body>
 </html>

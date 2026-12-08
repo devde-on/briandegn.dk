@@ -13,6 +13,7 @@ export const STANDARD = {
   oevelser: ['gentag', 'tema', 'saetning'],
   aiModel: 'claude-opus-5-5',
   stemme: '',
+  gaetTemaer: [],
   udtale: '',
 };
 

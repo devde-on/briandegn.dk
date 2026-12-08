@@ -1,8 +1,8 @@
 // Køreturen: velkomst, spillerunder, afrunding og passiv lytning.
 // Følger flowchartet »Køreturens øveflow«. Kender ikke til skærmen; den får tilstand via ui.vis().
-import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-7f9e4a3';
-import { fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-7f9e4a3';
-import { logTale, logFejl } from './log.js?v=2026-12-08-7f9e4a3';
+import { normaliser, vurderTema, vurderMening, findKommando } from './tekst.js?v=2026-12-08-41496e0';
+import { aktiveKategorier, fokusKategorier, passivKoe, naesteAktive, markerHoert, markerSvar, kategorierForTekst, antalForfaldne, dageITraek, lokalDato } from './plan.js?v=2026-12-08-41496e0';
+import { logTale, logFejl } from './log.js?v=2026-12-08-41496e0';
 
 const ROS = ['Godt.', 'Fint.', 'Ja, sådan.', 'Godt sagt.'];
 // Over denne lighed er svaret klart nok til, at AI ikke behøver at blive spurgt.
@@ -48,6 +48,12 @@ export class Tur {
     if (til) this.tale.afbrydOplaesning();
   }
 
+  // Øvelsestyper. »Lyt og gentag« er fjernet; gamle indstillinger med 'gentag' ignoreres.
+  typer() {
+    const typer = (this.indst.oevelser || []).filter(t => ['tema', 'saetning'].includes(t));
+    return typer.length ? typer : ['tema', 'saetning'];
+  }
+
   get tempo() { return this.indst.tempo; }
   temaNavn(id) { return (this.bank.temaer.find(t => t.id === id) || {}).navn || ''; }
   kat(id) { return this.bank.kategorier.find(k => k.id === id); }
@@ -65,21 +71,22 @@ export class Tur {
     this.fokus = fokusKategorier(this.bank, this.fremskridt, kunLyt && kunLyt !== true ? { ...this.indst, fokus: kunLyt } : this.indst);
     this.tema = this.fokus.tema || null;
     if (!this.fokus.ids.size) {
-      this.vis({ tekst: 'Ingen temaer er slået til.' });
-      await this.sig('Der er ingen temaer slået til. Vælg temaer under indstillinger.');
+      this.vis({ tekst: 'Der er ingen sætninger i det valgte tema.' });
+      await this.sig('Der er ingen sætninger i det valgte tema.');
       return this.afslut(false);
     }
 
     // Velkomst
     this.fase = 'velkomst';
-    const idag = lokalDato(this.nu());
-    if (this.indst.sidsteAdvarsel !== idag) {
-      this.vis({ tekst: 'Telefonen i holderen. Du behøver ikke røre den.' });
-      await this.sig('Husk, at telefonen skal sidde i holderen. Du behøver ikke røre den under turen.');
-      this.lager.gemIndst({ ...this.lager.indst(), sidsteAdvarsel: idag });
-    }
-    const forfaldne = antalForfaldne(this.bank, this.fremskridt, this.indst, this.nu());
-    const velkomst = kunLyt ? `Hej. Vi lytter til ${this.udtale(this.fokus.navn)}.` : `Hej. I dag øver vi ${this.udtale(this.fokus.navn)}.` + (forfaldne ? ` Der er ${forfaldne} ${forfaldne === 1 ? 'sætning' : 'sætninger'} til repetition.` : '');
+    // Neutrale beskeder: ingen omtale af spil eller kørsel (Brians ønske 8.12.2026).
+    // Temaer at gætte imellem (»Sætning først«): de valgte overtemaer, ellers alle aktive.
+    const gaet = this.indst.gaetTemaer || [];
+    this.alleIds = new Set((gaet.length
+      ? aktiveKategorier(this.bank, { ...this.indst, temaerFra: [], kategorierFra: [] }).filter(k => gaet.includes(k.tema))
+      : aktiveKategorier(this.bank, this.indst)).map(k => k.id));
+    // Ved kun »Sætning først« nævnes intet tema, for sætningerne kommer fra alle temaer.
+    const kunTema = !kunLyt && !this.typer().includes('saetning');
+    const velkomst = 'Nu starter vi.' + (kunTema ? '' : ` ${this.udtale(this.fokus.navn)}.`) + (kunLyt ? '' : ' Svar efter tonen.');
     this.vis({ tekst: velkomst, kat: null });
     await this.sig(velkomst);
 
@@ -96,22 +103,13 @@ export class Tur {
     // Spillerunder
     if (!this.stoppet) {
       this.fase = 'runder';
-      this.vis({ tekst: 'Nu begynder spillet.' });
-      const spil = (this.indst.oevelser || []).length === 1 ? { tema: ' Sætning først. Jeg siger en sætning, og du siger temaet.', saetning: ' Tema først. Jeg siger et undertema, og du siger en sætning fra det.' }[this.indst.oevelser[0]] || '' : '';
-      await this.sig('Nu begynder spillet.' + spil + ' Svar efter tonen. Du kan altid sige stop, igen eller næste.');
       while (!this.stoppet && !this.ingenTale && this.nu() - this.start < turMs) {
         const fortsaet = await this.runde();
         if (!fortsaet) break;
       }
     }
 
-    const brugerStop = this.stoppet;
     await this.afrunding();
-    if (!brugerStop && !this.stoppet) {
-      this.fase = 'passiv';
-      await this.sig('Resten af turen lytter du bare. Ratknappen sætter på pause.');
-      await this.passiv(Infinity);
-    }
     return this.afslut(true);
   }
 
@@ -156,14 +154,15 @@ export class Tur {
 
   // Én runde. Returnerer false, hvis der ikke er flere sætninger.
   async runde() {
-    const r = naesteAktive(this.bank, this.fremskridt, this.indst, this.fokus.ids, this.nu(), this.brugt, this.tilfaeldig, this.fokus.streng);
-    if (!r) { await this.sig('Du har været alle sætningerne igennem for nu.'); return false; }
+    const mulige = this.typer();
+    const type = mulige[Math.min(mulige.length - 1, Math.floor(this.tilfaeldig() * mulige.length))];
+    // »Sætning først« (gæt temaet) trækker fra alle aktive temaer, ikke kun det valgte (Brian 8.12.2026).
+    const r = type === 'tema'
+      ? naesteAktive(this.bank, this.fremskridt, this.indst, this.alleIds, this.nu(), this.brugt, this.tilfaeldig, true)
+      : naesteAktive(this.bank, this.fremskridt, this.indst, this.fokus.ids, this.nu(), this.brugt, this.tilfaeldig, this.fokus.streng);
+    if (!r) { await this.sig('Der er ikke flere sætninger lige nu.'); return false; }
     const s = r.saetning;
     this.brugt.add(s.id);
-    // »Lyt og gentag« er fjernet (det er ikke en sprogapp); gamle indstillinger med 'gentag' ignoreres.
-    const typer = (this.indst.oevelser || []).filter(t => ['tema', 'saetning'].includes(t));
-    const mulige = typer.length ? typer : ['tema', 'saetning'];
-    const type = mulige[Math.min(mulige.length - 1, Math.floor(this.tilfaeldig() * mulige.length))];
     if (type === 'tema') await this.rundeTema(s);
     else await this.rundeSaetning(s);
     this.lager.gemFremskridt(this.fremskridt);
@@ -283,12 +282,7 @@ export class Tur {
     this.tale.genoptag();
     this.stoppet = false;
     this.fase = 'afrunding';
-    const historik = this.lager.historik();
-    const dage = dageITraek([...historik, { start: this.start }], this.nu());
-    let t = this.stats.antal
-      ? `Godt arbejde. Du nåede ${this.stats.antal} ${this.stats.antal === 1 ? 'sætning' : 'sætninger'}, og ${this.stats.rigtige} var rigtige.`
-      : 'Tak for turen.';
-    if (dage > 1) t += ` Du har øvet ${dage} dage i træk.`;
+    const t = this.stats.antal ? `Nu slut. ${this.stats.rigtige} af ${this.stats.antal} rigtige.` : 'Nu slut.';
     this.vis({ tekst: t, info: '' });
     this.lager.tilfoejTur({ start: this.start, slut: this.nu(), fokus: this.fokus.navn, ...this.stats });
     this.lager.gemFremskridt(this.fremskridt);

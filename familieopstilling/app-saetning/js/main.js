@@ -1,12 +1,12 @@
 // Skærmene: start, fremskridt, indstillinger, data og selve turen.
-import { VERSION } from './version.js?v=2026-12-08-7f9e4a3';
-import { lager } from './lager.js?v=2026-12-08-7f9e4a3';
-import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-7f9e4a3';
-import * as tale from './tale.js?v=2026-12-08-7f9e4a3';
-import { Tur } from './tur.js?v=2026-12-08-7f9e4a3';
-import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-7f9e4a3';
-import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-7f9e4a3';
-import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-7f9e4a3';
+import { VERSION } from './version.js?v=2026-12-08-41496e0';
+import { lager } from './lager.js?v=2026-12-08-41496e0';
+import { logFejl, fejlrapport, rydGammelTalelog } from './log.js?v=2026-12-08-41496e0';
+import * as tale from './tale.js?v=2026-12-08-41496e0';
+import { Tur } from './tur.js?v=2026-12-08-41496e0';
+import { temaStatus, fokusKategorier, antalForfaldne, dageITraek, STATUS, post } from './plan.js?v=2026-12-08-41496e0';
+import { normaliser, tolkUdtale } from './tekst.js?v=2026-12-08-41496e0';
+import { MODELLER, STANDARD_MODEL, vurderMedAI } from './ai.js?v=2026-12-08-41496e0';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -49,13 +49,27 @@ function visStemmer(indst = lager.indst()) {
   tale.saetStemme(indst.stemme);
 }
 
+// »Sætning først«: vælg mindst 4 overtemaer at gætte imellem, før START.
+const GAET_MIN = 4;
+function visGaetValg() {
+  const valgt = new Set(lager.indst().gaetTemaer || []);
+  $('gaet-temaer').innerHTML = bank.temaer.map(t => `<label class="tjek"><input type="checkbox" data-gaet="${t.id}" ${valgt.has(t.id) ? 'checked' : ''}> ${esc(t.navn)}</label>`).join('');
+  opdaterGaetStart();
+  $('gaet-valg').hidden = false;
+}
+function opdaterGaetStart() {
+  const n = document.querySelectorAll('[data-gaet]:checked').length;
+  $('gaet-start').disabled = n < GAET_MIN;
+  $('gaet-start').textContent = n < GAET_MIN ? `Vælg ${GAET_MIN - n} mere` : 'START';
+}
+
 function visStart() {
   const f = lager.fremskridt(), indst = lager.indst(), nu = Date.now();
   const fokus = fokusKategorier(bank, f, indst);
   const forf = antalForfaldne(bank, f, indst, nu);
   const dage = dageITraek(lager.historik(), nu);
   const dele = [];
-  if (fokus.navn) dele.push('Næste tur: ' + fokus.navn);
+  if (fokus.navn) dele.push('Tema: ' + fokus.navn);
   if (forf) dele.push(forf + ' til repetition');
   if (dage) dele.push(dage + (dage === 1 ? ' dag' : ' dage') + ' i træk');
   $('dagens').textContent = dele.join(' · ');
@@ -99,7 +113,7 @@ function visStart() {
 
   const adv = [];
   if (!tale.kanOplaese()) adv.push('Din browser kan ikke læse op. Brug Chrome på Android.');
-  if (!tale.kanGenkende()) adv.push('Din browser understøtter ikke talegenkendelse. Spillet kører i testtilstand med tekstfelt.');
+  if (!tale.kanGenkende()) adv.push('Din browser understøtter ikke talegenkendelse. Øvelserne kører i testtilstand med tekstfelt.');
   $('advarsel').hidden = !adv.length;
   $('advarsel').textContent = adv.join(' ');
 }
@@ -171,7 +185,7 @@ function gemIndstFraForm() {
   visStart();
 }
 
-const FASER = { velkomst: 'Velkomst', runder: 'Spillet', afrunding: 'Afrunding', passiv: 'Lytning resten af turen', lyt: 'Lytning' };
+const FASER = { velkomst: 'Start', runder: 'Øvelse', afrunding: 'Slut', passiv: 'Lytning', lyt: 'Lytning' };
 // Tekstvisning under lytning, som sangtekster i Spotify: aktuel sætning fremhæves og rulles i midten.
 // Ruller brugeren selv, venter den automatiske rulning, indtil »Tilbage til nu« trykkes eller 6 sekunder er gået.
 let brugerRul = 0, aktuelNr = -1;
@@ -310,7 +324,20 @@ async function kopier(tekst, besked) {
 }
 
 function bind() {
-  $('start-tur').addEventListener('click', () => startTur());
+  $('start-tur').addEventListener('click', () => {
+    const o = lager.indst().oevelser || [];
+    if (o.length === 1 && o[0] === 'tema') visGaetValg(); else startTur();
+  });
+  $('gaet-temaer').addEventListener('change', opdaterGaetStart);
+  $('gaet-alle').addEventListener('click', () => { for (const x of document.querySelectorAll('[data-gaet]')) x.checked = true; opdaterGaetStart(); });
+  $('gaet-fortryd').addEventListener('click', () => { $('gaet-valg').hidden = true; });
+  $('gaet-start').addEventListener('click', () => {
+    const valgt = [...document.querySelectorAll('[data-gaet]')].filter(x => x.checked).map(x => x.dataset.gaet);
+    if (valgt.length < GAET_MIN) return;
+    lager.gemIndst({ ...lager.indst(), gaetTemaer: valgt });
+    $('gaet-valg').hidden = true;
+    startTur();
+  });
   $('bare-lyt').addEventListener('click', () => startTur(laesToTrin('lyt') || true));
   const gemLyt = () => lager.gemIndst({ ...lager.indst(), lytValg: laesToTrin('lyt') });
   $('lyt-tema').addEventListener('change', () => { fyldUndertemaer('lyt'); gemLyt(); });

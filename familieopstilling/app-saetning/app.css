@@ -147,3 +147,10 @@ textarea{font:inherit;font-size:16px;border-radius:9px;border:1px solid var(--ka
 #tur-pause .ikon-spil{display:none}
 #tur-pause.pauset .ikon-spil{display:inline}
 #tur-pause.pauset .ikon-pause{display:none}
+
+.gaet-temaer{display:grid;gap:8px;margin:10px 0}
+#gaet-valg h2{margin:0 0 6px}
+#gaet-valg .dialog>div,#gaet-valg>div{max-height:90vh;overflow-y:auto}
+.stor-lille{background:var(--acc2);color:#fff;font-weight:800;letter-spacing:.06em}
+.stor-lille:disabled{background:var(--kant);color:var(--mute);letter-spacing:0;cursor:default}
+#gaet-alle{margin-bottom:12px}
