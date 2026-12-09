@@ -13,6 +13,14 @@ Siden designes i Claudes Design-lærred: https://claude.ai/artifact/FTTbaNJowMwc
 4. Kør `python3 _build/build.py`.
 5. Commit med en kort dansk besked om, hvad der er ændret, og push til `main`. GitHub Pages udgiver automatisk.
 6. Opdatér iterationsloggen i Claude-projektet ("03 - Hjemmeside: iterationslog").
+7. Opdatér projektstyringen i Google Doc'et "SYSOP – Projektstyring" (https://docs.google.com/document/d/11WDUFuZeKmuoJ-7lYSa_BYdP6gpoGRqq9Rxlz1dn1Z0/edit), når en publicering indeholder større ændringer: afsnittet "Hjemmeside" (status), åbne spørgsmål (fjern løste), en linje i loggen og "Sidst opdateret". Læs dokumentet først – andre chats skriver også i det.
+
+## Løbende registrering (aftalt med Brian 9. dec. 2026)
+Alle beslutninger og ændringer noteres, når de sker – uden at Brian skal bede om det:
+- Hver ændring af designet → ny linje i "03 - Hjemmeside: iterationslog" (Claude-projektet).
+- Hver publicering → publiceringstabellen i samme log.
+- Beslutninger og større ændringer → Google Doc'et "SYSOP – Projektstyring" (se punkt 7).
+Nævn kort i svaret til Brian, hvad der blev opdateret.
 
 ## Struktur (ændret 4. dec.)
 - Alle sider om opstillinger ligger under `/familieopstilling/`:
