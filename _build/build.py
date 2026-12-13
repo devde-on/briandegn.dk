@@ -49,6 +49,9 @@ BILLEDER = {
     "fc673c41c54d3f672113f8ff7c613afe": "relationelt-diagram-2.jpg",
     "e98f8828d9762a2e4638cfdf8812475b": "relationelt-diagram-3.jpg",
     "e1956d590119a8bf668d337c90067053": "relationelt-diagram-4.jpg",
+    "691c4c8fd6f967fa018b65eb0d0eda36": "rundkreds-illustration-2.jpg",
+    "514760d7ce4aa06869f445dd2fc27e48": "familierelationer-3.jpg",
+    "1e38911e7c07013b679cf7c177db2435": "relationelt-diagram-5.jpg",
 }
 
 # Sæt til False, når siden skal kunne findes på Google.
