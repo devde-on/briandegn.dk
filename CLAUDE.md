@@ -32,7 +32,8 @@ Nævn kort i svaret til Brian, hvad der blev opdateret.
 ## Struktur (ændret 4. dec.)
 - Alle sider om opstillinger ligger under `/familieopstilling/`:
   - `/familieopstilling/100/` projektet "100 gratis familieopstillinger" (Main)
-  - `/familieopstilling/100/det-praktiske/` Det praktiske
+  - `/familieopstilling/100/det-praktiske/` Det praktiske (For tovholdere)
+  - `/familieopstilling/100/kom-med/` Kom med (deltager eller tovholder, tilføjet 28. dec.)
   - `/familieopstilling/hvad-er-familieopstilling/`, `/familieopstilling/om-mig/`, `/familieopstilling/privatlivspolitik/`
 - `/` og `/familieopstilling/` sender videre til `/familieopstilling/100/` (indtil Brian får sin egen forside)
 - De gamle adresser (`/100/`, `/100/det-praktiske/`, `/hvad-er-familieopstilling/`, `/om-mig/`, `/privatlivspolitik/`) sender videre til de nye. Styres af `OMDIRIGERINGER` i build.py.

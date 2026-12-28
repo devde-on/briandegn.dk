@@ -19,6 +19,7 @@ KILDE = ROOT / "_build" / "kilde"
 # Designfil -> sidens sti på briandegn.dk (mappe med index.html)
 SIDER = {
     "Main.dc.html": "familieopstilling/100/",
+    "KomMed.dc.html": "familieopstilling/100/kom-med/",
     "DetPraktiske.dc.html": "familieopstilling/100/det-praktiske/",
     "Familieopstilling.dc.html": "familieopstilling/hvad-er-familieopstilling/",
     "OmMig.dc.html": "familieopstilling/om-mig/",
@@ -29,6 +30,7 @@ SIDER = {
 TEST_KILDE = ROOT / "_build" / "test-kilde"
 TEST_SIDER = {
     "Main.dc.html": "test/",
+    "KomMed.dc.html": "test/kom-med/",
     "DetPraktiske.dc.html": "test/det-praktiske/",
     "Familieopstilling.dc.html": "test/hvad-er-familieopstilling/",
     "OmMig.dc.html": "test/om-mig/",
