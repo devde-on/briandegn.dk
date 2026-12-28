@@ -15,6 +15,13 @@ Siden designes i Claudes Design-lærred: https://claude.ai/artifact/FTTbaNJowMwc
 6. Opdatér iterationsloggen i Claude-projektet ("03 - Hjemmeside: iterationslog").
 7. Opdatér projektstyringen i Google Doc'et "SYSOP – Projektstyring" (https://docs.google.com/document/d/11WDUFuZeKmuoJ-7lYSa_BYdP6gpoGRqq9Rxlz1dn1Z0/edit), når en publicering indeholder større ændringer: afsnittet "Hjemmeside" (status), åbne spørgsmål (fjern løste), en linje i loggen og "Sidst opdateret". Læs dokumentet først – andre chats skriver også i det.
 
+## Testudgave – når Brian skriver "test" (sat op 28. dec. 2026)
+Til at se ændringer på mobilen uden login, før de publiceres. Adresse: https://briandegn.dk/test/
+1. Hent `project/*.dc.html` fra lærredet og læg dem i `_build/test-kilde/` (ikke `_build/kilde/`).
+2. Nye billeder: som i publicér-flowet (`_build/kilde/img/` + `BILLEDER`).
+3. Kør `python3 _build/build.py --test`. Det bygger kun `/test/` (altid noindex, med en mørk "Testudgave"-bjælke øverst). Den rigtige side røres ikke.
+4. Commit ("Testudgave: …") og push til `main`. Opdatér ikke publiceringstabellen – kun en note i iterationsloggen.
+
 ## Løbende registrering (aftalt med Brian 9. dec. 2026)
 Alle beslutninger og ændringer noteres, når de sker – uden at Brian skal bede om det:
 - Hver ændring af designet → ny linje i "03 - Hjemmeside: iterationslog" (Claude-projektet).

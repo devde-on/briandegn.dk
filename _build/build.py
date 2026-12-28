@@ -5,7 +5,8 @@ Kilder:  _build/kilde/*.dc.html  (kopier fra designet på claude.ai)
          _build/kilde/img/<blob-id>.png  (billeder fra designet)
 Output:  sidens mapper i repo-roden (100/, hvad-er-familieopstilling/ ...)
 
-Kør:  python3 _build/build.py
+Kør:  python3 _build/build.py          (den rigtige side)
+      python3 _build/build.py --test   (testudgave på /test/ ud fra _build/test-kilde/)
 """
 import os
 import re
@@ -23,6 +24,20 @@ SIDER = {
     "OmMig.dc.html": "familieopstilling/om-mig/",
     "Privatlivspolitik.dc.html": "familieopstilling/privatlivspolitik/",
 }
+
+# Testudgaven: samme sider under /test/ (bygges fra _build/test-kilde/, røres ikke ved "publicér")
+TEST_KILDE = ROOT / "_build" / "test-kilde"
+TEST_SIDER = {
+    "Main.dc.html": "test/",
+    "DetPraktiske.dc.html": "test/det-praktiske/",
+    "Familieopstilling.dc.html": "test/hvad-er-familieopstilling/",
+    "OmMig.dc.html": "test/om-mig/",
+    "Privatlivspolitik.dc.html": "test/privatlivspolitik/",
+}
+TEST_BANNER = (
+    '<div style="background:#2E211B;color:#FDFAF6;font-family:system-ui,sans-serif;'
+    'font-size:14px;text-align:center;padding:8px 12px">Testudgave – ikke den rigtige side</div>'
+)
 
 # Sider der kun sender videre (gammel eller kort adresse -> ny adresse)
 OMDIRIGERINGER = {
@@ -94,8 +109,9 @@ def byg_billeder():
         print("billede:", maal.relative_to(ROOT))
 
 
-def byg_side(fil: str, sti: str) -> str:
-    src = (KILDE / fil).read_text(encoding="utf-8")
+def byg_side(fil: str, sti: str, sider=None, kilde=None, test=False) -> str:
+    sider = sider or SIDER
+    src = ((kilde or KILDE) / fil).read_text(encoding="utf-8")
 
     title = re.search(r"<title>(.*?)</title>", src, re.S).group(1).strip()
     lang = re.search(r'<html lang="([^"]+)"', src).group(1)
@@ -128,7 +144,7 @@ def byg_side(fil: str, sti: str) -> str:
     # Links mellem siderne
     def link(m):
         maal, anker = m.group(1), m.group(2) or ""
-        return f'href="{rel(sti, SIDER[maal])}{anker}"'
+        return f'href="{rel(sti, sider[maal])}{anker}"'
 
     body = re.sub(r'href="(\w+\.dc\.html)(#[\w-]+)?"', link, body)
 
@@ -136,7 +152,9 @@ def byg_side(fil: str, sti: str) -> str:
     if rest:
         raise ValueError(f"{fil}: ikke-konverterede rester: {sorted(set(rest))}")
 
-    robots = '<meta name="robots" content="noindex">\n' if SKJUL_FOR_SOEGEMASKINER else ""
+    if test:
+        body = TEST_BANNER + "\n" + body
+    robots = '<meta name="robots" content="noindex">\n' if (SKJUL_FOR_SOEGEMASKINER or test) else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -173,6 +191,14 @@ def byg_omdirigering(fra: str, til: str) -> str:
 
 def main():
     byg_billeder()
+    if "--test" in sys.argv:
+        for fil, sti in TEST_SIDER.items():
+            html = byg_side(fil, sti, sider=TEST_SIDER, kilde=TEST_KILDE, test=True)
+            ud = ROOT / sti / "index.html"
+            ud.parent.mkdir(parents=True, exist_ok=True)
+            ud.write_text(html, encoding="utf-8")
+            print("test:", ud.relative_to(ROOT))
+        return
     for fra, til in OMDIRIGERINGER.items():
         ud = ROOT / fra / "index.html"
         ud.parent.mkdir(parents=True, exist_ok=True)
